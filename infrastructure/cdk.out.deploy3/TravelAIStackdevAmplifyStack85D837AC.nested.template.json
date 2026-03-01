@@ -1,0 +1,256 @@
+{
+ "Resources": {
+  "AmplifyRole7A8FD9BC": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "amplify.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Description": "Amplify service role for dev environment",
+    "RoleName": "travelai-dev-amplify-role-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/AmplifyStack/AmplifyRole/Resource"
+   }
+  },
+  "AmplifyRoleDefaultPolicyBCD6AD91": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "AmplifyRoleDefaultPolicyBCD6AD91",
+    "Roles": [
+     {
+      "Ref": "AmplifyRole7A8FD9BC"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/AmplifyStack/AmplifyRole/DefaultPolicy/Resource"
+   }
+  },
+  "TravelAIApp": {
+   "Type": "AWS::Amplify::App",
+   "Properties": {
+    "BuildSpec": "version: 1\nfrontend:\n  phases:\n    preBuild:\n      commands:\n        # Navigate to frontend directory\n        - cd frontend\n        # Display Node.js and npm versions for debugging\n        - node --version\n        - npm --version\n        # Clean install dependencies (uses package-lock.json for reproducibility)\n        - npm ci\n        # Optional: Run linting in production builds\n        \n    build:\n      commands:\n        # Set NODE_ENV for optimizations\n        - export NODE_ENV=development\n        # Run TypeScript compilation and Vite build\n        - npm run build\n        # Display build output size for monitoring\n        - du -sh dist\n        # Optional: Generate build report\n        - |\n          if [ -f \"scripts/build-report.sh\" ]; then\n            bash scripts/build-report.sh\n          fi\n    postBuild:\n      commands:\n        # Verify critical files exist\n        - test -f dist/index.html || (echo \"Error: index.html not found\" && exit 1)\n        # Display build artifacts\n        - ls -lah dist/\n        # Optional: Run post-build optimizations\n        - echo \"Build completed successfully\"\n  artifacts:\n    baseDirectory: frontend/dist\n    files:\n      - '**/*'\n  cache:\n    paths:\n      # Cache node_modules for faster builds\n      - frontend/node_modules/**/*\n      # Cache npm cache\n      - ~/.npm/**/*\n      # Cache Vite cache for faster rebuilds\n      - frontend/node_modules/.vite/**/*",
+    "CustomRules": [
+     {
+      "Source": "</^[^.]+$|\\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json)$)([^.]+$)/>",
+      "Status": "200",
+      "Target": "/index.html"
+     }
+    ],
+    "Description": "Travel AI Application Frontend - dev environment",
+    "EnvironmentVariables": [
+     {
+      "Name": "AMPLIFY_MONOREPO_APP_ROOT",
+      "Value": "frontend"
+     },
+     {
+      "Name": "NODE_ENV",
+      "Value": "development"
+     },
+     {
+      "Name": "_LIVE_UPDATES",
+      "Value": "[{\"name\":\"Node.js version\",\"pkg\":\"node\",\"type\":\"nvm\",\"version\":\"18\"}]"
+     },
+     {
+      "Name": "AMPLIFY_DIFF_DEPLOY",
+      "Value": "true"
+     },
+     {
+      "Name": "AMPLIFY_DIFF_DEPLOY_ROOT",
+      "Value": "frontend"
+     },
+     {
+      "Name": "NODE_OPTIONS",
+      "Value": "--max-old-space-size=4096"
+     },
+     {
+      "Name": "AMPLIFY_CACHE_NODE_MODULES",
+      "Value": "true"
+     }
+    ],
+    "IAMServiceRole": {
+     "Fn::GetAtt": [
+      "AmplifyRole7A8FD9BC",
+      "Arn"
+     ]
+    },
+    "Name": "travelai-dev-frontend-dev",
+    "Platform": "WEB",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "CDK"
+     },
+     {
+      "Key": "Project",
+      "Value": "TravelAI"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/AmplifyStack/TravelAIApp"
+   }
+  },
+  "Branch": {
+   "Type": "AWS::Amplify::Branch",
+   "Properties": {
+    "AppId": {
+     "Fn::GetAtt": [
+      "TravelAIApp",
+      "AppId"
+     ]
+    },
+    "BranchName": "develop",
+    "Description": "dev environment branch",
+    "EnableAutoBuild": true,
+    "EnablePullRequestPreview": true,
+    "EnvironmentVariables": [
+     {
+      "Name": "VITE_ENVIRONMENT",
+      "Value": "dev"
+     },
+     {
+      "Name": "VITE_API_URL",
+      "Value": "https://api-dev.travelai.com"
+     },
+     {
+      "Name": "VITE_AWS_REGION",
+      "Value": "us-east-1"
+     }
+    ],
+    "Framework": "React",
+    "Stage": "DEVELOPMENT"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/AmplifyStack/Branch"
+   }
+  },
+  "CustomDomain": {
+   "Type": "AWS::Amplify::Domain",
+   "Properties": {
+    "AppId": {
+     "Fn::GetAtt": [
+      "TravelAIApp",
+      "AppId"
+     ]
+    },
+    "DomainName": "travelai.com",
+    "EnableAutoSubDomain": false,
+    "SubDomainSettings": [
+     {
+      "BranchName": "develop",
+      "Prefix": "dev"
+     }
+    ]
+   },
+   "DependsOn": [
+    "Branch"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/AmplifyStack/CustomDomain"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/yWOSxLCIBBEz+KejBG9gJ+1WvEA1giknIRfBdBKUdzdYFb9ut+mOfBDC+0Gv6ERcmw0vSBfVYhKPiKKkS3imQkN5M5pxc69/efdaRJzrSsVhsZr6mfIy3b0vqrThFa8K12cQbKlVL6l6FMszDqpYAjbD9/Drn4YAlEzJRvJKOjW/AG2mXZ5oAAAAA=="
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/AmplifyStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "CustomDomainName": {
+   "Description": "Custom domain name",
+   "Value": "dev.travelai.com",
+   "Export": {
+    "Name": "travelai-dev-custom-domain-dev"
+   }
+  },
+  "DomainStatus": {
+   "Description": "Domain configuration status",
+   "Value": {
+    "Fn::GetAtt": [
+     "CustomDomain",
+     "StatusReason"
+    ]
+   }
+  },
+  "CertificateVerificationDNSRecord": {
+   "Description": "DNS record for certificate verification (CNAME)",
+   "Value": {
+    "Fn::GetAtt": [
+     "CustomDomain",
+     "CertificateRecord"
+    ]
+   }
+  },
+  "AmplifyAppId": {
+   "Description": "Amplify App ID",
+   "Value": {
+    "Fn::GetAtt": [
+     "TravelAIApp",
+     "AppId"
+    ]
+   },
+   "Export": {
+    "Name": "travelai-dev-amplify-app-id-dev"
+   }
+  },
+  "AmplifyAppName": {
+   "Description": "Amplify App Name",
+   "Value": "travelai-dev-frontend-dev",
+   "Export": {
+    "Name": "travelai-dev-amplify-app-name-dev"
+   }
+  },
+  "AmplifyDefaultDomain": {
+   "Description": "Amplify Default Domain",
+   "Value": {
+    "Fn::GetAtt": [
+     "TravelAIApp",
+     "DefaultDomain"
+    ]
+   },
+   "Export": {
+    "Name": "travelai-dev-amplify-domain-dev"
+   }
+  },
+  "AmplifyBranchName": {
+   "Description": "Amplify Branch Name",
+   "Value": "develop",
+   "Export": {
+    "Name": "travelai-dev-amplify-branch-dev"
+   }
+  }
+ }
+}

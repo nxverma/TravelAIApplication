@@ -1,10 +1,28 @@
-import { Link, Outlet } from 'react-router-dom';
+import { Link, Outlet, useNavigate } from 'react-router-dom';
 import { SectionErrorBoundary } from './SectionErrorBoundary';
 import ChatWidget from './ChatWidget';
+import { useAuthStore } from '../store/authStore';
+import { signOutUser } from '../services/authService';
+import { useState } from 'react';
 
 export default function Layout() {
-  // TODO: Replace with actual authentication state from auth store
-  const isAuthenticated = false;
+  const navigate = useNavigate();
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  const handleLogout = async () => {
+    try {
+      setIsLoggingOut(true);
+      await signOutUser();
+      navigate('/');
+    } catch (error) {
+      console.error('Logout failed:', error);
+      // Still navigate to home even if logout fails
+      navigate('/');
+    } finally {
+      setIsLoggingOut(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -26,8 +44,12 @@ export default function Layout() {
                   >
                     Dashboard
                   </Link>
-                  <button className="text-gray-700 hover:text-blue-600 transition-colors">
-                    Sign Out
+                  <button 
+                    onClick={handleLogout}
+                    disabled={isLoggingOut}
+                    className="text-gray-700 hover:text-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {isLoggingOut ? 'Signing Out...' : 'Sign Out'}
                   </button>
                 </>
               ) : (

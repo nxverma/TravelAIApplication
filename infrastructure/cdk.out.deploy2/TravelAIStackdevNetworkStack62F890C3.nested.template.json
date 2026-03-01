@@ -1,0 +1,968 @@
+{
+ "Resources": {
+  "TravelAIVpc80F57F4B": {
+   "Type": "AWS::EC2::VPC",
+   "Properties": {
+    "CidrBlock": "10.0.0.0/16",
+    "EnableDnsHostnames": true,
+    "EnableDnsSupport": true,
+    "InstanceTenancy": "default",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Name",
+      "Value": "travel-ai-vpc-dev"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/Resource"
+   }
+  },
+  "TravelAIVpcPublicSubnet1SubnetD7E2BCFB": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.0.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Name",
+      "Value": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PublicSubnet1"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TravelAIVpc80F57F4B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PublicSubnet1/Subnet"
+   }
+  },
+  "TravelAIVpcPublicSubnet1RouteTableF247A72B": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Name",
+      "Value": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PublicSubnet1"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TravelAIVpc80F57F4B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PublicSubnet1/RouteTable"
+   }
+  },
+  "TravelAIVpcPublicSubnet1RouteTableAssociation0DA70998": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "TravelAIVpcPublicSubnet1RouteTableF247A72B"
+    },
+    "SubnetId": {
+     "Ref": "TravelAIVpcPublicSubnet1SubnetD7E2BCFB"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PublicSubnet1/RouteTableAssociation"
+   }
+  },
+  "TravelAIVpcPublicSubnet1DefaultRoute541D44D7": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "TravelAIVpcIGWCF6029BB"
+    },
+    "RouteTableId": {
+     "Ref": "TravelAIVpcPublicSubnet1RouteTableF247A72B"
+    }
+   },
+   "DependsOn": [
+    "TravelAIVpcVPCGWD75873FB"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PublicSubnet1/DefaultRoute"
+   }
+  },
+  "TravelAIVpcPublicSubnet1EIPE4D32B0B": {
+   "Type": "AWS::EC2::EIP",
+   "Properties": {
+    "Domain": "vpc",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Name",
+      "Value": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PublicSubnet1"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PublicSubnet1/EIP"
+   }
+  },
+  "TravelAIVpcPublicSubnet1NATGatewayDC153A0E": {
+   "Type": "AWS::EC2::NatGateway",
+   "Properties": {
+    "AllocationId": {
+     "Fn::GetAtt": [
+      "TravelAIVpcPublicSubnet1EIPE4D32B0B",
+      "AllocationId"
+     ]
+    },
+    "SubnetId": {
+     "Ref": "TravelAIVpcPublicSubnet1SubnetD7E2BCFB"
+    },
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Name",
+      "Value": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PublicSubnet1"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "DependsOn": [
+    "TravelAIVpcPublicSubnet1DefaultRoute541D44D7",
+    "TravelAIVpcPublicSubnet1RouteTableAssociation0DA70998"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PublicSubnet1/NATGateway"
+   }
+  },
+  "TravelAIVpcPublicSubnet2SubnetAE84E36C": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1b",
+    "CidrBlock": "10.0.1.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Name",
+      "Value": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PublicSubnet2"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TravelAIVpc80F57F4B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PublicSubnet2/Subnet"
+   }
+  },
+  "TravelAIVpcPublicSubnet2RouteTable48F53253": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Name",
+      "Value": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PublicSubnet2"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TravelAIVpc80F57F4B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PublicSubnet2/RouteTable"
+   }
+  },
+  "TravelAIVpcPublicSubnet2RouteTableAssociation078026C7": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "TravelAIVpcPublicSubnet2RouteTable48F53253"
+    },
+    "SubnetId": {
+     "Ref": "TravelAIVpcPublicSubnet2SubnetAE84E36C"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PublicSubnet2/RouteTableAssociation"
+   }
+  },
+  "TravelAIVpcPublicSubnet2DefaultRoute326F3A93": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "TravelAIVpcIGWCF6029BB"
+    },
+    "RouteTableId": {
+     "Ref": "TravelAIVpcPublicSubnet2RouteTable48F53253"
+    }
+   },
+   "DependsOn": [
+    "TravelAIVpcVPCGWD75873FB"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PublicSubnet2/DefaultRoute"
+   }
+  },
+  "TravelAIVpcPrivateSubnet1SubnetDE749C4C": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.2.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Name",
+      "Value": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PrivateSubnet1"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TravelAIVpc80F57F4B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PrivateSubnet1/Subnet"
+   }
+  },
+  "TravelAIVpcPrivateSubnet1RouteTable27F23BEF": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Name",
+      "Value": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PrivateSubnet1"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TravelAIVpc80F57F4B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PrivateSubnet1/RouteTable"
+   }
+  },
+  "TravelAIVpcPrivateSubnet1RouteTableAssociation571003B0": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "TravelAIVpcPrivateSubnet1RouteTable27F23BEF"
+    },
+    "SubnetId": {
+     "Ref": "TravelAIVpcPrivateSubnet1SubnetDE749C4C"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PrivateSubnet1/RouteTableAssociation"
+   }
+  },
+  "TravelAIVpcPrivateSubnet1DefaultRoute3E4D8F9B": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "TravelAIVpcPublicSubnet1NATGatewayDC153A0E"
+    },
+    "RouteTableId": {
+     "Ref": "TravelAIVpcPrivateSubnet1RouteTable27F23BEF"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PrivateSubnet1/DefaultRoute"
+   }
+  },
+  "TravelAIVpcPrivateSubnet2SubnetD4B03D3A": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1b",
+    "CidrBlock": "10.0.3.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Name",
+      "Value": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PrivateSubnet2"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TravelAIVpc80F57F4B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PrivateSubnet2/Subnet"
+   }
+  },
+  "TravelAIVpcPrivateSubnet2RouteTableDE29FFE4": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Name",
+      "Value": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PrivateSubnet2"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TravelAIVpc80F57F4B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PrivateSubnet2/RouteTable"
+   }
+  },
+  "TravelAIVpcPrivateSubnet2RouteTableAssociationA58E48A1": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "TravelAIVpcPrivateSubnet2RouteTableDE29FFE4"
+    },
+    "SubnetId": {
+     "Ref": "TravelAIVpcPrivateSubnet2SubnetD4B03D3A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PrivateSubnet2/RouteTableAssociation"
+   }
+  },
+  "TravelAIVpcPrivateSubnet2DefaultRoute1D86284A": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "TravelAIVpcPublicSubnet1NATGatewayDC153A0E"
+    },
+    "RouteTableId": {
+     "Ref": "TravelAIVpcPrivateSubnet2RouteTableDE29FFE4"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/PrivateSubnet2/DefaultRoute"
+   }
+  },
+  "TravelAIVpcIGWCF6029BB": {
+   "Type": "AWS::EC2::InternetGateway",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Name",
+      "Value": "travel-ai-vpc-dev"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/IGW"
+   }
+  },
+  "TravelAIVpcVPCGWD75873FB": {
+   "Type": "AWS::EC2::VPCGatewayAttachment",
+   "Properties": {
+    "InternetGatewayId": {
+     "Ref": "TravelAIVpcIGWCF6029BB"
+    },
+    "VpcId": {
+     "Ref": "TravelAIVpc80F57F4B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/VPCGW"
+   }
+  },
+  "TravelAIVpcRestrictDefaultSecurityGroupCustomResource0617DF62": {
+   "Type": "Custom::VpcRestrictDefaultSG",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E",
+      "Arn"
+     ]
+    },
+    "DefaultSecurityGroupId": {
+     "Fn::GetAtt": [
+      "TravelAIVpc80F57F4B",
+      "DefaultSecurityGroup"
+     ]
+    },
+    "Account": "956414396615"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/RestrictDefaultSecurityGroupCustomResource/Default"
+   }
+  },
+  "TravelAIVpcDynamoDbEndpointBA65F487": {
+   "Type": "AWS::EC2::VPCEndpoint",
+   "Properties": {
+    "RouteTableIds": [
+     {
+      "Ref": "TravelAIVpcPrivateSubnet1RouteTable27F23BEF"
+     },
+     {
+      "Ref": "TravelAIVpcPrivateSubnet2RouteTableDE29FFE4"
+     },
+     {
+      "Ref": "TravelAIVpcPublicSubnet1RouteTableF247A72B"
+     },
+     {
+      "Ref": "TravelAIVpcPublicSubnet2RouteTable48F53253"
+     }
+    ],
+    "ServiceName": {
+     "Fn::Join": [
+      "",
+      [
+       "com.amazonaws.",
+       {
+        "Ref": "AWS::Region"
+       },
+       ".dynamodb"
+      ]
+     ]
+    },
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Name",
+      "Value": "travel-ai-vpc-dev"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "VpcEndpointType": "Gateway",
+    "VpcId": {
+     "Ref": "TravelAIVpc80F57F4B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/DynamoDbEndpoint/Resource"
+   }
+  },
+  "TravelAIVpcS3Endpoint2C4CAF38": {
+   "Type": "AWS::EC2::VPCEndpoint",
+   "Properties": {
+    "RouteTableIds": [
+     {
+      "Ref": "TravelAIVpcPrivateSubnet1RouteTable27F23BEF"
+     },
+     {
+      "Ref": "TravelAIVpcPrivateSubnet2RouteTableDE29FFE4"
+     },
+     {
+      "Ref": "TravelAIVpcPublicSubnet1RouteTableF247A72B"
+     },
+     {
+      "Ref": "TravelAIVpcPublicSubnet2RouteTable48F53253"
+     }
+    ],
+    "ServiceName": {
+     "Fn::Join": [
+      "",
+      [
+       "com.amazonaws.",
+       {
+        "Ref": "AWS::Region"
+       },
+       ".s3"
+      ]
+     ]
+    },
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Name",
+      "Value": "travel-ai-vpc-dev"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "VpcEndpointType": "Gateway",
+    "VpcId": {
+     "Ref": "TravelAIVpc80F57F4B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/S3Endpoint/Resource"
+   }
+  },
+  "TravelAIVpcSecretsManagerEndpoint28E587EA": {
+   "Type": "AWS::EC2::VPCEndpoint",
+   "Properties": {
+    "PrivateDnsEnabled": true,
+    "SecurityGroupIds": [
+     {
+      "Fn::GetAtt": [
+       "VpcEndpointSecurityGroup02EA44AC",
+       "GroupId"
+      ]
+     }
+    ],
+    "ServiceName": "com.amazonaws.us-east-1.secretsmanager",
+    "SubnetIds": [
+     {
+      "Ref": "TravelAIVpcPrivateSubnet1SubnetDE749C4C"
+     },
+     {
+      "Ref": "TravelAIVpcPrivateSubnet2SubnetD4B03D3A"
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Name",
+      "Value": "travel-ai-vpc-dev"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "VpcEndpointType": "Interface",
+    "VpcId": {
+     "Ref": "TravelAIVpc80F57F4B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/SecretsManagerEndpoint/Resource"
+   }
+  },
+  "TravelAIVpcCloudWatchLogsEndpointFE7FBB76": {
+   "Type": "AWS::EC2::VPCEndpoint",
+   "Properties": {
+    "PrivateDnsEnabled": true,
+    "SecurityGroupIds": [
+     {
+      "Fn::GetAtt": [
+       "VpcEndpointSecurityGroup02EA44AC",
+       "GroupId"
+      ]
+     }
+    ],
+    "ServiceName": "com.amazonaws.us-east-1.logs",
+    "SubnetIds": [
+     {
+      "Ref": "TravelAIVpcPrivateSubnet1SubnetDE749C4C"
+     },
+     {
+      "Ref": "TravelAIVpcPrivateSubnet2SubnetD4B03D3A"
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Name",
+      "Value": "travel-ai-vpc-dev"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "VpcEndpointType": "Interface",
+    "VpcId": {
+     "Ref": "TravelAIVpc80F57F4B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/TravelAIVpc/CloudWatchLogsEndpoint/Resource"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ],
+    "Policies": [
+     {
+      "PolicyName": "Inline",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Effect": "Allow",
+         "Action": [
+          "ec2:AuthorizeSecurityGroupIngress",
+          "ec2:AuthorizeSecurityGroupEgress",
+          "ec2:RevokeSecurityGroupIngress",
+          "ec2:RevokeSecurityGroupEgress"
+         ],
+         "Resource": [
+          {
+           "Fn::Join": [
+            "",
+            [
+             "arn:aws:ec2:us-east-1:956414396615:security-group/",
+             {
+              "Fn::GetAtt": [
+               "TravelAIVpc80F57F4B",
+               "DefaultSecurityGroup"
+              ]
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-956414396615-us-east-1",
+     "S3Key": "7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200.zip"
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "__entrypoint__.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x",
+    "Description": "Lambda function for removing all inbound/outbound rules from the VPC default security group"
+   },
+   "DependsOn": [
+    "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200",
+    "aws:asset:property": "Code"
+   }
+  },
+  "LambdaSecurityGroup0BD9FC99": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for Lambda functions in VPC",
+    "GroupName": "travel-ai-lambda-sg-dev",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TravelAIVpc80F57F4B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/LambdaSecurityGroup/Resource"
+   }
+  },
+  "VpcEndpointSecurityGroup02EA44AC": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for VPC endpoints",
+    "GroupName": "travel-ai-vpc-endpoint-sg-dev",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "255.255.255.255/32",
+      "Description": "Disallow all traffic",
+      "FromPort": 252,
+      "IpProtocol": "icmp",
+      "ToPort": 86
+     }
+    ],
+    "SecurityGroupIngress": [
+     {
+      "CidrIp": {
+       "Fn::GetAtt": [
+        "TravelAIVpc80F57F4B",
+        "CidrBlock"
+       ]
+      },
+      "Description": {
+       "Fn::Join": [
+        "",
+        [
+         "from ",
+         {
+          "Fn::GetAtt": [
+           "TravelAIVpc80F57F4B",
+           "CidrBlock"
+          ]
+         },
+         ":443"
+        ]
+       ]
+      },
+      "FromPort": 443,
+      "IpProtocol": "tcp",
+      "ToPort": 443
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TravelAIVpc80F57F4B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/VpcEndpointSecurityGroup/Resource"
+   }
+  },
+  "VpcEndpointSecurityGroupfromTravelAIStackdevNetworkStackLambdaSecurityGroup6B0737C4443FC72D196": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "Allow HTTPS from Lambda functions",
+    "FromPort": 443,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "VpcEndpointSecurityGroup02EA44AC",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "LambdaSecurityGroup0BD9FC99",
+      "GroupId"
+     ]
+    },
+    "ToPort": 443
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/VpcEndpointSecurityGroup/from TravelAIStackdevNetworkStackLambdaSecurityGroup6B0737C4:443"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/31RwW7CMAz9lt3TjHX7AYYQ6oVV7cR1SlMDhtapYqcIIf59KXR0h2knv/f8Yj07qU7fZnr2ZE6c2PqYNFjpyxpYoC7F2KOKjS+wqb5sOqsWW9rkC5WHqkFbhopABm1ChQsCn6ZqYNInbc7sLBpBRw/zAJZZPpS1kZUROJmzyj32EU6DMxLwEf8Y7klGNpcYdd8CiRqVGHZJdeeQZLQ+6G3S1lj47SnBBo9yXnkXulv0f4WMdh6Yr6oAdsHbuEVgce1E43Z/t3LveqzBvxsGFQ8CEu+8Q9oNbz6CdEGuilwN+sDPffqqX4bvOTBi4gMJtqCLe/0GTCp0B7sBAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "VpcId": {
+   "Description": "VPC ID",
+   "Value": {
+    "Ref": "TravelAIVpc80F57F4B"
+   },
+   "Export": {
+    "Name": "TravelAI-VpcId-dev"
+   }
+  },
+  "VpcCidr": {
+   "Description": "VPC CIDR Block",
+   "Value": {
+    "Fn::GetAtt": [
+     "TravelAIVpc80F57F4B",
+     "CidrBlock"
+    ]
+   }
+  },
+  "LambdaSecurityGroupId": {
+   "Description": "Lambda Security Group ID",
+   "Value": {
+    "Fn::GetAtt": [
+     "LambdaSecurityGroup0BD9FC99",
+     "GroupId"
+    ]
+   },
+   "Export": {
+    "Name": "TravelAI-LambdaSecurityGroupId-dev"
+   }
+  },
+  "PrivateSubnetIds": {
+   "Description": "Private Subnet IDs",
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      {
+       "Ref": "TravelAIVpcPrivateSubnet1SubnetDE749C4C"
+      },
+      ",",
+      {
+       "Ref": "TravelAIVpcPrivateSubnet2SubnetD4B03D3A"
+      }
+     ]
+    ]
+   },
+   "Export": {
+    "Name": "TravelAI-PrivateSubnetIds-dev"
+   }
+  }
+ }
+}

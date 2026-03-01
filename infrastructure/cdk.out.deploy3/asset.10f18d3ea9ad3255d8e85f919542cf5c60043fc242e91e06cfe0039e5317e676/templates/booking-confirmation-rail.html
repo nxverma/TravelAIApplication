@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rail Booking Confirmation</title>
+  <style>
+    body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+    .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; }
+    .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 20px; text-align: center; }
+    .header h1 { margin: 0; font-size: 28px; font-weight: 600; }
+    .header p { margin: 10px 0 0 0; font-size: 16px; opacity: 0.9; }
+    .content { padding: 40px 30px; background-color: #f9fafb; }
+    .greeting { font-size: 18px; color: #1f2937; margin-bottom: 20px; }
+    .confirmation-box { background-color: white; border-radius: 12px; padding: 30px; margin: 25px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-left: 4px solid #667eea; }
+    .confirmation-box h2 { color: #667eea; margin: 0 0 20px 0; font-size: 20px; }
+    .detail-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #e5e7eb; }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-label { font-weight: 600; color: #4b5563; }
+    .detail-value { color: #1f2937; text-align: right; }
+    .journey-section { background-color: #f3f4f6; border-radius: 8px; padding: 20px; margin: 20px 0; }
+    .journey-leg { margin: 15px 0; }
+    .journey-time { font-size: 24px; font-weight: 700; color: #1f2937; }
+    .journey-station { font-size: 16px; color: #4b5563; margin-top: 5px; }
+    .journey-arrow { text-align: center; color: #667eea; font-size: 20px; margin: 10px 0; }
+    .journey-duration { text-align: center; color: #6b7280; font-size: 14px; margin-top: 5px; }
+    .cta-button { display: inline-block; background-color: #667eea; color: white; padding: 14px 32px; text-decoration: none; border-radius: 8px; font-weight: 600; margin: 20px 0; }
+    .cta-button:hover { background-color: #5568d3; }
+    .info-box { background-color: #eff6ff; border-left: 4px solid #3b82f6; padding: 15px; border-radius: 4px; margin: 20px 0; }
+    .info-box p { margin: 5px 0; color: #1e40af; font-size: 14px; }
+    .footer { background-color: #1f2937; color: #9ca3af; padding: 30px; text-align: center; font-size: 13px; }
+    .footer a { color: #9ca3af; text-decoration: none; }
+    .footer a:hover { color: #ffffff; }
+    .qr-code { text-align: center; margin: 20px 0; }
+    @media only screen and (max-width: 600px) {
+      .content { padding: 20px 15px; }
+      .confirmation-box { padding: 20px; }
+      .detail-row { flex-direction: column; }
+      .detail-value { text-align: left; margin-top: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>🚆 Travel AI</h1>
+      <p>Your Rail Journey Awaits</p>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <p class="greeting">Dear {{userName}},</p>
+      
+      <p style="font-size: 16px; color: #4b5563; line-height: 1.6;">
+        Great news! Your rail booking has been confirmed. Get ready for a comfortable journey!
+      </p>
+
+      <!-- Booking Confirmation -->
+      <div class="confirmation-box">
+        <h2>✓ Booking Confirmed</h2>
+        <div class="detail-row">
+          <span class="detail-label">Booking ID</span>
+          <span class="detail-value">{{bookingId}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Confirmation Code</span>
+          <span class="detail-value" style="font-weight: 700; color: #667eea;">{{confirmationCode}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Booking Date</span>
+          <span class="detail-value">{{bookingDate}}</span>
+        </div>
+      </div>
+
+      <!-- Journey Details -->
+      <div class="confirmation-box">
+        <h2>🚄 Journey Details</h2>
+        
+        <div class="journey-section">
+          <div class="journey-leg">
+            <div class="journey-time">{{departureTime}}</div>
+            <div class="journey-station">{{departureStation}}</div>
+          </div>
+          
+          <div class="journey-arrow">
+            ↓
+            <div class="journey-duration">{{duration}} • {{trainNumber}}</div>
+          </div>
+          
+          <div class="journey-leg">
+            <div class="journey-time">{{arrivalTime}}</div>
+            <div class="journey-station">{{arrivalStation}}</div>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Travel Date</span>
+          <span class="detail-value">{{travelDate}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Train Number</span>
+          <span class="detail-value">{{trainNumber}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Class</span>
+          <span class="detail-value">{{travelClass}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Seat(s)</span>
+          <span class="detail-value">{{seatNumbers}}</span>
+        </div>
+      </div>
+
+      <!-- Passenger Details -->
+      <div class="confirmation-box">
+        <h2>👥 Passenger Details</h2>
+        <div class="detail-row">
+          <span class="detail-label">Number of Passengers</span>
+          <span class="detail-value">{{travelers}}</span>
+        </div>
+        {{#passengerNames}}
+        <div class="detail-row">
+          <span class="detail-label">Passenger {{passengerNumber}}</span>
+          <span class="detail-value">{{passengerName}}</span>
+        </div>
+        {{/passengerNames}}
+      </div>
+
+      <!-- Payment Summary -->
+      <div class="confirmation-box">
+        <h2>💳 Payment Summary</h2>
+        <div class="detail-row">
+          <span class="detail-label">Ticket Price</span>
+          <span class="detail-value">{{currency}} {{ticketPrice}}</span>
+        </div>
+        {{#bookingFee}}
+        <div class="detail-row">
+          <span class="detail-label">Booking Fee</span>
+          <span class="detail-value">{{currency}} {{bookingFee}}</span>
+        </div>
+        {{/bookingFee}}
+        {{#taxes}}
+        <div class="detail-row">
+          <span class="detail-label">Taxes & Fees</span>
+          <span class="detail-value">{{currency}} {{taxes}}</span>
+        </div>
+        {{/taxes}}
+        <div class="detail-row" style="border-top: 2px solid #667eea; margin-top: 10px; padding-top: 15px;">
+          <span class="detail-label" style="font-size: 18px; color: #667eea;">Total Paid</span>
+          <span class="detail-value" style="font-size: 20px; font-weight: 700; color: #667eea;">{{currency}} {{totalAmount}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Payment Method</span>
+          <span class="detail-value">{{paymentMethod}}</span>
+        </div>
+      </div>
+
+      <!-- Important Information -->
+      <div class="info-box">
+        <p><strong>📱 Mobile Ticket:</strong> Show your confirmation code at the station or use our mobile app for contactless boarding.</p>
+        <p><strong>⏰ Check-in:</strong> Please arrive at least 30 minutes before departure.</p>
+        <p><strong>🎫 Ticket Collection:</strong> If you need a physical ticket, visit the ticket counter with your confirmation code.</p>
+      </div>
+
+      <!-- Call to Action -->
+      <div style="text-align: center; margin: 30px 0;">
+        <a href="{{bookingUrl}}" class="cta-button">View Full Itinerary</a>
+      </div>
+
+      <p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin-top: 30px;">
+        Need to make changes? Visit your dashboard to modify or cancel your booking. Cancellation policies apply.
+      </p>
+
+      <p style="color: #6b7280; font-size: 14px; line-height: 1.6;">
+        Questions? Our support team is here to help at <a href="mailto:support@travelai.com" style="color: #667eea;">support@travelai.com</a> or call {{supportPhone}}.
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p style="margin: 0 0 15px 0; font-size: 14px; color: #d1d5db;">Have a wonderful journey! 🌟</p>
+      <p style="margin: 0 0 10px 0;">&copy; 2024 Travel AI. All rights reserved.</p>
+      <p style="margin: 10px 0;">
+        <a href="{{dashboardUrl}}">My Dashboard</a> • 
+        <a href="{{preferencesUrl}}">Email Preferences</a> • 
+        <a href="{{helpUrl}}">Help Center</a> • 
+        <a href="{{unsubscribeUrl}}">Unsubscribe</a>
+      </p>
+      <p style="margin: 15px 0 0 0; font-size: 12px;">
+        Travel AI, Inc. • 123 Travel Street, San Francisco, CA 94102
+      </p>
+    </div>
+  </div>
+</body>
+</html>

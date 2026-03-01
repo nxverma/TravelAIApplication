@@ -1,0 +1,100 @@
+═══════════════════════════════════════════════════════════
+🚆 TRAVEL AI - RAIL BOOKING CONFIRMATION
+═══════════════════════════════════════════════════════════
+
+Dear {{userName}},
+
+Great news! Your rail booking has been confirmed. Get ready for a 
+comfortable journey!
+
+───────────────────────────────────────────────────────────
+✓ BOOKING CONFIRMED
+───────────────────────────────────────────────────────────
+
+Booking ID:          {{bookingId}}
+Confirmation Code:   {{confirmationCode}}
+Booking Date:        {{bookingDate}}
+
+───────────────────────────────────────────────────────────
+🚄 JOURNEY DETAILS
+───────────────────────────────────────────────────────────
+
+DEPARTURE
+{{departureTime}}
+{{departureStation}}
+
+        ↓ {{duration}} • {{trainNumber}}
+
+ARRIVAL
+{{arrivalTime}}
+{{arrivalStation}}
+
+Travel Date:         {{travelDate}}
+Train Number:        {{trainNumber}}
+Class:               {{travelClass}}
+Seat(s):             {{seatNumbers}}
+
+───────────────────────────────────────────────────────────
+👥 PASSENGER DETAILS
+───────────────────────────────────────────────────────────
+
+Number of Passengers: {{travelers}}
+{{#passengerNames}}
+Passenger {{passengerNumber}}: {{passengerName}}
+{{/passengerNames}}
+
+───────────────────────────────────────────────────────────
+💳 PAYMENT SUMMARY
+───────────────────────────────────────────────────────────
+
+Ticket Price:        {{currency}} {{ticketPrice}}
+{{#bookingFee}}
+Booking Fee:         {{currency}} {{bookingFee}}
+{{/bookingFee}}
+{{#taxes}}
+Taxes & Fees:        {{currency}} {{taxes}}
+{{/taxes}}
+─────────────────────────────────────────────────────────── 
+TOTAL PAID:          {{currency}} {{totalAmount}}
+───────────────────────────────────────────────────────────
+
+Payment Method:      {{paymentMethod}}
+
+───────────────────────────────────────────────────────────
+📱 IMPORTANT INFORMATION
+───────────────────────────────────────────────────────────
+
+• Mobile Ticket: Show your confirmation code at the station or use 
+  our mobile app for contactless boarding.
+
+• Check-in: Please arrive at least 30 minutes before departure.
+
+• Ticket Collection: If you need a physical ticket, visit the 
+  ticket counter with your confirmation code.
+
+───────────────────────────────────────────────────────────
+
+View your full itinerary: {{bookingUrl}}
+
+Need to make changes? Visit your dashboard to modify or cancel 
+your booking. Cancellation policies apply.
+
+Questions? Contact us:
+Email: support@travelai.com
+Phone: {{supportPhone}}
+
+───────────────────────────────────────────────────────────
+
+Have a wonderful journey! 🌟
+
+© 2024 Travel AI. All rights reserved.
+
+My Dashboard: {{dashboardUrl}}
+Email Preferences: {{preferencesUrl}}
+Help Center: {{helpUrl}}
+Unsubscribe: {{unsubscribeUrl}}
+
+Travel AI, Inc.
+123 Travel Street, San Francisco, CA 94102
+
+═══════════════════════════════════════════════════════════

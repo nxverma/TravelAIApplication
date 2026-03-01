@@ -85,7 +85,7 @@ Added comprehensive tests:
 ```typescript
 // Models are configured with metadata
 {
-  modelId: 'anthropic.claude-3-sonnet-20240229-v1:0',
+  modelId: 'us.amazon.nova-premier-v1:0',
   modelName: 'Claude 3 Sonnet',
   provider: 'Anthropic',
   useCase: 'Primary model for travel recommendations',
@@ -97,8 +97,8 @@ Added comprehensive tests:
 ```typescript
 // Specific model ARNs instead of wildcards
 resources: [
-  'arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-3-sonnet-20240229-v1:0',
-  'arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-3-haiku-20240307-v1:0',
+  'arn:aws:bedrock:us-east-1::foundation-model/us.amazon.nova-premier-v1:0',
+  'arn:aws:bedrock:us-east-1::foundation-model/us.amazon.nova-premier-v1:0',
   // ... other models
 ]
 ```

@@ -1,0 +1,1889 @@
+{
+ "Resources": {
+  "CriticalAlertTopicA6C95D9D": {
+   "Type": "AWS::SNS::Topic",
+   "Properties": {
+    "DisplayName": "Travel AI Critical Alerts - dev",
+    "FifoTopic": false,
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "TopicName": "travel-ai-critical-alerts-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/CriticalAlertTopic/Resource"
+   }
+  },
+  "CriticalAlertTopicdevalertsexamplecom16C4E207": {
+   "Type": "AWS::SNS::Subscription",
+   "Properties": {
+    "Endpoint": "dev-alerts@example.com",
+    "Protocol": "email",
+    "TopicArn": {
+     "Ref": "CriticalAlertTopicA6C95D9D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/CriticalAlertTopic/dev-alerts@example.com/Resource"
+   }
+  },
+  "WarningAlertTopicF3646732": {
+   "Type": "AWS::SNS::Topic",
+   "Properties": {
+    "DisplayName": "Travel AI Warning Alerts - dev",
+    "FifoTopic": false,
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "TopicName": "travel-ai-warning-alerts-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/WarningAlertTopic/Resource"
+   }
+  },
+  "WarningAlertTopicdevalertsexamplecom9F9234CB": {
+   "Type": "AWS::SNS::Subscription",
+   "Properties": {
+    "Endpoint": "dev-alerts@example.com",
+    "Protocol": "email",
+    "TopicArn": {
+     "Ref": "WarningAlertTopicF3646732"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/WarningAlertTopic/dev-alerts@example.com/Resource"
+   }
+  },
+  "InfoAlertTopicD8319528": {
+   "Type": "AWS::SNS::Topic",
+   "Properties": {
+    "DisplayName": "Travel AI Info Alerts - dev",
+    "FifoTopic": false,
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "TopicName": "travel-ai-info-alerts-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/InfoAlertTopic/Resource"
+   }
+  },
+  "InfoAlertTopicdevalertsexamplecom3056B41B": {
+   "Type": "AWS::SNS::Subscription",
+   "Properties": {
+    "Endpoint": "dev-alerts@example.com",
+    "Protocol": "email",
+    "TopicArn": {
+     "Ref": "InfoAlertTopicD8319528"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/InfoAlertTopic/dev-alerts@example.com/Resource"
+   }
+  },
+  "ApiLogGroup1DEDFC07": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": "/aws/travel-ai/api/dev",
+    "RetentionInDays": 7,
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/ApiLogGroup/Resource"
+   }
+  },
+  "ApiLogGroupApiErrorMetricBEEEA651": {
+   "Type": "AWS::Logs::MetricFilter",
+   "Properties": {
+    "FilterPattern": "?\"ERROR\" ?\"Error\" ?\"error\"",
+    "LogGroupName": {
+     "Ref": "ApiLogGroup1DEDFC07"
+    },
+    "MetricTransformations": [
+     {
+      "DefaultValue": 0,
+      "MetricName": "ApiErrors",
+      "MetricNamespace": "TravelAI/dev",
+      "MetricValue": "1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/ApiLogGroup/ApiErrorMetric/Resource"
+   }
+  },
+  "LambdaLogGroup2CA1C11F": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": "/aws/travel-ai/lambda/dev",
+    "RetentionInDays": 7,
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/LambdaLogGroup/Resource"
+   }
+  },
+  "LambdaLogGroupLambdaErrorMetricAB95F247": {
+   "Type": "AWS::Logs::MetricFilter",
+   "Properties": {
+    "FilterPattern": "?\"ERROR\" ?\"Error\" ?\"error\"",
+    "LogGroupName": {
+     "Ref": "LambdaLogGroup2CA1C11F"
+    },
+    "MetricTransformations": [
+     {
+      "DefaultValue": 0,
+      "MetricName": "LambdaErrors",
+      "MetricNamespace": "TravelAI/dev",
+      "MetricValue": "1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/LambdaLogGroup/LambdaErrorMetric/Resource"
+   }
+  },
+  "AuthLogGroupF07A5C5F": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": "/aws/travel-ai/auth/dev",
+    "RetentionInDays": 7,
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/AuthLogGroup/Resource"
+   }
+  },
+  "ApplicationLogGroupE33FCF9B": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": "/aws/travel-ai/application/dev",
+    "RetentionInDays": 7,
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/ApplicationLogGroup/Resource"
+   }
+  },
+  "LogExportBucket0F4BAE73": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "BucketEncryption": {
+     "ServerSideEncryptionConfiguration": [
+      {
+       "ServerSideEncryptionByDefault": {
+        "SSEAlgorithm": "AES256"
+       }
+      }
+     ]
+    },
+    "BucketName": {
+     "Fn::Join": [
+      "",
+      [
+       "travel-ai-logs-dev-",
+       {
+        "Ref": "AWS::AccountId"
+       }
+      ]
+     ]
+    },
+    "LifecycleConfiguration": {
+     "Rules": [
+      {
+       "Id": "TransitionToIA",
+       "Status": "Enabled",
+       "Transitions": [
+        {
+         "StorageClass": "STANDARD_IA",
+         "TransitionInDays": 30
+        },
+        {
+         "StorageClass": "GLACIER",
+         "TransitionInDays": 90
+        }
+       ]
+      },
+      {
+       "ExpirationInDays": 365,
+       "Id": "DeleteOldLogs",
+       "Status": "Enabled"
+      }
+     ]
+    },
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "Tags": [
+     {
+      "Key": "aws-cdk:auto-delete-objects",
+      "Value": "true"
+     },
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/LogExportBucket/Resource"
+   }
+  },
+  "LogExportBucketPolicy1C6AF035": {
+   "Type": "AWS::S3::BucketPolicy",
+   "Properties": {
+    "Bucket": {
+     "Ref": "LogExportBucket0F4BAE73"
+    },
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:List*",
+        "s3:PutBucketPolicy"
+       ],
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": {
+         "Fn::GetAtt": [
+          "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+          "Arn"
+         ]
+        }
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "LogExportBucket0F4BAE73",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "LogExportBucket0F4BAE73",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": "s3:GetBucketAcl",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "logs.amazonaws.com"
+       },
+       "Resource": {
+        "Fn::GetAtt": [
+         "LogExportBucket0F4BAE73",
+         "Arn"
+        ]
+       }
+      },
+      {
+       "Action": "s3:PutObject",
+       "Condition": {
+        "StringEquals": {
+         "s3:x-amz-acl": "bucket-owner-full-control"
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "logs.amazonaws.com"
+       },
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          {
+           "Fn::GetAtt": [
+            "LogExportBucket0F4BAE73",
+            "Arn"
+           ]
+          },
+          "/*"
+         ]
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/LogExportBucket/Policy/Resource"
+   }
+  },
+  "LogExportBucketAutoDeleteObjectsCustomResource7477AA67": {
+   "Type": "Custom::S3AutoDeleteObjects",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+      "Arn"
+     ]
+    },
+    "BucketName": {
+     "Ref": "LogExportBucket0F4BAE73"
+    }
+   },
+   "DependsOn": [
+    "LogExportBucketPolicy1C6AF035"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/LogExportBucket/AutoDeleteObjectsCustomResource/Default"
+   }
+  },
+  "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role"
+   }
+  },
+  "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-956414396615-us-east-1",
+     "S3Key": "faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6.zip"
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x",
+    "Description": {
+     "Fn::Join": [
+      "",
+      [
+       "Lambda function for auto-deleting objects in ",
+       {
+        "Ref": "LogExportBucket0F4BAE73"
+       },
+       " S3 bucket."
+      ]
+     ]
+    }
+   },
+   "DependsOn": [
+    "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6",
+    "aws:asset:property": "Code"
+   }
+  },
+  "LogExportFunctionServiceRole09C28C51": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/LogExportFunction/ServiceRole/Resource"
+   }
+  },
+  "LogExportFunctionServiceRoleDefaultPolicyE1319335": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "LogExportBucket0F4BAE73",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "LogExportBucket0F4BAE73",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "logs:CreateExportTask",
+        "logs:DescribeExportTasks",
+        "logs:DescribeLogGroups"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "LogExportFunctionServiceRoleDefaultPolicyE1319335",
+    "Roles": [
+     {
+      "Ref": "LogExportFunctionServiceRole09C28C51"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/LogExportFunction/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "LogExportFunction1E3E782E": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "ZipFile": {
+      "Fn::Join": [
+       "",
+       [
+        "\nconst { CloudWatchLogsClient, CreateExportTaskCommand } = require('@aws-sdk/client-cloudwatch-logs');\n\nconst client = new CloudWatchLogsClient({});\n\nexports.handler = async (event) => {\n  const logGroups = [\n    '",
+        {
+         "Ref": "ApiLogGroup1DEDFC07"
+        },
+        "',\n    '",
+        {
+         "Ref": "LambdaLogGroup2CA1C11F"
+        },
+        "',\n    '",
+        {
+         "Ref": "AuthLogGroupF07A5C5F"
+        },
+        "',\n    '",
+        {
+         "Ref": "ApplicationLogGroupE33FCF9B"
+        },
+        "',\n  ];\n  \n  const now = Date.now();\n  const oneDayAgo = now - (24 * 60 * 60 * 1000);\n  \n  const results = [];\n  \n  for (const logGroupName of logGroups) {\n    try {\n      const command = new CreateExportTaskCommand({\n        logGroupName,\n        from: oneDayAgo,\n        to: now,\n        destination: '",
+        {
+         "Ref": "LogExportBucket0F4BAE73"
+        },
+        "',\n        destinationPrefix: logGroupName.replace(/\\//g, '-'),\n      });\n      \n      const response = await client.send(command);\n      results.push({ logGroupName, taskId: response.taskId, status: 'success' });\n    } catch (error) {\n      console.error(`Failed to export ${logGroupName}:`, error);\n      results.push({ logGroupName, error: error.message, status: 'failed' });\n    }\n  }\n  \n  return {\n    statusCode: 200,\n    body: JSON.stringify({ results }),\n  };\n};\n      "
+       ]
+      ]
+     }
+    },
+    "Environment": {
+     "Variables": {
+      "LOG_EXPORT_BUCKET": {
+       "Ref": "LogExportBucket0F4BAE73"
+      }
+     }
+    },
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "LogExportFunctionServiceRole09C28C51",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs18.x",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Timeout": 300
+   },
+   "DependsOn": [
+    "LogExportFunctionServiceRoleDefaultPolicyE1319335",
+    "LogExportFunctionServiceRole09C28C51"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/LogExportFunction/Resource"
+   }
+  },
+  "DailyLogExportRule25BEB48A": {
+   "Type": "AWS::Events::Rule",
+   "Properties": {
+    "Description": "Daily export of CloudWatch Logs to S3",
+    "ScheduleExpression": "cron(0 2 * * ? *)",
+    "State": "ENABLED",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Targets": [
+     {
+      "Arn": {
+       "Fn::GetAtt": [
+        "LogExportFunction1E3E782E",
+        "Arn"
+       ]
+      },
+      "Id": "Target0"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/DailyLogExportRule/Resource"
+   }
+  },
+  "DailyLogExportRuleAllowEventRuleTravelAIStackdevMonitoringStackLogExportFunctionD6A26A2253DA3359": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "LogExportFunction1E3E782E",
+      "Arn"
+     ]
+    },
+    "Principal": "events.amazonaws.com",
+    "SourceArn": {
+     "Fn::GetAtt": [
+      "DailyLogExportRule25BEB48A",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/DailyLogExportRule/AllowEventRuleTravelAIStackdevMonitoringStackLogExportFunctionD6A26A22"
+   }
+  },
+  "Api4xxErrorAlarm1006528F": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "WarningAlertTopicF3646732"
+     }
+    ],
+    "AlarmDescription": "Alert when API 4XX error rate exceeds threshold",
+    "AlarmName": "travel-ai-api-4xx-errors-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "DatapointsToAlarm": 2,
+    "EvaluationPeriods": 2,
+    "MetricName": "4XXError",
+    "Namespace": "AWS/ApiGateway",
+    "Period": 300,
+    "Statistic": "Sum",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 50,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/Api4xxErrorAlarm/Resource"
+   }
+  },
+  "Api5xxErrorAlarm05DAEAC3": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "CriticalAlertTopicA6C95D9D"
+     }
+    ],
+    "AlarmDescription": "Alert when API 5XX error rate exceeds threshold (critical)",
+    "AlarmName": "travel-ai-api-5xx-errors-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "DatapointsToAlarm": 2,
+    "EvaluationPeriods": 2,
+    "MetricName": "5XXError",
+    "Namespace": "AWS/ApiGateway",
+    "Period": 300,
+    "Statistic": "Sum",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 10,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/Api5xxErrorAlarm/Resource"
+   }
+  },
+  "ApiHighLatencyAlarm4FCDEADA": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "WarningAlertTopicF3646732"
+     }
+    ],
+    "AlarmDescription": "Alert when API p95 latency exceeds threshold",
+    "AlarmName": "travel-ai-api-high-latency-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "DatapointsToAlarm": 2,
+    "EvaluationPeriods": 3,
+    "ExtendedStatistic": "p95",
+    "MetricName": "Latency",
+    "Namespace": "AWS/ApiGateway",
+    "Period": 300,
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 3000,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/ApiHighLatencyAlarm/Resource"
+   }
+  },
+  "LambdaErrorAlarm646BFA4C": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "CriticalAlertTopicA6C95D9D"
+     }
+    ],
+    "AlarmDescription": "Alert when Lambda error count exceeds threshold",
+    "AlarmName": "travel-ai-lambda-errors-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "DatapointsToAlarm": 2,
+    "EvaluationPeriods": 2,
+    "MetricName": "Errors",
+    "Namespace": "AWS/Lambda",
+    "Period": 300,
+    "Statistic": "Sum",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 20,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/LambdaErrorAlarm/Resource"
+   }
+  },
+  "LambdaThrottleAlarmA29C5C15": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "WarningAlertTopicF3646732"
+     }
+    ],
+    "AlarmDescription": "Alert when Lambda functions are being throttled",
+    "AlarmName": "travel-ai-lambda-throttles-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "DatapointsToAlarm": 2,
+    "EvaluationPeriods": 2,
+    "MetricName": "Throttles",
+    "Namespace": "AWS/Lambda",
+    "Period": 300,
+    "Statistic": "Sum",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 10,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/LambdaThrottleAlarm/Resource"
+   }
+  },
+  "LambdaHighDurationAlarmA11AABD4": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "WarningAlertTopicF3646732"
+     }
+    ],
+    "AlarmDescription": "Alert when Lambda p95 duration exceeds threshold",
+    "AlarmName": "travel-ai-lambda-high-duration-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "DatapointsToAlarm": 2,
+    "EvaluationPeriods": 3,
+    "ExtendedStatistic": "p95",
+    "MetricName": "Duration",
+    "Namespace": "AWS/Lambda",
+    "Period": 300,
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 25000,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/LambdaHighDurationAlarm/Resource"
+   }
+  },
+  "LambdaConcurrentExecutionAlarm58A8D993": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "WarningAlertTopicF3646732"
+     }
+    ],
+    "AlarmDescription": "Alert when Lambda concurrent executions approach limit",
+    "AlarmName": "travel-ai-lambda-concurrent-execution-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "DatapointsToAlarm": 2,
+    "EvaluationPeriods": 2,
+    "MetricName": "ConcurrentExecutions",
+    "Namespace": "AWS/Lambda",
+    "Period": 60,
+    "Statistic": "Maximum",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 50,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/LambdaConcurrentExecutionAlarm/Resource"
+   }
+  },
+  "UsersTableThrottleAlarm5EE12A47": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "WarningAlertTopicF3646732"
+     }
+    ],
+    "AlarmDescription": "Alert when Users table experiences throttling",
+    "AlarmName": "travel-ai-users-table-throttle-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "DatapointsToAlarm": 2,
+    "EvaluationPeriods": 2,
+    "MetricName": "UserErrors",
+    "Namespace": "AWS/DynamoDB",
+    "Period": 300,
+    "Statistic": "Sum",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 10,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/UsersTableThrottleAlarm/Resource"
+   }
+  },
+  "BookingsTableThrottleAlarmB86794CF": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "WarningAlertTopicF3646732"
+     }
+    ],
+    "AlarmDescription": "Alert when Bookings table experiences throttling",
+    "AlarmName": "travel-ai-bookings-table-throttle-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "DatapointsToAlarm": 2,
+    "EvaluationPeriods": 2,
+    "MetricName": "UserErrors",
+    "Namespace": "AWS/DynamoDB",
+    "Period": 300,
+    "Statistic": "Sum",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 10,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/BookingsTableThrottleAlarm/Resource"
+   }
+  },
+  "TravelDataTableThrottleAlarm15EF3BC9": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "WarningAlertTopicF3646732"
+     }
+    ],
+    "AlarmDescription": "Alert when TravelData table experiences throttling",
+    "AlarmName": "travel-ai-traveldata-table-throttle-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "DatapointsToAlarm": 2,
+    "EvaluationPeriods": 2,
+    "MetricName": "UserErrors",
+    "Namespace": "AWS/DynamoDB",
+    "Period": 300,
+    "Statistic": "Sum",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 10,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/TravelDataTableThrottleAlarm/Resource"
+   }
+  },
+  "UsersTableHighLatencyAlarmFD9E0BE1": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "WarningAlertTopicF3646732"
+     }
+    ],
+    "AlarmDescription": "Alert when Users table latency exceeds threshold",
+    "AlarmName": "travel-ai-users-table-high-latency-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "DatapointsToAlarm": 2,
+    "Dimensions": [
+     {
+      "Name": "Operation",
+      "Value": "GetItem"
+     },
+     {
+      "Name": "TableName",
+      "Value": {
+       "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackUsersTable38E275A8Ref"
+      }
+     }
+    ],
+    "EvaluationPeriods": 3,
+    "MetricName": "SuccessfulRequestLatency",
+    "Namespace": "AWS/DynamoDB",
+    "Period": 300,
+    "Statistic": "Average",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 100,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/UsersTableHighLatencyAlarm/Resource"
+   }
+  },
+  "DynamoDbSystemErrorsAlarm7616DE01": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "CriticalAlertTopicA6C95D9D"
+     }
+    ],
+    "AlarmDescription": "Alert when DynamoDB experiences system errors",
+    "AlarmName": "travel-ai-dynamodb-system-errors-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "DatapointsToAlarm": 2,
+    "EvaluationPeriods": 2,
+    "Metrics": [
+     {
+      "Expression": "users + bookings + travelData",
+      "Id": "expr_1",
+      "ReturnData": true
+     },
+     {
+      "Id": "users",
+      "MetricStat": {
+       "Metric": {
+        "Dimensions": [
+         {
+          "Name": "Operation",
+          "Value": "GetItem"
+         },
+         {
+          "Name": "TableName",
+          "Value": {
+           "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackUsersTable38E275A8Ref"
+          }
+         }
+        ],
+        "MetricName": "SystemErrors",
+        "Namespace": "AWS/DynamoDB"
+       },
+       "Period": 300,
+       "Stat": "Sum"
+      },
+      "ReturnData": false
+     },
+     {
+      "Id": "bookings",
+      "MetricStat": {
+       "Metric": {
+        "Dimensions": [
+         {
+          "Name": "Operation",
+          "Value": "GetItem"
+         },
+         {
+          "Name": "TableName",
+          "Value": {
+           "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackBookingsTable5CFBA1B3Ref"
+          }
+         }
+        ],
+        "MetricName": "SystemErrors",
+        "Namespace": "AWS/DynamoDB"
+       },
+       "Period": 300,
+       "Stat": "Sum"
+      },
+      "ReturnData": false
+     },
+     {
+      "Id": "travelData",
+      "MetricStat": {
+       "Metric": {
+        "Dimensions": [
+         {
+          "Name": "Operation",
+          "Value": "GetItem"
+         },
+         {
+          "Name": "TableName",
+          "Value": {
+           "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackTravelDataTable2366BB89Ref"
+          }
+         }
+        ],
+        "MetricName": "SystemErrors",
+        "Namespace": "AWS/DynamoDB"
+       },
+       "Period": 300,
+       "Stat": "Sum"
+      },
+      "ReturnData": false
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 5,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/DynamoDbSystemErrorsAlarm/Resource"
+   }
+  },
+  "LowBookingRateAlarmD1AE2674": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmDescription": "Alert when booking rate drops below expected threshold",
+    "AlarmName": "travel-ai-low-booking-rate-dev",
+    "ComparisonOperator": "LessThanThreshold",
+    "DatapointsToAlarm": 2,
+    "EvaluationPeriods": 2,
+    "MetricName": "BookingsCreated",
+    "Namespace": "TravelAI/dev",
+    "Period": 3600,
+    "Statistic": "Sum",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 1,
+    "TreatMissingData": "breaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/LowBookingRateAlarm/Resource"
+   }
+  },
+  "HighSearchFailureAlarm6EDBB2C2": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "WarningAlertTopicF3646732"
+     }
+    ],
+    "AlarmDescription": "Alert when search failure rate exceeds threshold",
+    "AlarmName": "travel-ai-high-search-failures-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "DatapointsToAlarm": 2,
+    "EvaluationPeriods": 2,
+    "MetricName": "SearchFailures",
+    "Namespace": "TravelAI/dev",
+    "Period": 300,
+    "Statistic": "Sum",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 20,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/HighSearchFailureAlarm/Resource"
+   }
+  },
+  "XRayHighErrorRateAlarm9A5C7338": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "CriticalAlertTopicA6C95D9D"
+     }
+    ],
+    "AlarmDescription": "Alert when X-Ray trace error rate exceeds threshold",
+    "AlarmName": "travel-ai-xray-high-error-rate-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "DatapointsToAlarm": 2,
+    "EvaluationPeriods": 2,
+    "Metrics": [
+     {
+      "Expression": "(faultCount / totalCount) * 100",
+      "Id": "expr_1",
+      "ReturnData": true
+     },
+     {
+      "Id": "faultCount",
+      "MetricStat": {
+       "Metric": {
+        "MetricName": "FaultCount",
+        "Namespace": "AWS/XRay"
+       },
+       "Period": 300,
+       "Stat": "Sum"
+      },
+      "ReturnData": false
+     },
+     {
+      "Id": "totalCount",
+      "MetricStat": {
+       "Metric": {
+        "MetricName": "TraceCount",
+        "Namespace": "AWS/XRay"
+       },
+       "Period": 300,
+       "Stat": "Sum"
+      },
+      "ReturnData": false
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 10,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/XRayHighErrorRateAlarm/Resource"
+   }
+  },
+  "XRayHighLatencyAlarm9CC9F8F4": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "WarningAlertTopicF3646732"
+     }
+    ],
+    "AlarmDescription": "Alert when X-Ray trace latency exceeds threshold",
+    "AlarmName": "travel-ai-xray-high-latency-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "DatapointsToAlarm": 2,
+    "EvaluationPeriods": 3,
+    "ExtendedStatistic": "p95",
+    "MetricName": "ResponseTime",
+    "Namespace": "AWS/XRay",
+    "Period": 300,
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 3000,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/XRayHighLatencyAlarm/Resource"
+   }
+  },
+  "CriticalSystemHealthAlarm0826F196": {
+   "Type": "AWS::CloudWatch::CompositeAlarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "CriticalAlertTopicA6C95D9D"
+     }
+    ],
+    "AlarmDescription": "Composite alarm for critical system health issues",
+    "AlarmName": "travel-ai-critical-system-health-dev",
+    "AlarmRule": {
+     "Fn::Join": [
+      "",
+      [
+       "(ALARM(\"",
+       {
+        "Fn::GetAtt": [
+         "Api5xxErrorAlarm05DAEAC3",
+         "Arn"
+        ]
+       },
+       "\") OR ALARM(\"",
+       {
+        "Fn::GetAtt": [
+         "LambdaErrorAlarm646BFA4C",
+         "Arn"
+        ]
+       },
+       "\") OR ALARM(\"",
+       {
+        "Fn::GetAtt": [
+         "DynamoDbSystemErrorsAlarm7616DE01",
+         "Arn"
+        ]
+       },
+       "\"))"
+      ]
+     ]
+    },
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/CriticalSystemHealthAlarm/Resource"
+   }
+  },
+  "PerformanceDegradationAlarmBAB7237A": {
+   "Type": "AWS::CloudWatch::CompositeAlarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "WarningAlertTopicF3646732"
+     }
+    ],
+    "AlarmDescription": "Composite alarm for performance degradation across services",
+    "AlarmName": "travel-ai-performance-degradation-dev",
+    "AlarmRule": {
+     "Fn::Join": [
+      "",
+      [
+       "(ALARM(\"",
+       {
+        "Fn::GetAtt": [
+         "ApiHighLatencyAlarm4FCDEADA",
+         "Arn"
+        ]
+       },
+       "\") AND ALARM(\"",
+       {
+        "Fn::GetAtt": [
+         "LambdaHighDurationAlarmA11AABD4",
+         "Arn"
+        ]
+       },
+       "\"))"
+      ]
+     ]
+    },
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/PerformanceDegradationAlarm/Resource"
+   }
+  },
+  "OverviewDashboard4DD322D9": {
+   "Type": "AWS::CloudWatch::Dashboard",
+   "Properties": {
+    "DashboardBody": {
+     "Fn::Join": [
+      "",
+      [
+       "{\"widgets\":[{\"type\":\"metric\",\"width\":6,\"height\":3,\"x\":0,\"y\":0,\"properties\":{\"view\":\"singleValue\",\"title\":\"API Errors (Last Hour)\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"TravelAI/dev\",\"ApiErrors\",{\"period\":3600,\"stat\":\"Sum\"}]]}},{\"type\":\"metric\",\"width\":6,\"height\":3,\"x\":6,\"y\":0,\"properties\":{\"view\":\"singleValue\",\"title\":\"Lambda Errors (Last Hour)\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"TravelAI/dev\",\"LambdaErrors\",{\"period\":3600,\"stat\":\"Sum\"}]]}},{\"type\":\"metric\",\"width\":6,\"height\":3,\"x\":12,\"y\":0,\"properties\":{\"view\":\"singleValue\",\"title\":\"Users Table Read Capacity\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/DynamoDB\",\"ConsumedReadCapacityUnits\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackUsersTable38E275A8Ref"
+       },
+       "\",{\"stat\":\"Sum\"}]]}},{\"type\":\"metric\",\"width\":6,\"height\":3,\"x\":18,\"y\":0,\"properties\":{\"view\":\"singleValue\",\"title\":\"Bookings Table Write Capacity\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/DynamoDB\",\"ConsumedWriteCapacityUnits\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackBookingsTable5CFBA1B3Ref"
+       },
+       "\",{\"stat\":\"Sum\"}]]}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":0,\"y\":3,\"properties\":{\"view\":\"timeSeries\",\"title\":\"API Error Trend\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"TravelAI/dev\",\"ApiErrors\",{\"color\":\"#d62728\",\"label\":\"API Errors\",\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":12,\"y\":3,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Lambda Error Trend\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"TravelAI/dev\",\"LambdaErrors\",{\"color\":\"#ff7f0e\",\"label\":\"Lambda Errors\",\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":0,\"y\":9,\"properties\":{\"view\":\"timeSeries\",\"title\":\"DynamoDB Read Capacity\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/DynamoDB\",\"ConsumedReadCapacityUnits\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackUsersTable38E275A8Ref"
+       },
+       "\",{\"color\":\"#1f77b4\",\"label\":\"Users Table\",\"stat\":\"Sum\"}],[\"AWS/DynamoDB\",\"ConsumedReadCapacityUnits\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackBookingsTable5CFBA1B3Ref"
+       },
+       "\",{\"color\":\"#2ca02c\",\"label\":\"Bookings Table\",\"stat\":\"Sum\"}],[\"AWS/DynamoDB\",\"ConsumedReadCapacityUnits\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackTravelDataTable2366BB89Ref"
+       },
+       "\",{\"color\":\"#9467bd\",\"label\":\"TravelData Table\",\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":12,\"y\":9,\"properties\":{\"view\":\"timeSeries\",\"title\":\"DynamoDB Write Capacity\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/DynamoDB\",\"ConsumedWriteCapacityUnits\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackUsersTable38E275A8Ref"
+       },
+       "\",{\"color\":\"#1f77b4\",\"label\":\"Users Table\",\"stat\":\"Sum\"}],[\"AWS/DynamoDB\",\"ConsumedWriteCapacityUnits\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackBookingsTable5CFBA1B3Ref"
+       },
+       "\",{\"color\":\"#2ca02c\",\"label\":\"Bookings Table\",\"stat\":\"Sum\"}],[\"AWS/DynamoDB\",\"ConsumedWriteCapacityUnits\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackTravelDataTable2366BB89Ref"
+       },
+       "\",{\"color\":\"#9467bd\",\"label\":\"TravelData Table\",\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":8,\"height\":6,\"x\":0,\"y\":15,\"properties\":{\"view\":\"timeSeries\",\"title\":\"User Registrations\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"TravelAI/dev\",\"UserRegistrations\",{\"color\":\"#2ca02c\",\"label\":\"New Users\",\"period\":3600,\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":8,\"height\":6,\"x\":8,\"y\":15,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Bookings Created\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"TravelAI/dev\",\"BookingsCreated\",{\"color\":\"#1f77b4\",\"label\":\"New Bookings\",\"period\":3600,\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":8,\"height\":6,\"x\":16,\"y\":15,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Search Queries\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"TravelAI/dev\",\"SearchQueries\",{\"color\":\"#9467bd\",\"label\":\"Searches\",\"period\":3600,\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}}]}"
+      ]
+     ]
+    },
+    "DashboardName": "TravelAI-Overview-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/OverviewDashboard/Resource"
+   }
+  },
+  "ApiLambdaDashboardD86C2912": {
+   "Type": "AWS::CloudWatch::Dashboard",
+   "Properties": {
+    "DashboardBody": {
+     "Fn::Join": [
+      "",
+      [
+       "{\"widgets\":[{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":0,\"y\":0,\"properties\":{\"view\":\"timeSeries\",\"title\":\"API Request Count\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/ApiGateway\",\"Count\",{\"color\":\"#1f77b4\",\"label\":\"Total Requests\",\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":12,\"y\":0,\"properties\":{\"view\":\"timeSeries\",\"title\":\"API Error Rate\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/ApiGateway\",\"4XXError\",{\"color\":\"#ff7f0e\",\"label\":\"4XX Errors\",\"stat\":\"Sum\"}],[\"AWS/ApiGateway\",\"5XXError\",{\"color\":\"#d62728\",\"label\":\"5XX Errors\",\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":0,\"y\":6,\"properties\":{\"view\":\"timeSeries\",\"title\":\"API Latency (Percentiles)\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/ApiGateway\",\"Latency\",{\"color\":\"#2ca02c\",\"label\":\"p50\",\"stat\":\"p50\"}],[\"AWS/ApiGateway\",\"Latency\",{\"color\":\"#ff7f0e\",\"label\":\"p95\",\"stat\":\"p95\"}],[\"AWS/ApiGateway\",\"Latency\",{\"color\":\"#d62728\",\"label\":\"p99\",\"stat\":\"p99\"}]],\"yAxis\":{\"left\":{\"label\":\"Milliseconds\",\"min\":0}}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":12,\"y\":6,\"properties\":{\"view\":\"timeSeries\",\"title\":\"API Integration Latency\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/ApiGateway\",\"IntegrationLatency\",{\"color\":\"#1f77b4\",\"label\":\"Avg Integration Latency\"}]],\"yAxis\":{\"left\":{\"label\":\"Milliseconds\",\"min\":0}}}},{\"type\":\"metric\",\"width\":8,\"height\":6,\"x\":0,\"y\":12,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Lambda Invocations\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/Lambda\",\"Invocations\",{\"color\":\"#1f77b4\",\"label\":\"Total Invocations\",\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":8,\"height\":6,\"x\":8,\"y\":12,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Lambda Errors\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/Lambda\",\"Errors\",{\"color\":\"#d62728\",\"label\":\"Errors\",\"stat\":\"Sum\"}],[\"AWS/Lambda\",\"Throttles\",{\"color\":\"#ff7f0e\",\"label\":\"Throttles\",\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":8,\"height\":6,\"x\":16,\"y\":12,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Lambda Concurrent Executions\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/Lambda\",\"ConcurrentExecutions\",{\"color\":\"#9467bd\",\"label\":\"Max Concurrent\",\"stat\":\"Maximum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":0,\"y\":18,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Lambda Duration (Percentiles)\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/Lambda\",\"Duration\",{\"color\":\"#2ca02c\",\"label\":\"p50\",\"stat\":\"p50\"}],[\"AWS/Lambda\",\"Duration\",{\"color\":\"#ff7f0e\",\"label\":\"p95\",\"stat\":\"p95\"}],[\"AWS/Lambda\",\"Duration\",{\"color\":\"#d62728\",\"label\":\"p99\",\"stat\":\"p99\"}]],\"yAxis\":{\"left\":{\"label\":\"Milliseconds\",\"min\":0}}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":12,\"y\":18,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Lambda Error Rate %\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[{\"label\":\"Error Rate %\",\"color\":\"#d62728\",\"expression\":\"(errors / invocations) * 100\"}],[\"AWS/Lambda\",\"Errors\",{\"id\":\"errors\",\"visible\":false,\"stat\":\"Sum\"}],[\"AWS/Lambda\",\"Invocations\",{\"id\":\"invocations\",\"visible\":false,\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"label\":\"Percentage\",\"min\":0,\"max\":100}}}},{\"type\":\"metric\",\"width\":24,\"height\":6,\"x\":0,\"y\":24,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Application Errors by Source\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"TravelAI/dev\",\"ApiErrors\",{\"color\":\"#d62728\",\"label\":\"API Errors\",\"stat\":\"Sum\"}],[\"TravelAI/dev\",\"LambdaErrors\",{\"color\":\"#ff7f0e\",\"label\":\"Lambda Errors\",\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}}]}"
+      ]
+     ]
+    },
+    "DashboardName": "TravelAI-API-Lambda-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/ApiLambdaDashboard/Resource"
+   }
+  },
+  "DatabaseDashboard4B2EFB2E": {
+   "Type": "AWS::CloudWatch::Dashboard",
+   "Properties": {
+    "DashboardBody": {
+     "Fn::Join": [
+      "",
+      [
+       "{\"widgets\":[{\"type\":\"metric\",\"width\":8,\"height\":6,\"x\":0,\"y\":0,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Users Table - Read Capacity\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/DynamoDB\",\"ConsumedReadCapacityUnits\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackUsersTable38E275A8Ref"
+       },
+       "\",{\"color\":\"#1f77b4\",\"label\":\"Consumed RCU\",\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":8,\"height\":6,\"x\":8,\"y\":0,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Bookings Table - Read Capacity\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/DynamoDB\",\"ConsumedReadCapacityUnits\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackBookingsTable5CFBA1B3Ref"
+       },
+       "\",{\"color\":\"#2ca02c\",\"label\":\"Consumed RCU\",\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":8,\"height\":6,\"x\":16,\"y\":0,\"properties\":{\"view\":\"timeSeries\",\"title\":\"TravelData Table - Read Capacity\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/DynamoDB\",\"ConsumedReadCapacityUnits\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackTravelDataTable2366BB89Ref"
+       },
+       "\",{\"color\":\"#9467bd\",\"label\":\"Consumed RCU\",\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":8,\"height\":6,\"x\":0,\"y\":6,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Users Table - Write Capacity\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/DynamoDB\",\"ConsumedWriteCapacityUnits\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackUsersTable38E275A8Ref"
+       },
+       "\",{\"color\":\"#1f77b4\",\"label\":\"Consumed WCU\",\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":8,\"height\":6,\"x\":8,\"y\":6,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Bookings Table - Write Capacity\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/DynamoDB\",\"ConsumedWriteCapacityUnits\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackBookingsTable5CFBA1B3Ref"
+       },
+       "\",{\"color\":\"#2ca02c\",\"label\":\"Consumed WCU\",\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":8,\"height\":6,\"x\":16,\"y\":6,\"properties\":{\"view\":\"timeSeries\",\"title\":\"TravelData Table - Write Capacity\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/DynamoDB\",\"ConsumedWriteCapacityUnits\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackTravelDataTable2366BB89Ref"
+       },
+       "\",{\"color\":\"#9467bd\",\"label\":\"Consumed WCU\",\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":8,\"height\":6,\"x\":0,\"y\":12,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Users Table - Latency\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/DynamoDB\",\"SuccessfulRequestLatency\",\"Operation\",\"GetItem\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackUsersTable38E275A8Ref"
+       },
+       "\",{\"color\":\"#1f77b4\",\"label\":\"Avg Latency\"}]],\"yAxis\":{\"left\":{\"label\":\"Milliseconds\",\"min\":0}}}},{\"type\":\"metric\",\"width\":8,\"height\":6,\"x\":8,\"y\":12,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Bookings Table - Latency\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/DynamoDB\",\"SuccessfulRequestLatency\",\"Operation\",\"GetItem\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackBookingsTable5CFBA1B3Ref"
+       },
+       "\",{\"color\":\"#2ca02c\",\"label\":\"Avg Latency\"}]],\"yAxis\":{\"left\":{\"label\":\"Milliseconds\",\"min\":0}}}},{\"type\":\"metric\",\"width\":8,\"height\":6,\"x\":16,\"y\":12,\"properties\":{\"view\":\"timeSeries\",\"title\":\"TravelData Table - Latency\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/DynamoDB\",\"SuccessfulRequestLatency\",\"Operation\",\"GetItem\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackTravelDataTable2366BB89Ref"
+       },
+       "\",{\"color\":\"#9467bd\",\"label\":\"Avg Latency\"}]],\"yAxis\":{\"left\":{\"label\":\"Milliseconds\",\"min\":0}}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":0,\"y\":18,\"properties\":{\"view\":\"timeSeries\",\"title\":\"DynamoDB Throttle Events\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/DynamoDB\",\"UserErrors\",{\"color\":\"#1f77b4\",\"label\":\"Users Table\",\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":12,\"y\":18,\"properties\":{\"view\":\"timeSeries\",\"title\":\"DynamoDB System Errors\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/DynamoDB\",\"SystemErrors\",\"Operation\",\"GetItem\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackUsersTable38E275A8Ref"
+       },
+       "\",{\"color\":\"#1f77b4\",\"label\":\"Users Table\",\"stat\":\"Sum\"}],[\"AWS/DynamoDB\",\"SystemErrors\",\"Operation\",\"GetItem\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackBookingsTable5CFBA1B3Ref"
+       },
+       "\",{\"color\":\"#2ca02c\",\"label\":\"Bookings Table\",\"stat\":\"Sum\"}],[\"AWS/DynamoDB\",\"SystemErrors\",\"Operation\",\"GetItem\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackTravelDataTable2366BB89Ref"
+       },
+       "\",{\"color\":\"#9467bd\",\"label\":\"TravelData Table\",\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}},{\"type\":\"metric\",\"width\":24,\"height\":6,\"x\":0,\"y\":24,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Conditional Check Failures\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/DynamoDB\",\"ConditionalCheckFailedRequests\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackUsersTable38E275A8Ref"
+       },
+       "\",{\"color\":\"#1f77b4\",\"label\":\"Users Table\",\"stat\":\"Sum\"}],[\"AWS/DynamoDB\",\"ConditionalCheckFailedRequests\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackBookingsTable5CFBA1B3Ref"
+       },
+       "\",{\"color\":\"#2ca02c\",\"label\":\"Bookings Table\",\"stat\":\"Sum\"}],[\"AWS/DynamoDB\",\"ConditionalCheckFailedRequests\",\"TableName\",\"",
+       {
+        "Ref": "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackTravelDataTable2366BB89Ref"
+       },
+       "\",{\"color\":\"#9467bd\",\"label\":\"TravelData Table\",\"stat\":\"Sum\"}]],\"yAxis\":{\"left\":{\"min\":0}}}}]}"
+      ]
+     ]
+    },
+    "DashboardName": "TravelAI-Database-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/DatabaseDashboard/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/12R3W7CMAyFn2X3IWOwFwCm7WY/qOx+ShOvGJK4ihPQFPXd11AobFc+53yJbckzOXucyumdOvJEm/3EYi3zO3AEs4lK70UPvjJ7lvmTWtRi9e0HsUk164BtRPIlvfWdsNT0X16peQmU2sJH/QYxoH5GGyEUcOs7wXOZl0nvIRZ2VkNZk0X9c40H389SrjZK5ufk9WWbW72G4JD5tBcqJ3NFFgo41WvXSz84gI/99lU6P+trJ7SlZI4q6q3MC6uCK+gsyLXEGGHM/yVPirc1qWAKG03XiVXiSK4CphT0MGzUf9A60AENhKViEAtmiP15GvRN+fORYptiJzwZkDu+P8zm8qFcdceIk5B8RAeyGuov+O0ZJPIBAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "AlarmTopicArn": {
+   "Description": "SNS Topic ARN for CloudWatch Alarms (Legacy - Critical)",
+   "Value": {
+    "Ref": "CriticalAlertTopicA6C95D9D"
+   },
+   "Export": {
+    "Name": "TravelAI-AlarmTopicArn-dev"
+   }
+  },
+  "CriticalAlertTopicArn": {
+   "Description": "SNS Topic ARN for Critical Alerts",
+   "Value": {
+    "Ref": "CriticalAlertTopicA6C95D9D"
+   },
+   "Export": {
+    "Name": "TravelAI-CriticalAlertTopicArn-dev"
+   }
+  },
+  "WarningAlertTopicArn": {
+   "Description": "SNS Topic ARN for Warning Alerts",
+   "Value": {
+    "Ref": "WarningAlertTopicF3646732"
+   },
+   "Export": {
+    "Name": "TravelAI-WarningAlertTopicArn-dev"
+   }
+  },
+  "InfoAlertTopicArn": {
+   "Description": "SNS Topic ARN for Info Alerts",
+   "Value": {
+    "Ref": "InfoAlertTopicD8319528"
+   },
+   "Export": {
+    "Name": "TravelAI-InfoAlertTopicArn-dev"
+   }
+  },
+  "ApiLogGroupName": {
+   "Description": "API Log Group Name",
+   "Value": {
+    "Ref": "ApiLogGroup1DEDFC07"
+   },
+   "Export": {
+    "Name": "TravelAI-ApiLogGroupName-dev"
+   }
+  },
+  "LambdaLogGroupName": {
+   "Description": "Lambda Log Group Name",
+   "Value": {
+    "Ref": "LambdaLogGroup2CA1C11F"
+   },
+   "Export": {
+    "Name": "TravelAI-LambdaLogGroupName-dev"
+   }
+  },
+  "AuthLogGroupName": {
+   "Description": "Auth Log Group Name",
+   "Value": {
+    "Ref": "AuthLogGroupF07A5C5F"
+   },
+   "Export": {
+    "Name": "TravelAI-AuthLogGroupName-dev"
+   }
+  },
+  "ApplicationLogGroupName": {
+   "Description": "Application Log Group Name",
+   "Value": {
+    "Ref": "ApplicationLogGroupE33FCF9B"
+   },
+   "Export": {
+    "Name": "TravelAI-ApplicationLogGroupName-dev"
+   }
+  },
+  "OverviewDashboardName": {
+   "Description": "Overview Dashboard Name",
+   "Value": {
+    "Ref": "OverviewDashboard4DD322D9"
+   },
+   "Export": {
+    "Name": "TravelAI-OverviewDashboardName-dev"
+   }
+  },
+  "ApiLambdaDashboardName": {
+   "Description": "API & Lambda Dashboard Name",
+   "Value": {
+    "Ref": "ApiLambdaDashboardD86C2912"
+   },
+   "Export": {
+    "Name": "TravelAI-ApiLambdaDashboardName-dev"
+   }
+  },
+  "DatabaseDashboardName": {
+   "Description": "Database Dashboard Name",
+   "Value": {
+    "Ref": "DatabaseDashboard4B2EFB2E"
+   },
+   "Export": {
+    "Name": "TravelAI-DatabaseDashboardName-dev"
+   }
+  },
+  "LogExportBucketName": {
+   "Description": "S3 Bucket for Log Export",
+   "Value": {
+    "Ref": "LogExportBucket0F4BAE73"
+   },
+   "Export": {
+    "Name": "TravelAI-LogExportBucketName-dev"
+   }
+  },
+  "TravelAIStackdevMonitoringStackCriticalAlertTopic12E789B3Ref": {
+   "Value": {
+    "Ref": "CriticalAlertTopicA6C95D9D"
+   }
+  },
+  "TravelAIStackdevMonitoringStackInfoAlertTopic8141A9BFRef": {
+   "Value": {
+    "Ref": "InfoAlertTopicD8319528"
+   }
+  },
+  "TravelAIStackdevMonitoringStackWarningAlertTopic1BD8396DRef": {
+   "Value": {
+    "Ref": "WarningAlertTopicF3646732"
+   }
+  }
+ },
+ "Parameters": {
+  "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackUsersTable38E275A8Ref": {
+   "Type": "String"
+  },
+  "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackBookingsTable5CFBA1B3Ref": {
+   "Type": "String"
+  },
+  "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackTravelDataTable2366BB89Ref": {
+   "Type": "String"
+  }
+ }
+}

@@ -1,0 +1,120 @@
+═══════════════════════════════════════════════════════════
+🚌 TRAVEL AI - BUS BOOKING CONFIRMATION
+═══════════════════════════════════════════════════════════
+
+Dear {{userName}},
+
+Your bus ticket has been confirmed! Get ready for a comfortable 
+and convenient journey.
+
+───────────────────────────────────────────────────────────
+✓ BOOKING CONFIRMED
+───────────────────────────────────────────────────────────
+
+Booking ID:          {{bookingId}}
+Confirmation Code:   {{confirmationCode}}
+Booking Date:        {{bookingDate}}
+
+───────────────────────────────────────────────────────────
+🚍 JOURNEY DETAILS
+───────────────────────────────────────────────────────────
+
+DEPARTURE
+{{departureTime}}
+{{departureLocation}}
+{{departureAddress}}
+
+        ↓ {{duration}} • {{busOperator}}
+
+ARRIVAL
+{{arrivalTime}}
+{{arrivalLocation}}
+{{arrivalAddress}}
+
+Travel Date:         {{travelDate}}
+Bus Operator:        {{busOperator}}
+Bus Number:          {{busNumber}}
+Seat(s):             {{seatNumbers}}
+{{#busType}}
+Bus Type:            {{busType}}
+{{/busType}}
+
+───────────────────────────────────────────────────────────
+✨ ONBOARD AMENITIES
+───────────────────────────────────────────────────────────
+{{#amenities}}
+{{#hasWifi}}• WiFi{{/hasWifi}}
+{{#hasAC}}• Air Conditioning{{/hasAC}}
+{{#hasCharging}}• Charging Ports{{/hasCharging}}
+{{#hasRestroom}}• Restroom{{/hasRestroom}}
+{{#hasRefreshments}}• Refreshments{{/hasRefreshments}}
+{{#hasEntertainment}}• Entertainment{{/hasEntertainment}}
+{{/amenities}}
+
+───────────────────────────────────────────────────────────
+👥 PASSENGER DETAILS
+───────────────────────────────────────────────────────────
+
+Number of Passengers: {{travelers}}
+{{#passengerNames}}
+Passenger {{passengerNumber}}: {{passengerName}}
+{{/passengerNames}}
+
+───────────────────────────────────────────────────────────
+💳 PAYMENT SUMMARY
+───────────────────────────────────────────────────────────
+
+Ticket Price:        {{currency}} {{ticketPrice}}
+{{#bookingFee}}
+Booking Fee:         {{currency}} {{bookingFee}}
+{{/bookingFee}}
+{{#taxes}}
+Taxes & Fees:        {{currency}} {{taxes}}
+{{/taxes}}
+─────────────────────────────────────────────────────────── 
+TOTAL PAID:          {{currency}} {{totalAmount}}
+───────────────────────────────────────────────────────────
+
+Payment Method:      {{paymentMethod}}
+
+───────────────────────────────────────────────────────────
+📱 IMPORTANT INFORMATION
+───────────────────────────────────────────────────────────
+
+• Mobile Ticket: Show your confirmation code when boarding or 
+  use our mobile app.
+
+• Boarding Time: Please arrive at the departure point at least 
+  15 minutes before departure.
+
+• Baggage: Check baggage allowance with your operator. Additional 
+  fees may apply for excess baggage.
+
+• Boarding Point: {{departureLocation}} - {{departureAddress}}
+
+───────────────────────────────────────────────────────────
+
+View your full itinerary: {{bookingUrl}}
+
+Need to make changes? Visit your dashboard to modify or cancel 
+your booking. Cancellation policies apply.
+
+Questions? Contact us:
+Email: support@travelai.com
+Phone: {{supportPhone}}
+
+───────────────────────────────────────────────────────────
+
+Have a safe journey! 🌟
+
+© 2024 Travel AI. All rights reserved.
+
+My Dashboard: {{dashboardUrl}}
+Email Preferences: {{preferencesUrl}}
+Help Center: {{helpUrl}}
+Unsubscribe: {{unsubscribeUrl}}
+
+Travel AI, Inc.
+123 Travel Street, San Francisco, CA 94102
+
+═══════════════════════════════════════════════════════════

@@ -16,7 +16,7 @@ This guide explains how to configure Amazon Bedrock access for the Travel AI App
 The Travel AI Application uses the following Bedrock models:
 
 ### 1. Claude 3 Sonnet (Primary Recommendation Model)
-- **Model ID**: `anthropic.claude-3-sonnet-20240229-v1:0`
+- **Model ID**: `us.amazon.nova-premier-v1:0`
 - **Provider**: Anthropic
 - **Use Case**: Primary model for travel recommendations and conversational AI
 - **Features**: 
@@ -26,7 +26,7 @@ The Travel AI Application uses the following Bedrock models:
 - **Cost**: ~$3 per 1M input tokens, ~$15 per 1M output tokens
 
 ### 2. Claude 3 Haiku (Fast Response Model)
-- **Model ID**: `anthropic.claude-3-haiku-20240307-v1:0`
+- **Model ID**: `us.amazon.nova-premier-v1:0`
 - **Provider**: Anthropic
 - **Use Case**: Fast responses for search suggestions and quick queries
 - **Features**:
@@ -128,8 +128,8 @@ The CDK stack automatically creates IAM roles with Bedrock permissions. Verify t
     "bedrock:InvokeModelWithResponseStream"
   ],
   "Resource": [
-    "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-3-sonnet-20240229-v1:0",
-    "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-3-haiku-20240307-v1:0",
+    "arn:aws:bedrock:us-east-1::foundation-model/us.amazon.nova-premier-v1:0",
+    "arn:aws:bedrock:us-east-1::foundation-model/us.amazon.nova-premier-v1:0",
     "arn:aws:bedrock:us-east-1::foundation-model/amazon.titan-embed-text-v1",
     "arn:aws:bedrock:us-east-1::foundation-model/amazon.titan-text-express-v1"
   ]
@@ -165,8 +165,8 @@ const client = new BedrockRuntimeClient({ region: 'us-east-1' });
 
 async function testBedrockAccess() {
   const models = [
-    'anthropic.claude-3-sonnet-20240229-v1:0',
-    'anthropic.claude-3-haiku-20240307-v1:0',
+    'us.amazon.nova-premier-v1:0',
+    'us.amazon.nova-premier-v1:0',
     'amazon.titan-embed-text-v1',
     'amazon.titan-text-express-v1',
   ];
@@ -231,10 +231,10 @@ node test-bedrock-access.js
 
 Expected output:
 ```
-Testing anthropic.claude-3-sonnet-20240229-v1:0...
-✅ anthropic.claude-3-sonnet-20240229-v1:0 - Access granted and working
-Testing anthropic.claude-3-haiku-20240307-v1:0...
-✅ anthropic.claude-3-haiku-20240307-v1:0 - Access granted and working
+Testing us.amazon.nova-premier-v1:0..
+✅ us.amazon.nova-premier-v1:0 - Access granted and working
+Testing us.amazon.nova-premier-v1:0..
+✅ us.amazon.nova-premier-v1:0 - Access granted and working
 Testing amazon.titan-embed-text-v1...
 ✅ amazon.titan-embed-text-v1 - Access granted and working
 Testing amazon.titan-text-express-v1...
@@ -250,8 +250,8 @@ The Lambda functions need environment variables to know which models to use:
 These are automatically set by the CDK stack:
 
 ```bash
-BEDROCK_RECOMMENDATION_MODEL=anthropic.claude-3-sonnet-20240229-v1:0
-BEDROCK_FAST_MODEL=anthropic.claude-3-haiku-20240307-v1:0
+BEDROCK_RECOMMENDATION_MODEL=us.amazon.nova-premier-v1:0
+BEDROCK_FAST_MODEL=us.amazon.nova-premier-v1:0
 BEDROCK_EMBEDDING_MODEL=amazon.titan-embed-text-v1
 BEDROCK_TEXT_MODEL=amazon.titan-text-express-v1
 BEDROCK_REGION=us-east-1
@@ -288,7 +288,7 @@ Bedrock automatically publishes metrics to CloudWatch:
 aws cloudwatch get-metric-statistics \
   --namespace AWS/Bedrock \
   --metric-name Invocations \
-  --dimensions Name=ModelId,Value=anthropic.claude-3-sonnet-20240229-v1:0 \
+  --dimensions Name=ModelId,Value=us.amazon.nova-premier-v1:0 \
   --start-time $(date -u -d '1 hour ago' +%Y-%m-%dT%H:%M:%S) \
   --end-time $(date -u +%Y-%m-%dT%H:%M:%S) \
   --period 3600 \
@@ -370,7 +370,7 @@ aws bedrock list-foundation-models --region us-east-1
 
 # Test model invocation with AWS CLI
 aws bedrock-runtime invoke-model \
-  --model-id anthropic.claude-3-haiku-20240307-v1:0 \
+  --model-id us.amazon.nova-premier-v1:0 \
   --body '{"anthropic_version":"bedrock-2023-05-31","max_tokens":100,"messages":[{"role":"user","content":"Hello"}]}' \
   --cli-binary-format raw-in-base64-out \
   output.json

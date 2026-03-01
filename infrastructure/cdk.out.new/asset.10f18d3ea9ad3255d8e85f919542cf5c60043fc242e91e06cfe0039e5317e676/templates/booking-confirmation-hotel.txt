@@ -1,0 +1,143 @@
+═══════════════════════════════════════════════════════════
+🏨 TRAVEL AI - HOTEL RESERVATION CONFIRMATION
+═══════════════════════════════════════════════════════════
+
+Dear {{userName}},
+
+Wonderful news! Your hotel reservation has been confirmed. 
+We can't wait to welcome you!
+
+───────────────────────────────────────────────────────────
+✓ RESERVATION CONFIRMED
+───────────────────────────────────────────────────────────
+
+Booking ID:          {{bookingId}}
+Confirmation Code:   {{confirmationCode}}
+Booking Date:        {{bookingDate}}
+
+───────────────────────────────────────────────────────────
+🏨 HOTEL DETAILS
+───────────────────────────────────────────────────────────
+
+{{hotelName}}
+{{#hotelRating}}Rating: {{hotelRating}}/5 ★★★★★{{/hotelRating}}
+
+Address:             {{hotelAddress}}
+City:                {{city}}, {{country}}
+{{#hotelPhone}}
+Phone:               {{hotelPhone}}
+{{/hotelPhone}}
+
+───────────────────────────────────────────────────────────
+📅 STAY DETAILS
+───────────────────────────────────────────────────────────
+
+CHECK-IN                          CHECK-OUT
+{{checkInDate}}                   {{checkOutDate}}
+{{checkInTime}}                   {{checkOutTime}}
+
+Duration: {{numberOfNights}} Night(s)
+
+Room Type:           {{roomType}}
+Number of Rooms:     {{numberOfRooms}}
+Guests:              {{numberOfGuests}} Guest(s)
+{{#bedType}}
+Bed Type:            {{bedType}}
+{{/bedType}}
+{{#mealPlan}}
+Meal Plan:           {{mealPlan}}
+{{/mealPlan}}
+
+───────────────────────────────────────────────────────────
+✨ HOTEL AMENITIES
+───────────────────────────────────────────────────────────
+{{#amenities}}
+{{#hasFreeWifi}}• Free WiFi{{/hasFreeWifi}}
+{{#hasParking}}• Parking{{/hasParking}}
+{{#hasPool}}• Swimming Pool{{/hasPool}}
+{{#hasGym}}• Fitness Center{{/hasGym}}
+{{#hasSpa}}• Spa{{/hasSpa}}
+{{#hasRestaurant}}• Restaurant{{/hasRestaurant}}
+{{#hasRoomService}}• Room Service{{/hasRoomService}}
+{{#hasAirport}}• Airport Shuttle{{/hasAirport}}
+{{#hasPetFriendly}}• Pet Friendly{{/hasPetFriendly}}
+{{/amenities}}
+
+───────────────────────────────────────────────────────────
+👥 GUEST DETAILS
+───────────────────────────────────────────────────────────
+
+Primary Guest:       {{primaryGuestName}}
+{{#guestEmail}}
+Email:               {{guestEmail}}
+{{/guestEmail}}
+{{#guestPhone}}
+Phone:               {{guestPhone}}
+{{/guestPhone}}
+{{#additionalGuests}}
+Additional Guests:   {{additionalGuests}}
+{{/additionalGuests}}
+{{#specialRequests}}
+Special Requests:    {{specialRequests}}
+{{/specialRequests}}
+
+───────────────────────────────────────────────────────────
+💳 PAYMENT SUMMARY
+───────────────────────────────────────────────────────────
+
+Room Rate ({{numberOfNights}} nights): {{currency}} {{roomRate}}
+{{#taxes}}
+Taxes & Fees:        {{currency}} {{taxes}}
+{{/taxes}}
+{{#resortFee}}
+Resort Fee:          {{currency}} {{resortFee}}
+{{/resortFee}}
+─────────────────────────────────────────────────────────── 
+TOTAL PAID:          {{currency}} {{totalAmount}}
+───────────────────────────────────────────────────────────
+
+Payment Method:      {{paymentMethod}}
+{{#paymentStatus}}
+Payment Status:      {{paymentStatus}}
+{{/paymentStatus}}
+
+───────────────────────────────────────────────────────────
+📱 IMPORTANT INFORMATION
+───────────────────────────────────────────────────────────
+
+• Mobile Check-in: Use our app for express check-in and digital 
+  room key.
+
+• Check-in Requirements: Please bring a valid photo ID and the 
+  credit card used for booking.
+
+• Parking: {{#parkingInfo}}{{parkingInfo}}{{/parkingInfo}}{{^parkingInfo}}Contact hotel for parking information.{{/parkingInfo}}
+
+• Cancellation: {{#cancellationPolicy}}{{cancellationPolicy}}{{/cancellationPolicy}}{{^cancellationPolicy}}Free cancellation until {{cancellationDeadline}}.{{/cancellationPolicy}}
+
+───────────────────────────────────────────────────────────
+
+View your full reservation: {{bookingUrl}}
+
+Need to make changes? Visit your dashboard to modify or cancel 
+your reservation. Cancellation policies apply.
+
+Questions? Contact us:
+Email: support@travelai.com
+Phone: {{supportPhone}}
+
+───────────────────────────────────────────────────────────
+
+Enjoy your stay! 🌟
+
+© 2024 Travel AI. All rights reserved.
+
+My Dashboard: {{dashboardUrl}}
+Email Preferences: {{preferencesUrl}}
+Help Center: {{helpUrl}}
+Unsubscribe: {{unsubscribeUrl}}
+
+Travel AI, Inc.
+123 Travel Street, San Francisco, CA 94102
+
+═══════════════════════════════════════════════════════════

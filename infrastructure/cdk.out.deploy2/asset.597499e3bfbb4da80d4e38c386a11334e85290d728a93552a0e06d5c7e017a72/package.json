@@ -1,0 +1,36 @@
+{
+  "name": "recommendation-engine",
+  "version": "1.0.0",
+  "description": "AI-powered travel recommendation engine using Amazon Bedrock",
+  "main": "recommendation-engine.js",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:integration": "INTEGRATION_TEST=true jest recommendation-engine.integration.test.js",
+    "test:unit": "jest --testPathIgnorePatterns=integration"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.450.0",
+    "@aws-sdk/client-dynamodb": "^3.450.0",
+    "@aws-sdk/lib-dynamodb": "^3.450.0"
+  },
+  "devDependencies": {
+    "aws-sdk-client-mock": "^3.0.0",
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coverageDirectory": "coverage",
+    "collectCoverageFrom": [
+      "recommendation-engine.js",
+      "prompt-templates.js",
+      "user-preference-analyzer.js",
+      "personalization-engine.js",
+      "recommendation-cache.js"
+    ],
+    "testMatch": [
+      "**/*.test.js"
+    ]
+  }
+}

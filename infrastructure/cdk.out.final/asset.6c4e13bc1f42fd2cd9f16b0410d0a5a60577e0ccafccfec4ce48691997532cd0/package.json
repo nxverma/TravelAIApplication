@@ -1,0 +1,43 @@
+{
+  "name": "travel-ai-search-functions",
+  "version": "1.0.0",
+  "description": "Search service Lambda functions for Travel AI application",
+  "main": "generate-embedding.js",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:unit": "jest --testPathIgnorePatterns=integration",
+    "test:integration": "INTEGRATION_TEST=true jest search.integration.test.js"
+  },
+  "keywords": [
+    "aws",
+    "lambda",
+    "bedrock",
+    "embeddings",
+    "search"
+  ],
+  "author": "Travel AI Team",
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.450.0",
+    "@aws-sdk/client-kendra": "^3.450.0",
+    "@aws-sdk/client-dynamodb": "^3.450.0",
+    "@aws-sdk/lib-dynamodb": "^3.450.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coverageDirectory": "coverage",
+    "collectCoverageFrom": [
+      "*.js",
+      "!*.test.js",
+      "!coverage/**"
+    ],
+    "testMatch": [
+      "**/*.test.js"
+    ]
+  }
+}

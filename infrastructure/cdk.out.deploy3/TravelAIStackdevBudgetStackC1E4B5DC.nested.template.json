@@ -1,0 +1,476 @@
+{
+ "Resources": {
+  "MonthlyTotalBudget": {
+   "Type": "AWS::Budgets::Budget",
+   "Properties": {
+    "Budget": {
+     "BudgetLimit": {
+      "Amount": 500,
+      "Unit": "USD"
+     },
+     "BudgetName": "travel-ai-monthly-total-dev",
+     "BudgetType": "COST",
+     "CostTypes": {
+      "IncludeCredit": false,
+      "IncludeDiscount": true,
+      "IncludeOtherSubscription": true,
+      "IncludeRecurring": true,
+      "IncludeRefund": false,
+      "IncludeSubscription": true,
+      "IncludeSupport": false,
+      "IncludeTax": false,
+      "IncludeUpfront": true,
+      "UseBlended": false
+     },
+     "TimeUnit": "MONTHLY"
+    },
+    "NotificationsWithSubscribers": [
+     {
+      "Notification": {
+       "ComparisonOperator": "GREATER_THAN",
+       "NotificationType": "ACTUAL",
+       "Threshold": 50,
+       "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+       {
+        "Address": {
+         "Ref": "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackInfoAlertTopic8141A9BFRef"
+        },
+        "SubscriptionType": "SNS"
+       },
+       {
+        "Address": "dev-alerts@example.com",
+        "SubscriptionType": "EMAIL"
+       }
+      ]
+     },
+     {
+      "Notification": {
+       "ComparisonOperator": "GREATER_THAN",
+       "NotificationType": "ACTUAL",
+       "Threshold": 80,
+       "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+       {
+        "Address": {
+         "Ref": "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackWarningAlertTopic1BD8396DRef"
+        },
+        "SubscriptionType": "SNS"
+       },
+       {
+        "Address": "dev-alerts@example.com",
+        "SubscriptionType": "EMAIL"
+       }
+      ]
+     },
+     {
+      "Notification": {
+       "ComparisonOperator": "GREATER_THAN",
+       "NotificationType": "FORECASTED",
+       "Threshold": 90,
+       "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+       {
+        "Address": {
+         "Ref": "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackWarningAlertTopic1BD8396DRef"
+        },
+        "SubscriptionType": "SNS"
+       },
+       {
+        "Address": "dev-alerts@example.com",
+        "SubscriptionType": "EMAIL"
+       }
+      ]
+     },
+     {
+      "Notification": {
+       "ComparisonOperator": "GREATER_THAN",
+       "NotificationType": "ACTUAL",
+       "Threshold": 100,
+       "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+       {
+        "Address": {
+         "Ref": "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackCriticalAlertTopic12E789B3Ref"
+        },
+        "SubscriptionType": "SNS"
+       },
+       {
+        "Address": "dev-alerts@example.com",
+        "SubscriptionType": "EMAIL"
+       }
+      ]
+     },
+     {
+      "Notification": {
+       "ComparisonOperator": "GREATER_THAN",
+       "NotificationType": "ACTUAL",
+       "Threshold": 120,
+       "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+       {
+        "Address": {
+         "Ref": "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackCriticalAlertTopic12E789B3Ref"
+        },
+        "SubscriptionType": "SNS"
+       },
+       {
+        "Address": "dev-alerts@example.com",
+        "SubscriptionType": "EMAIL"
+       }
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/BudgetStack/MonthlyTotalBudget"
+   }
+  },
+  "LambdaServiceBudget": {
+   "Type": "AWS::Budgets::Budget",
+   "Properties": {
+    "Budget": {
+     "BudgetLimit": {
+      "Amount": 100,
+      "Unit": "USD"
+     },
+     "BudgetName": "travel-ai-lambda-dev",
+     "BudgetType": "COST",
+     "CostFilters": {
+      "Service": [
+       "AWS Lambda"
+      ]
+     },
+     "CostTypes": {
+      "IncludeCredit": false,
+      "IncludeDiscount": true,
+      "IncludeOtherSubscription": true,
+      "IncludeRecurring": true,
+      "IncludeRefund": false,
+      "IncludeSubscription": true,
+      "IncludeSupport": false,
+      "IncludeTax": false,
+      "IncludeUpfront": true,
+      "UseBlended": false
+     },
+     "TimeUnit": "MONTHLY"
+    },
+    "NotificationsWithSubscribers": [
+     {
+      "Notification": {
+       "ComparisonOperator": "GREATER_THAN",
+       "NotificationType": "ACTUAL",
+       "Threshold": 80,
+       "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+       {
+        "Address": {
+         "Ref": "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackWarningAlertTopic1BD8396DRef"
+        },
+        "SubscriptionType": "SNS"
+       },
+       {
+        "Address": "dev-alerts@example.com",
+        "SubscriptionType": "EMAIL"
+       }
+      ]
+     },
+     {
+      "Notification": {
+       "ComparisonOperator": "GREATER_THAN",
+       "NotificationType": "ACTUAL",
+       "Threshold": 100,
+       "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+       {
+        "Address": {
+         "Ref": "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackCriticalAlertTopic12E789B3Ref"
+        },
+        "SubscriptionType": "SNS"
+       },
+       {
+        "Address": "dev-alerts@example.com",
+        "SubscriptionType": "EMAIL"
+       }
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/BudgetStack/LambdaServiceBudget"
+   }
+  },
+  "DynamoDbServiceBudget": {
+   "Type": "AWS::Budgets::Budget",
+   "Properties": {
+    "Budget": {
+     "BudgetLimit": {
+      "Amount": 150,
+      "Unit": "USD"
+     },
+     "BudgetName": "travel-ai-dynamodb-dev",
+     "BudgetType": "COST",
+     "CostFilters": {
+      "Service": [
+       "Amazon DynamoDB"
+      ]
+     },
+     "CostTypes": {
+      "IncludeCredit": false,
+      "IncludeDiscount": true,
+      "IncludeOtherSubscription": true,
+      "IncludeRecurring": true,
+      "IncludeRefund": false,
+      "IncludeSubscription": true,
+      "IncludeSupport": false,
+      "IncludeTax": false,
+      "IncludeUpfront": true,
+      "UseBlended": false
+     },
+     "TimeUnit": "MONTHLY"
+    },
+    "NotificationsWithSubscribers": [
+     {
+      "Notification": {
+       "ComparisonOperator": "GREATER_THAN",
+       "NotificationType": "ACTUAL",
+       "Threshold": 80,
+       "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+       {
+        "Address": {
+         "Ref": "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackWarningAlertTopic1BD8396DRef"
+        },
+        "SubscriptionType": "SNS"
+       },
+       {
+        "Address": "dev-alerts@example.com",
+        "SubscriptionType": "EMAIL"
+       }
+      ]
+     },
+     {
+      "Notification": {
+       "ComparisonOperator": "GREATER_THAN",
+       "NotificationType": "ACTUAL",
+       "Threshold": 100,
+       "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+       {
+        "Address": {
+         "Ref": "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackCriticalAlertTopic12E789B3Ref"
+        },
+        "SubscriptionType": "SNS"
+       },
+       {
+        "Address": "dev-alerts@example.com",
+        "SubscriptionType": "EMAIL"
+       }
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/BudgetStack/DynamoDbServiceBudget"
+   }
+  },
+  "ApiGatewayServiceBudget": {
+   "Type": "AWS::Budgets::Budget",
+   "Properties": {
+    "Budget": {
+     "BudgetLimit": {
+      "Amount": 50,
+      "Unit": "USD"
+     },
+     "BudgetName": "travel-ai-apigateway-dev",
+     "BudgetType": "COST",
+     "CostFilters": {
+      "Service": [
+       "Amazon API Gateway"
+      ]
+     },
+     "CostTypes": {
+      "IncludeCredit": false,
+      "IncludeDiscount": true,
+      "IncludeOtherSubscription": true,
+      "IncludeRecurring": true,
+      "IncludeRefund": false,
+      "IncludeSubscription": true,
+      "IncludeSupport": false,
+      "IncludeTax": false,
+      "IncludeUpfront": true,
+      "UseBlended": false
+     },
+     "TimeUnit": "MONTHLY"
+    },
+    "NotificationsWithSubscribers": [
+     {
+      "Notification": {
+       "ComparisonOperator": "GREATER_THAN",
+       "NotificationType": "ACTUAL",
+       "Threshold": 80,
+       "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+       {
+        "Address": {
+         "Ref": "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackWarningAlertTopic1BD8396DRef"
+        },
+        "SubscriptionType": "SNS"
+       },
+       {
+        "Address": "dev-alerts@example.com",
+        "SubscriptionType": "EMAIL"
+       }
+      ]
+     },
+     {
+      "Notification": {
+       "ComparisonOperator": "GREATER_THAN",
+       "NotificationType": "ACTUAL",
+       "Threshold": 100,
+       "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+       {
+        "Address": {
+         "Ref": "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackCriticalAlertTopic12E789B3Ref"
+        },
+        "SubscriptionType": "SNS"
+       },
+       {
+        "Address": "dev-alerts@example.com",
+        "SubscriptionType": "EMAIL"
+       }
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/BudgetStack/ApiGatewayServiceBudget"
+   }
+  },
+  "CloudWatchServiceBudget": {
+   "Type": "AWS::Budgets::Budget",
+   "Properties": {
+    "Budget": {
+     "BudgetLimit": {
+      "Amount": 50,
+      "Unit": "USD"
+     },
+     "BudgetName": "travel-ai-cloudwatch-dev",
+     "BudgetType": "COST",
+     "CostFilters": {
+      "Service": [
+       "Amazon CloudWatch",
+       "AWS X-Ray"
+      ]
+     },
+     "CostTypes": {
+      "IncludeCredit": false,
+      "IncludeDiscount": true,
+      "IncludeOtherSubscription": true,
+      "IncludeRecurring": true,
+      "IncludeRefund": false,
+      "IncludeSubscription": true,
+      "IncludeSupport": false,
+      "IncludeTax": false,
+      "IncludeUpfront": true,
+      "UseBlended": false
+     },
+     "TimeUnit": "MONTHLY"
+    },
+    "NotificationsWithSubscribers": [
+     {
+      "Notification": {
+       "ComparisonOperator": "GREATER_THAN",
+       "NotificationType": "ACTUAL",
+       "Threshold": 80,
+       "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+       {
+        "Address": {
+         "Ref": "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackWarningAlertTopic1BD8396DRef"
+        },
+        "SubscriptionType": "SNS"
+       },
+       {
+        "Address": "dev-alerts@example.com",
+        "SubscriptionType": "EMAIL"
+       }
+      ]
+     },
+     {
+      "Notification": {
+       "ComparisonOperator": "GREATER_THAN",
+       "NotificationType": "ACTUAL",
+       "Threshold": 100,
+       "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+       {
+        "Address": {
+         "Ref": "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackCriticalAlertTopic12E789B3Ref"
+        },
+        "SubscriptionType": "SNS"
+       },
+       {
+        "Address": "dev-alerts@example.com",
+        "SubscriptionType": "EMAIL"
+       }
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/BudgetStack/CloudWatchServiceBudget"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/zPSMzIx0DNQTCwv1k1OydbNyUzSq/ZLLS5JTQkuSUzO1gFKxCeVpqSnlhTrOaflOYGZOkCWf2lJQWlJrU5efkqqXlaxfpmRsZ4hyKis4sxM3aLSvJLM3FS9IAgNAFiOi95nAAAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/BudgetStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "MonthlyBudgetName": {
+   "Description": "Monthly Total Budget Name",
+   "Value": "travel-ai-monthly-total-dev",
+   "Export": {
+    "Name": "TravelAI-MonthlyBudgetName-dev"
+   }
+  },
+  "MonthlyBudgetAmount": {
+   "Description": "Monthly Total Budget Amount (USD)",
+   "Value": "500",
+   "Export": {
+    "Name": "TravelAI-MonthlyBudgetAmount-dev"
+   }
+  }
+ },
+ "Parameters": {
+  "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackInfoAlertTopic8141A9BFRef": {
+   "Type": "String"
+  },
+  "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackWarningAlertTopic1BD8396DRef": {
+   "Type": "String"
+  },
+  "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackCriticalAlertTopic12E789B3Ref": {
+   "Type": "String"
+  }
+ }
+}

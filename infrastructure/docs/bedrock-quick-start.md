@@ -54,8 +54,8 @@ aws cloudformation describe-stacks \
 Lambda functions automatically get these variables:
 
 ```bash
-BEDROCK_RECOMMENDATION_MODEL=anthropic.claude-3-sonnet-20240229-v1:0
-BEDROCK_FAST_MODEL=anthropic.claude-3-haiku-20240307-v1:0
+BEDROCK_RECOMMENDATION_MODEL=us.amazon.nova-premier-v1:0
+BEDROCK_FAST_MODEL=us.amazon.nova-premier-v1:0
 BEDROCK_EMBEDDING_MODEL=amazon.titan-embed-text-v1
 BEDROCK_TEXT_MODEL=amazon.titan-text-express-v1
 BEDROCK_REGION=us-east-1

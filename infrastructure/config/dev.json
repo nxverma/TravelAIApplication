@@ -53,7 +53,7 @@
     "enableWAF": false,
     "enableGuardDuty": false,
     "enableCloudTrail": false,
-    "corsAllowedOrigins": ["http://localhost:5173", "https://dev.travelai.com"],
+    "corsAllowedOrigins": ["http://localhost:5173", "https://dev.travelai.com", "https://main.d3a7dj9cijupcv.amplifyapp.com"],
     "corsAllowedMethods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     "corsAllowedHeaders": ["Content-Type", "Authorization", "X-Amz-Date", "X-Api-Key", "X-Amz-Security-Token"]
   },

@@ -216,7 +216,7 @@ Required configuration:
 USERS_TABLE=travel-ai-users-dev
 BOOKINGS_TABLE=travel-ai-bookings-dev
 TRAVEL_DATA_TABLE=travel-ai-travel-data-dev
-BEDROCK_RECOMMENDATION_MODEL=anthropic.claude-3-sonnet-20240229-v1:0
+BEDROCK_RECOMMENDATION_MODEL=us.amazon.nova-premier-v1:0
 BEDROCK_REGION=us-east-1
 AWS_REGION=us-east-1
 ```

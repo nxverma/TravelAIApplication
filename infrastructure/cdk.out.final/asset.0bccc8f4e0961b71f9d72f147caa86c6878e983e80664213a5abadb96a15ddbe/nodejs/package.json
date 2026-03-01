@@ -1,0 +1,10 @@
+{
+  "name": "travel-ai-common-utils",
+  "version": "1.0.0",
+  "description": "Common utilities for Travel AI Lambda functions",
+  "main": "index.js",
+  "dependencies": {
+    "aws-xray-sdk-core": "^3.5.3",
+    "uuid": "^9.0.1"
+  }
+}

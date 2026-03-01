@@ -30,7 +30,7 @@ const recommendationCache = require('./recommendation-cache');
 const USERS_TABLE = process.env.USERS_TABLE;
 const BOOKINGS_TABLE = process.env.BOOKINGS_TABLE;
 const TRAVEL_DATA_TABLE = process.env.TRAVEL_DATA_TABLE;
-const BEDROCK_MODEL_ID = process.env.BEDROCK_RECOMMENDATION_MODEL || 'anthropic.claude-3-sonnet-20240229-v1:0';
+const BEDROCK_MODEL_ID = process.env.BEDROCK_RECOMMENDATION_MODEL || 'us.amazon.nova-premier-v1:0';
 const BEDROCK_REGION = process.env.BEDROCK_REGION || process.env.AWS_REGION || 'us-east-1';
 const DEFAULT_LIMIT = 5;
 const MAX_LIMIT = 20;
@@ -48,11 +48,9 @@ exports.handler = async (event) => {
   const startTime = Date.now();
 
   try {
-    // Extract user ID from authorizer context
+    // Extract user ID from authorizer context (optional for anonymous users)
     const userId = getUserId(event);
-    if (!userId) {
-      return errorResponse('Unauthorized: User ID not found', 401, 'UNAUTHORIZED');
-    }
+    console.log('User ID:', userId || 'anonymous');
 
     // Determine request type (GET or POST)
     const httpMethod = event.httpMethod || event.requestContext?.http?.method || 'GET';
@@ -66,22 +64,30 @@ exports.handler = async (event) => {
 
     console.log('Request parameters:', params);
 
-    // Fetch user profile and preferences
-    console.log('Fetching user profile...');
-    const userProfile = await getUserProfile(userId);
-    if (!userProfile) {
-      return errorResponse('User profile not found', 404, 'USER_NOT_FOUND');
+    // Fetch user profile and preferences (skip if no userId)
+    let userProfile = null;
+    let preferences = params.preferences || {};
+    
+    if (userId) {
+      console.log('Fetching user profile...');
+      userProfile = await getUserProfile(userId);
+      
+      if (userProfile) {
+        // Merge user preferences with request parameters
+        preferences = {
+          ...userProfile.preferences,
+          ...params.preferences,
+        };
+      } else {
+        console.warn('User profile not found, using anonymous context');
+      }
+    } else {
+      console.log('Anonymous user - using generic context');
     }
 
-    // Merge user preferences with request parameters
-    const preferences = {
-      ...userProfile.preferences,
-      ...params.preferences,
-    };
-
-    // Generate cache key
+    // Generate cache key (use 'anonymous' if no userId)
     const cacheKey = recommendationCache.generateCacheKey(
-      userId,
+      userId || 'anonymous',
       preferences,
       params.category,
       params.limit,
@@ -104,7 +110,7 @@ exports.handler = async (event) => {
         const processingTime = Date.now() - startTime;
         return successResponse({
           recommendations,
-          userId,
+          userId: userId || null,
           preferences,
           processingTimeMs: processingTime,
           cached: true,
@@ -117,10 +123,15 @@ exports.handler = async (event) => {
       console.log('Refresh requested. Bypassing cache...');
     }
 
-    // Fetch user travel history
-    console.log('Fetching travel history...');
-    const travelHistory = await getTravelHistory(userId);
-    console.log(`Found ${travelHistory.length} past bookings`);
+    // Fetch user travel history (skip if no userId)
+    let travelHistory = [];
+    if (userId) {
+      console.log('Fetching travel history...');
+      travelHistory = await getTravelHistory(userId);
+      console.log(`Found ${travelHistory.length} past bookings`);
+    } else {
+      console.log('Anonymous user - no travel history available');
+    }
 
     // Build context for AI recommendation
     const context = buildRecommendationContext(
@@ -137,15 +148,22 @@ exports.handler = async (event) => {
       params.category
     );
 
-    // Apply personalization logic
+    // Apply personalization logic (only if user profile exists)
     console.log('Applying personalization logic...');
-    const preferenceAnalysis = analyzeUserPreferences(userProfile, travelHistory);
-    const personalizedRecommendations = personalizeRecommendations(
-      rawRecommendations,
-      userProfile,
-      travelHistory,
-      preferenceAnalysis
-    );
+    let personalizedRecommendations;
+    
+    if (userProfile && travelHistory.length > 0) {
+      const preferenceAnalysis = analyzeUserPreferences(userProfile, travelHistory);
+      personalizedRecommendations = personalizeRecommendations(
+        rawRecommendations,
+        userProfile,
+        travelHistory,
+        preferenceAnalysis
+      );
+    } else {
+      console.log('Skipping personalization - using generic recommendations');
+      personalizedRecommendations = rawRecommendations;
+    }
 
     // Limit to requested number after personalization
     recommendations = personalizedRecommendations.slice(0, params.limit);
@@ -163,7 +181,7 @@ exports.handler = async (event) => {
 
     return successResponse({
       recommendations,
-      userId,
+      userId: userId || null,
       preferences,
       processingTimeMs: processingTime,
       cached: false,
@@ -277,6 +295,20 @@ async function getTravelHistory(userId, limit = 10) {
  * Build context for AI recommendation generation
  */
 function buildRecommendationContext(userProfile, travelHistory, preferences, additionalContext) {
+  // For anonymous users, use generic context
+  if (!userProfile) {
+    return {
+      user: {
+        name: 'Traveler',
+        preferences: preferences || {},
+      },
+      travelHistory: [],
+      preferenceAnalysis: null,
+      preferenceSummary: 'Generic travel recommendations',
+      additionalContext: additionalContext || null,
+    };
+  }
+  
   // Analyze user preferences comprehensively
   const preferenceAnalysis = analyzeUserPreferences(userProfile, travelHistory);
   
@@ -316,22 +348,71 @@ function buildRecommendationContext(userProfile, travelHistory, preferences, add
  */
 async function generateRecommendations(context, limit, category) {
   try {
-    // Build prompt for Claude
+    // Build prompt
     const prompt = buildPrompt(context, limit, category);
     console.log('Prompt length:', prompt.length);
+    console.log('Using model:', BEDROCK_MODEL_ID);
 
-    // Prepare request body for Claude 3
-    const requestBody = {
-      anthropic_version: 'bedrock-2023-05-31',
-      max_tokens: 4000,
-      temperature: 0.7,
-      messages: [
-        {
-          role: 'user',
-          content: prompt,
+    // Determine request format based on model type
+    let requestBody;
+    const isClaudeModel = BEDROCK_MODEL_ID.includes('anthropic');
+    const isNovaModel = BEDROCK_MODEL_ID.includes('nova');
+
+    if (isClaudeModel) {
+      // Claude models use Messages API format
+      requestBody = {
+        anthropic_version: 'bedrock-2023-05-31',
+        max_tokens: 4000,
+        temperature: 0.7,
+        messages: [
+          {
+            role: 'user',
+            content: [
+              {
+                type: 'text',
+                text: prompt,
+              },
+            ],
+          },
+        ],
+      };
+    } else if (isNovaModel) {
+      // Amazon Nova models use different format
+      requestBody = {
+        messages: [
+          {
+            role: 'user',
+            content: [
+              {
+                text: prompt,
+              },
+            ],
+          },
+        ],
+        inferenceConfig: {
+          max_new_tokens: 4000,
+          temperature: 0.7,
         },
-      ],
-    };
+      };
+    } else {
+      // Fallback to Claude format
+      requestBody = {
+        anthropic_version: 'bedrock-2023-05-31',
+        max_tokens: 4000,
+        temperature: 0.7,
+        messages: [
+          {
+            role: 'user',
+            content: [
+              {
+                type: 'text',
+                text: prompt,
+              },
+            ],
+          },
+        ],
+      };
+    }
 
     // Invoke Bedrock model
     const command = new InvokeModelCommand({
@@ -347,8 +428,8 @@ async function generateRecommendations(context, limit, category) {
     const responseBody = JSON.parse(new TextDecoder().decode(response.body));
     console.log('Bedrock response:', JSON.stringify(responseBody, null, 2));
 
-    // Extract recommendations from Claude's response
-    const recommendations = parseRecommendations(responseBody);
+    // Extract recommendations from response
+    const recommendations = parseRecommendations(responseBody, isNovaModel);
     
     return recommendations;
 
@@ -368,12 +449,19 @@ function buildPrompt(context, limit, category) {
 }
 
 /**
- * Parse recommendations from Claude's response
+ * Parse recommendations from Bedrock response
  */
-function parseRecommendations(responseBody) {
+function parseRecommendations(responseBody, isNovaModel = false) {
   try {
-    // Extract content from Claude's response
-    const content = responseBody.content?.[0]?.text || '';
+    let content = '';
+    
+    if (isNovaModel) {
+      // Nova models return output in different format
+      content = responseBody.output?.message?.content?.[0]?.text || '';
+    } else {
+      // Claude models return content array
+      content = responseBody.content?.[0]?.text || '';
+    }
     
     if (!content) {
       console.error('No content in Bedrock response');
@@ -381,7 +469,7 @@ function parseRecommendations(responseBody) {
     }
 
     // Try to extract JSON from the response
-    // Claude might wrap JSON in markdown code blocks
+    // Models might wrap JSON in markdown code blocks
     let jsonText = content;
     
     // Remove markdown code blocks if present
@@ -424,7 +512,7 @@ function parseRecommendations(responseBody) {
 
   } catch (error) {
     console.error('Error parsing recommendations:', error);
-    console.error('Response content:', responseBody.content?.[0]?.text);
+    console.error('Response body:', JSON.stringify(responseBody, null, 2));
     
     // Return empty array if parsing fails
     return [];

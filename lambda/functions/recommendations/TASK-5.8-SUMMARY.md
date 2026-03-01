@@ -115,7 +115,7 @@ export AWS_REGION=us-east-1
 export BEDROCK_REGION=us-east-1
 export USERS_TABLE=your-users-table-name
 export BOOKINGS_TABLE=your-bookings-table-name
-export BEDROCK_RECOMMENDATION_MODEL=anthropic.claude-3-sonnet-20240229-v1:0
+export BEDROCK_RECOMMENDATION_MODEL=us.amazon.nova-premier-v1:0
 ```
 
 ### Execution
@@ -263,7 +263,7 @@ env:
   BEDROCK_REGION: us-east-1
   USERS_TABLE: ${{ secrets.USERS_TABLE }}
   BOOKINGS_TABLE: ${{ secrets.BOOKINGS_TABLE }}
-  BEDROCK_RECOMMENDATION_MODEL: anthropic.claude-3-sonnet-20240229-v1:0
+  BEDROCK_RECOMMENDATION_MODEL: us.amazon.nova-premier-v1:0
 ```
 
 ## Future Enhancements

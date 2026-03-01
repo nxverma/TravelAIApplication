@@ -63,12 +63,12 @@ s3://travel-ai-kendra-data-{stage}/
 
 **Configured Models**:
 
-1. **Claude 3 Sonnet** (`anthropic.claude-3-sonnet-20240229-v1:0`)
+1. **Claude 3 Sonnet** (`us.amazon.nova-premier-v1:0`)
    - Primary model for travel recommendations
    - High-quality, nuanced responses
    - Best for complex travel planning queries
 
-2. **Claude 3 Haiku** (`anthropic.claude-3-haiku-20240307-v1:0`)
+2. **Claude 3 Haiku** (`us.amazon.nova-premier-v1:0`)
    - Fast response model for quick queries
    - Cost-effective for high-volume requests
    - Good for search suggestions

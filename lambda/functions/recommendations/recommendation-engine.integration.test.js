@@ -29,7 +29,7 @@ const AWS_REGION = process.env.AWS_REGION || 'us-east-1';
 const BEDROCK_REGION = process.env.BEDROCK_REGION || AWS_REGION;
 const USERS_TABLE = process.env.USERS_TABLE;
 const BOOKINGS_TABLE = process.env.BOOKINGS_TABLE;
-const BEDROCK_MODEL_ID = process.env.BEDROCK_RECOMMENDATION_MODEL || 'anthropic.claude-3-sonnet-20240229-v1:0';
+const BEDROCK_MODEL_ID = process.env.BEDROCK_RECOMMENDATION_MODEL || 'us.amazon.nova-premier-v1:0';
 
 // Initialize AWS clients
 const bedrockClient = new BedrockRuntimeClient({ region: BEDROCK_REGION });

@@ -159,13 +159,13 @@ export class AIStack extends Construct {
   private configureBedrockModels(): BedrockModelConfig[] {
     return [
       {
-        modelId: 'anthropic.claude-3-sonnet-20240229-v1:0',
+        modelId: 'us.amazon.nova-premier-v1:0',
         modelName: 'Claude 3 Sonnet',
         provider: 'Anthropic',
         useCase: 'Primary model for travel recommendations and conversational AI',
       },
       {
-        modelId: 'anthropic.claude-3-haiku-20240307-v1:0',
+        modelId: 'us.amazon.nova-premier-v1:0',
         modelName: 'Claude 3 Haiku',
         provider: 'Anthropic',
         useCase: 'Fast responses for search suggestions and quick queries',
@@ -205,8 +205,8 @@ export class AIStack extends Construct {
    */
   public getBedrockModelIds(): Record<string, string> {
     return {
-      BEDROCK_RECOMMENDATION_MODEL: 'anthropic.claude-3-sonnet-20240229-v1:0',
-      BEDROCK_FAST_MODEL: 'anthropic.claude-3-haiku-20240307-v1:0',
+      BEDROCK_RECOMMENDATION_MODEL: 'us.amazon.nova-premier-v1:0',
+      BEDROCK_FAST_MODEL: 'us.amazon.nova-premier-v1:0',
       BEDROCK_EMBEDDING_MODEL: 'amazon.titan-embed-text-v1',
       BEDROCK_TEXT_MODEL: 'amazon.titan-text-express-v1',
     };

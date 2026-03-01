@@ -32,7 +32,7 @@ export default function ChatWidget({ className = '', defaultOpen = false }: Chat
     importHistory,
   } = useChatStore();
 
-  const { user, isAuthenticated } = useAuthStore();
+  const { user } = useAuthStore();
   const hasShownWelcome = useRef(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [showMenu, setShowMenu] = useState(false);
@@ -65,11 +65,6 @@ export default function ChatWidget({ className = '', defaultOpen = false }: Chat
 
   // Handle sending a message
   const handleSendMessage = async (message: string) => {
-    if (!isAuthenticated) {
-      setError('Please log in to use the chat feature');
-      return;
-    }
-
     // Clear any previous errors
     clearError();
 
@@ -417,12 +412,8 @@ export default function ChatWidget({ className = '', defaultOpen = false }: Chat
       <div className="border-t border-gray-200 p-4">
         <ChatInput
           onSendMessage={handleSendMessage}
-          disabled={!isAuthenticated}
-          placeholder={
-            isAuthenticated
-              ? 'Ask me about travel destinations...'
-              : 'Please log in to chat'
-          }
+          disabled={false}
+          placeholder="Ask me about travel destinations..."
           isLoading={isLoading}
           onVoiceStart={handleVoiceStart}
           onVoiceEnd={handleVoiceEnd}

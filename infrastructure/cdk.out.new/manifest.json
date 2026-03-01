@@ -23,7 +23,7 @@
         "validateOnSynth": false,
         "assumeRoleArn": "arn:${AWS::Partition}:iam::956414396615:role/cdk-hnb659fds-deploy-role-956414396615-us-east-1",
         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::956414396615:role/cdk-hnb659fds-cfn-exec-role-956414396615-us-east-1",
-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-956414396615-us-east-1/7e528a7c2e95ebfe8c7718ec1e602b46e3a1eb3aecdc1c70d0f90793b37c05e0.json",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-956414396615-us-east-1/8024bbba21ad0433add39afd401674878cf70bca847bc075d0a00294b34df22e.json",
         "requiresBootstrapStackVersion": 6,
         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
         "additionalDependencies": [
@@ -377,6 +377,18 @@
             "data": "TravelAIStackdevAuthStackUserPool678633A0Arn"
           }
         ],
+        "/TravelAIStack-dev/AuthStack/TravelAIStackdevAuthStackUserPool678633A0Ref": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TravelAIStackdevAuthStackUserPool678633A0Ref"
+          }
+        ],
+        "/TravelAIStack-dev/AuthStack/TravelAIStackdevAuthStackUserPoolWebClientA626BFDBRef": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TravelAIStackdevAuthStackUserPoolWebClientA626BFDBRef"
+          }
+        ],
         "/TravelAIStack-dev/AuthStack.NestedStack/AuthStack.NestedStackResource": [
           {
             "type": "aws:cdk:logicalId",
@@ -387,7 +399,10 @@
           {
             "type": "aws:cdk:hasPhysicalName",
             "data": {
-              "Ref": "UsersTable9725E9C8"
+              "Fn::GetAtt": [
+                "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+                "Outputs.TravelAIStackdevDataStackUsersTable38E275A8Ref"
+              ]
             }
           }
         ],
@@ -401,7 +416,10 @@
           {
             "type": "aws:cdk:hasPhysicalName",
             "data": {
-              "Ref": "BookingsTableB2628485"
+              "Fn::GetAtt": [
+                "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+                "Outputs.TravelAIStackdevDataStackBookingsTable5CFBA1B3Ref"
+              ]
             }
           }
         ],
@@ -415,7 +433,10 @@
           {
             "type": "aws:cdk:hasPhysicalName",
             "data": {
-              "Ref": "TravelDataTableCAB6F2D3"
+              "Fn::GetAtt": [
+                "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+                "Outputs.TravelAIStackdevDataStackTravelDataTable2366BB89Ref"
+              ]
             }
           }
         ],
@@ -429,7 +450,10 @@
           {
             "type": "aws:cdk:hasPhysicalName",
             "data": {
-              "Ref": "NotificationPreferencesTable22114903"
+              "Fn::GetAtt": [
+                "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+                "Outputs.TravelAIStackdevDataStackNotificationPreferencesTable85C5B23BRef"
+              ]
             }
           }
         ],
@@ -605,6 +629,12 @@
           {
             "type": "aws:cdk:logicalId",
             "data": "TravelAIStackdevDataStackBookingsTable5CFBA1B3Arn"
+          }
+        ],
+        "/TravelAIStack-dev/DataStack/TravelAIStackdevDataStackNotificationPreferencesTable85C5B23BRef": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "TravelAIStackdevDataStackNotificationPreferencesTable85C5B23BRef"
           }
         ],
         "/TravelAIStack-dev/DataStack.NestedStack/DataStack.NestedStackResource": [
@@ -1162,7 +1192,7 @@
         "/TravelAIStack-dev/ApiStack/TravelAiApi/Deployment/Resource": [
           {
             "type": "aws:cdk:logicalId",
-            "data": "ApiStackTravelAiApiDeployment10839DD9aeb38b2ac20a8669b859565452efe005"
+            "data": "ApiStackTravelAiApiDeployment10839DD92857e00790a9729f605a8141ca098014"
           }
         ],
         "/TravelAIStack-dev/ApiStack/TravelAiApi/DeploymentStage.dev/Resource": [
@@ -1181,6 +1211,492 @@
           {
             "type": "aws:cdk:logicalId",
             "data": "ApiStackTravelAiApiOPTIONSB36F6313"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauth4999B58B"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthOPTIONSC29F3E58"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/register/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthregister6008A460"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/register/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthregisterOPTIONS37E936C9"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/register/POST/ApiPermission.TravelAIStackdevApiStackTravelAiApiE8A93425.POST..auth.register": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthregisterPOSTApiPermissionTravelAIStackdevApiStackTravelAiApiE8A93425POSTauthregisterF110D956"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/register/POST/ApiPermission.Test.TravelAIStackdevApiStackTravelAiApiE8A93425.POST..auth.register": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthregisterPOSTApiPermissionTestTravelAIStackdevApiStackTravelAiApiE8A93425POSTauthregister74F43F0C"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/register/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthregisterPOST27E03229"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/login/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthlogin0FE2E414"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/login/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthloginOPTIONSDE486D05"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/login/POST/ApiPermission.TravelAIStackdevApiStackTravelAiApiE8A93425.POST..auth.login": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthloginPOSTApiPermissionTravelAIStackdevApiStackTravelAiApiE8A93425POSTauthlogin1E37963B"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/login/POST/ApiPermission.Test.TravelAIStackdevApiStackTravelAiApiE8A93425.POST..auth.login": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthloginPOSTApiPermissionTestTravelAIStackdevApiStackTravelAiApiE8A93425POSTauthloginEE42F160"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/login/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthloginPOSTC6A0EBC0"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/refresh/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthrefreshBD5C1A5A"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/refresh/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthrefreshOPTIONS5AAFC8C4"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/refresh/POST/ApiPermission.TravelAIStackdevApiStackTravelAiApiE8A93425.POST..auth.refresh": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthrefreshPOSTApiPermissionTravelAIStackdevApiStackTravelAiApiE8A93425POSTauthrefreshDCB22B10"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/refresh/POST/ApiPermission.Test.TravelAIStackdevApiStackTravelAiApiE8A93425.POST..auth.refresh": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthrefreshPOSTApiPermissionTestTravelAIStackdevApiStackTravelAiApiE8A93425POSTauthrefreshD80C2906"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/refresh/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthrefreshPOST20BFFF1F"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/password-reset/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthpasswordreset988A5DE8"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/password-reset/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthpasswordresetOPTIONS0B919B46"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/password-reset/POST/ApiPermission.TravelAIStackdevApiStackTravelAiApiE8A93425.POST..auth.password-reset": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthpasswordresetPOSTApiPermissionTravelAIStackdevApiStackTravelAiApiE8A93425POSTauthpasswordreset85AEB603"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/password-reset/POST/ApiPermission.Test.TravelAIStackdevApiStackTravelAiApiE8A93425.POST..auth.password-reset": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthpasswordresetPOSTApiPermissionTestTravelAIStackdevApiStackTravelAiApiE8A93425POSTauthpasswordreset419FFB61"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/auth/password-reset/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApiauthpasswordresetPOST8762C424"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/search/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApisearchE5ABE008"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/search/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApisearchOPTIONS1181449D"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/search/GET/ApiPermission.TravelAIStackdevApiStackTravelAiApiE8A93425.GET..search": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApisearchGETApiPermissionTravelAIStackdevApiStackTravelAiApiE8A93425GETsearch2B9F1600"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/search/GET/ApiPermission.Test.TravelAIStackdevApiStackTravelAiApiE8A93425.GET..search": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApisearchGETApiPermissionTestTravelAIStackdevApiStackTravelAiApiE8A93425GETsearchEC6A7D4D"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/search/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApisearchGET76BE61C4"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/search/suggestions/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApisearchsuggestionsA1F303FA"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/search/suggestions/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApisearchsuggestionsOPTIONSDEE790C3"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/search/suggestions/GET/ApiPermission.TravelAIStackdevApiStackTravelAiApiE8A93425.GET..search.suggestions": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApisearchsuggestionsGETApiPermissionTravelAIStackdevApiStackTravelAiApiE8A93425GETsearchsuggestionsAD30BBDB"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/search/suggestions/GET/ApiPermission.Test.TravelAIStackdevApiStackTravelAiApiE8A93425.GET..search.suggestions": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApisearchsuggestionsGETApiPermissionTestTravelAIStackdevApiStackTravelAiApiE8A93425GETsearchsuggestions8E043596"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/search/suggestions/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApisearchsuggestionsGET10382F53"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/recommendations/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApirecommendations7334665F"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/recommendations/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApirecommendationsOPTIONSCFD1061B"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/recommendations/generate/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApirecommendationsgenerate94A09264"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/recommendations/generate/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApirecommendationsgenerateOPTIONSAE500E5E"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/recommendations/generate/POST/ApiPermission.TravelAIStackdevApiStackTravelAiApiE8A93425.POST..recommendations.generate": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApirecommendationsgeneratePOSTApiPermissionTravelAIStackdevApiStackTravelAiApiE8A93425POSTrecommendationsgenerate460D635E"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/recommendations/generate/POST/ApiPermission.Test.TravelAIStackdevApiStackTravelAiApiE8A93425.POST..recommendations.generate": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApirecommendationsgeneratePOSTApiPermissionTestTravelAIStackdevApiStackTravelAiApiE8A93425POSTrecommendationsgenerateB6BA5BC7"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/recommendations/generate/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApirecommendationsgeneratePOST033D58C1"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/recommendations/GET/ApiPermission.TravelAIStackdevApiStackTravelAiApiE8A93425.GET..recommendations": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApirecommendationsGETApiPermissionTravelAIStackdevApiStackTravelAiApiE8A93425GETrecommendations57FA0C1D"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/recommendations/GET/ApiPermission.Test.TravelAIStackdevApiStackTravelAiApiE8A93425.GET..recommendations": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApirecommendationsGETApiPermissionTestTravelAIStackdevApiStackTravelAiApiE8A93425GETrecommendations8D802F01"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/recommendations/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApirecommendationsGET20CE5A0B"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/recommendations/preferences/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApirecommendationspreferences9C314C9F"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/recommendations/preferences/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApirecommendationspreferencesOPTIONS8C0EAA51"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/recommendations/preferences/GET/ApiPermission.TravelAIStackdevApiStackTravelAiApiE8A93425.GET..recommendations.preferences": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApirecommendationspreferencesGETApiPermissionTravelAIStackdevApiStackTravelAiApiE8A93425GETrecommendationspreferencesEEFDCE11"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/recommendations/preferences/GET/ApiPermission.Test.TravelAIStackdevApiStackTravelAiApiE8A93425.GET..recommendations.preferences": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApirecommendationspreferencesGETApiPermissionTestTravelAIStackdevApiStackTravelAiApiE8A93425GETrecommendationspreferences2173F46D"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/recommendations/preferences/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApirecommendationspreferencesGET65924050"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookings0BEEEB8B"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingsOPTIONS2EB2E885"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/POST/ApiPermission.TravelAIStackdevApiStackTravelAiApiE8A93425.POST..bookings": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingsPOSTApiPermissionTravelAIStackdevApiStackTravelAiApiE8A93425POSTbookings644621AB"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/POST/ApiPermission.Test.TravelAIStackdevApiStackTravelAiApiE8A93425.POST..bookings": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingsPOSTApiPermissionTestTravelAIStackdevApiStackTravelAiApiE8A93425POSTbookingsE267D051"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingsPOSTF07712AB"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/{bookingId}/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingsbookingId93849FA5"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/{bookingId}/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingsbookingIdOPTIONS473C71F2"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/{bookingId}/GET/ApiPermission.TravelAIStackdevApiStackTravelAiApiE8A93425.GET..bookings.{bookingId}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingsbookingIdGETApiPermissionTravelAIStackdevApiStackTravelAiApiE8A93425GETbookingsbookingId88BC6E62"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/{bookingId}/GET/ApiPermission.Test.TravelAIStackdevApiStackTravelAiApiE8A93425.GET..bookings.{bookingId}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingsbookingIdGETApiPermissionTestTravelAIStackdevApiStackTravelAiApiE8A93425GETbookingsbookingId2F5CD9F5"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/{bookingId}/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingsbookingIdGET35B02F6B"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/{bookingId}/PUT/ApiPermission.TravelAIStackdevApiStackTravelAiApiE8A93425.PUT..bookings.{bookingId}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingsbookingIdPUTApiPermissionTravelAIStackdevApiStackTravelAiApiE8A93425PUTbookingsbookingId61384A81"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/{bookingId}/PUT/ApiPermission.Test.TravelAIStackdevApiStackTravelAiApiE8A93425.PUT..bookings.{bookingId}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingsbookingIdPUTApiPermissionTestTravelAIStackdevApiStackTravelAiApiE8A93425PUTbookingsbookingIdE710C341"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/{bookingId}/PUT/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingsbookingIdPUT6F16DF88"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/{bookingId}/DELETE/ApiPermission.TravelAIStackdevApiStackTravelAiApiE8A93425.DELETE..bookings.{bookingId}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingsbookingIdDELETEApiPermissionTravelAIStackdevApiStackTravelAiApiE8A93425DELETEbookingsbookingIdA895C272"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/{bookingId}/DELETE/ApiPermission.Test.TravelAIStackdevApiStackTravelAiApiE8A93425.DELETE..bookings.{bookingId}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingsbookingIdDELETEApiPermissionTestTravelAIStackdevApiStackTravelAiApiE8A93425DELETEbookingsbookingId331354E6"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/{bookingId}/DELETE/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingsbookingIdDELETE281250EC"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/payment/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingspayment887E250E"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/payment/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingspaymentOPTIONSAB2363F3"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/payment/POST/ApiPermission.TravelAIStackdevApiStackTravelAiApiE8A93425.POST..bookings.payment": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingspaymentPOSTApiPermissionTravelAIStackdevApiStackTravelAiApiE8A93425POSTbookingspaymentDB98C681"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/payment/POST/ApiPermission.Test.TravelAIStackdevApiStackTravelAiApiE8A93425.POST..bookings.payment": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingspaymentPOSTApiPermissionTestTravelAIStackdevApiStackTravelAiApiE8A93425POSTbookingspayment0274AFC1"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/bookings/payment/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApibookingspaymentPOSTBF08FD8B"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/notifications/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApinotifications5B26C957"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/notifications/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApinotificationsOPTIONS33475203"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/notifications/POST/ApiPermission.TravelAIStackdevApiStackTravelAiApiE8A93425.POST..notifications": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApinotificationsPOSTApiPermissionTravelAIStackdevApiStackTravelAiApiE8A93425POSTnotifications243427DD"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/notifications/POST/ApiPermission.Test.TravelAIStackdevApiStackTravelAiApiE8A93425.POST..notifications": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApinotificationsPOSTApiPermissionTestTravelAIStackdevApiStackTravelAiApiE8A93425POSTnotifications9025504B"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/notifications/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApinotificationsPOSTBD437823"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/notifications/preferences/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApinotificationspreferencesE7C619F0"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/notifications/preferences/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApinotificationspreferencesOPTIONS3D7CB4EF"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/notifications/preferences/GET/ApiPermission.TravelAIStackdevApiStackTravelAiApiE8A93425.GET..notifications.preferences": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApinotificationspreferencesGETApiPermissionTravelAIStackdevApiStackTravelAiApiE8A93425GETnotificationspreferences65D53A7D"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/notifications/preferences/GET/ApiPermission.Test.TravelAIStackdevApiStackTravelAiApiE8A93425.GET..notifications.preferences": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApinotificationspreferencesGETApiPermissionTestTravelAIStackdevApiStackTravelAiApiE8A93425GETnotificationspreferencesBE72255A"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/notifications/preferences/GET/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApinotificationspreferencesGETA0E99834"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/notifications/preferences/PUT/ApiPermission.TravelAIStackdevApiStackTravelAiApiE8A93425.PUT..notifications.preferences": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApinotificationspreferencesPUTApiPermissionTravelAIStackdevApiStackTravelAiApiE8A93425PUTnotificationspreferences67832787"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/notifications/preferences/PUT/ApiPermission.Test.TravelAIStackdevApiStackTravelAiApiE8A93425.PUT..notifications.preferences": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApinotificationspreferencesPUTApiPermissionTestTravelAIStackdevApiStackTravelAiApiE8A93425PUTnotificationspreferences66A2EFFE"
+          }
+        ],
+        "/TravelAIStack-dev/ApiStack/TravelAiApi/Default/notifications/preferences/PUT/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiStackTravelAiApinotificationspreferencesPUTFBE96114"
           }
         ],
         "/TravelAIStack-dev/ApiStack/CognitoAuthorizer/Resource": [
@@ -1609,7 +2125,7 @@
               "NotificationStack.createPinpointAlarms (/Users/nverma3/AwsAIHack/infrastructure/lib/notification-stack.ts:744:35)",
               "NotificationStack.configurePinpoint (/Users/nverma3/AwsAIHack/infrastructure/lib/notification-stack.ts:637:10)",
               "new NotificationStack (/Users/nverma3/AwsAIHack/infrastructure/lib/notification-stack.ts:161:12)",
-              "new TravelAIStack (/Users/nverma3/AwsAIHack/infrastructure/lib/travel-ai-stack.ts:115:30)",
+              "new TravelAIStack (/Users/nverma3/AwsAIHack/infrastructure/lib/travel-ai-stack.ts:117:30)",
               "Object.<anonymous> (/Users/nverma3/AwsAIHack/infrastructure/bin/travel-ai-app.ts:18:1)",
               "Module._compile (node:internal/modules/cjs/loader:1734:14)",
               "Module.m._compile (/Users/nverma3/AwsAIHack/node_modules/ts-node/src/index.ts:1618:23)",
@@ -1951,6 +2467,228 @@
           {
             "type": "aws:cdk:logicalId",
             "data": "AmplifyStackNestedStackAmplifyStackNestedStackResource7460781E"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/RegisterFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackRegisterFunction4C51D16A"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/RegisterFunction/LogRetention/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackRegisterFunctionLogRetention8964AC59"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/LoginFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackLoginFunctionBA03A3C6"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/LoginFunction/LogRetention/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackLoginFunctionLogRetentionE1CEBEB1"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/RefreshFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackRefreshFunctionCFBFAE25"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/RefreshFunction/LogRetention/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackRefreshFunctionLogRetention353DA476"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/PasswordResetFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackPasswordResetFunctionDA26D3B5"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/PasswordResetFunction/LogRetention/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackPasswordResetFunctionLogRetention9408B876"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/SearchOrchestratorFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackSearchOrchestratorFunction01FC997D"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/SearchOrchestratorFunction/LogRetention/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackSearchOrchestratorFunctionLogRetention05BD50D8"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/SearchSuggestionsFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackSearchSuggestionsFunctionACCE4783"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/SearchSuggestionsFunction/LogRetention/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackSearchSuggestionsFunctionLogRetention84ED9C0D"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/GenerateEmbeddingFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackGenerateEmbeddingFunction854A70A2"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/GenerateEmbeddingFunction/LogRetention/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackGenerateEmbeddingFunctionLogRetention87C61FF6"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/RecommendationEngineFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackRecommendationEngineFunctionBE5C1542"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/RecommendationEngineFunction/LogRetention/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackRecommendationEngineFunctionLogRetention446B86F1"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/UserPreferenceAnalyzerFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackUserPreferenceAnalyzerFunction4A46C483"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/UserPreferenceAnalyzerFunction/LogRetention/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackUserPreferenceAnalyzerFunctionLogRetention05678B17"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/PersonalizationEngineFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackPersonalizationEngineFunction11CE2D76"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/PersonalizationEngineFunction/LogRetention/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackPersonalizationEngineFunctionLogRetentionB9772528"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/RailBookingHandlerFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackRailBookingHandlerFunction8C5460EE"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/RailBookingHandlerFunction/LogRetention/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackRailBookingHandlerFunctionLogRetentionC26B47B9"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/GetBookingStatusFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackGetBookingStatusFunction463A76C2"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/GetBookingStatusFunction/LogRetention/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackGetBookingStatusFunctionLogRetention248D0EC0"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/UpdateBookingStatusFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackUpdateBookingStatusFunction812E33FD"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/UpdateBookingStatusFunction/LogRetention/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackUpdateBookingStatusFunctionLogRetention5AB2EAAB"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/CancelBookingFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackCancelBookingFunctionC10F2B9E"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/CancelBookingFunction/LogRetention/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackCancelBookingFunctionLogRetentionB3EC70D9"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/PaymentProcessorFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackPaymentProcessorFunction9567C573"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/PaymentProcessorFunction/LogRetention/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackPaymentProcessorFunctionLogRetention36E3E079"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/NotificationManagerFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackNotificationManagerFunctionBDF3BCF0"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/NotificationManagerFunction/LogRetention/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackNotificationManagerFunctionLogRetention04D70DAE"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/SmsHandlerFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackSmsHandlerFunction55C458BD"
+          }
+        ],
+        "/TravelAIStack-dev/LambdaFunctionsStack/SmsHandlerFunction/LogRetention/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaFunctionsStackSmsHandlerFunctionLogRetentionAFA7B166"
+          }
+        ],
+        "/TravelAIStack-dev/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB"
+          }
+        ],
+        "/TravelAIStack-dev/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB"
+          }
+        ],
+        "/TravelAIStack-dev/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A"
           }
         ],
         "/TravelAIStack-dev/CDKMetadata/Default": [

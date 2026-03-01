@@ -385,7 +385,7 @@ export const useChatStore = create<ChatState>()(
     }),
     {
       name: 'chat-storage',
-      version: 1,
+      version: 2, // Increment version to trigger migration
       partialize: (state) => ({
         messages: state.messages,
         recommendations: state.recommendations,
@@ -393,20 +393,78 @@ export const useChatStore = create<ChatState>()(
         currentSessionId: state.currentSessionId,
         config: state.config,
       }),
+      storage: {
+        getItem: (name) => {
+          const str = localStorage.getItem(name);
+          if (!str) return null;
+          
+          try {
+            const { state } = JSON.parse(str);
+            
+            // Convert timestamp strings back to Date objects
+            if (state.messages) {
+              state.messages = state.messages.map((msg: any) => ({
+                ...msg,
+                timestamp: new Date(msg.timestamp),
+              }));
+            }
+            
+            if (state.sessions) {
+              state.sessions = state.sessions.map((session: any) => ({
+                ...session,
+                messages: session.messages?.map((msg: any) => ({
+                  ...msg,
+                  timestamp: new Date(msg.timestamp),
+                })) || [],
+              }));
+            }
+            
+            return { state };
+          } catch (error) {
+            console.error('Error parsing chat storage:', error);
+            return null;
+          }
+        },
+        setItem: (name, value) => {
+          localStorage.setItem(name, JSON.stringify(value));
+        },
+        removeItem: (name) => {
+          localStorage.removeItem(name);
+        },
+      },
       migrate: (persistedState: any, version: number) => {
         // Handle migration from version 0 (old format) to version 1
-        if (version === 0) {
+        if (version === 0 || version === 1) {
+          // Convert timestamp strings back to Date objects
+          if (persistedState.messages) {
+            persistedState.messages = persistedState.messages.map((msg: any) => ({
+              ...msg,
+              timestamp: new Date(msg.timestamp),
+            }));
+          }
+          
+          if (persistedState.sessions) {
+            persistedState.sessions = persistedState.sessions.map((session: any) => ({
+              ...session,
+              messages: session.messages?.map((msg: any) => ({
+                ...msg,
+                timestamp: new Date(msg.timestamp),
+              })) || [],
+            }));
+          }
+          
           return {
             ...persistedState,
-            sessions: [],
-            currentSessionId: null,
-            config: {
+            sessions: persistedState.sessions || [],
+            currentSessionId: persistedState.currentSessionId || null,
+            config: persistedState.config || {
               maxMessages: 100,
               maxSessions: 10,
               autoCleanupEnabled: true,
             },
           };
         }
+        
         return persistedState;
       },
     }

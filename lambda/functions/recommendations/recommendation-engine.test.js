@@ -25,7 +25,7 @@ const {
 process.env.USERS_TABLE = 'test-users-table';
 process.env.BOOKINGS_TABLE = 'test-bookings-table';
 process.env.TRAVEL_DATA_TABLE = 'test-travel-data-table';
-process.env.BEDROCK_RECOMMENDATION_MODEL = 'anthropic.claude-3-sonnet-20240229-v1:0';
+process.env.BEDROCK_RECOMMENDATION_MODEL = 'us.amazon.nova-premier-v1:0';
 process.env.BEDROCK_REGION = 'us-east-1';
 process.env.AWS_REGION = 'us-east-1';
 

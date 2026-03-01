@@ -1,0 +1,21 @@
+{
+  "name": "travel-ai-auth-functions",
+  "version": "1.0.0",
+  "description": "Authentication Lambda functions for Travel AI application",
+  "main": "register.js",
+  "scripts": {
+    "test": "jest",
+    "test:unit": "jest --testPathIgnorePatterns=integration",
+    "test:integration": "INTEGRATION_TEST=true jest --testPathPattern=integration",
+    "test:all": "jest && INTEGRATION_TEST=true jest --testPathPattern=integration"
+  },
+  "dependencies": {
+    "@aws-sdk/client-cognito-identity-provider": "^3.600.0",
+    "@aws-sdk/client-dynamodb": "^3.600.0",
+    "@aws-sdk/lib-dynamodb": "^3.600.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "@types/jest": "^29.5.12"
+  }
+}

@@ -123,7 +123,23 @@ export class LambdaRolesStack extends Construct {
         actions: [
           'bedrock:InvokeModel',
         ],
-        resources: bedrockModelArns || ['*'],
+        resources: [
+          // Allow access to all Bedrock models and inference profiles
+          `arn:aws:bedrock:*:${cdk.Stack.of(this).account}:inference-profile/*`,
+          `arn:aws:bedrock:*::foundation-model/*`,
+        ],
+      })
+    );
+
+    // Grant Search Orchestrator access to AWS Marketplace for Bedrock model subscriptions
+    this.searchOrchestratorRole.addToPolicy(
+      new iam.PolicyStatement({
+        effect: iam.Effect.ALLOW,
+        actions: [
+          'aws-marketplace:ViewSubscriptions',
+          'aws-marketplace:Subscribe',
+        ],
+        resources: ['*'],
       })
     );
 
@@ -155,7 +171,23 @@ export class LambdaRolesStack extends Construct {
           'bedrock:InvokeModel',
           'bedrock:InvokeModelWithResponseStream',
         ],
-        resources: bedrockModelArns || ['*'],
+        resources: [
+          // Allow access to all Bedrock models and inference profiles
+          `arn:aws:bedrock:*:${cdk.Stack.of(this).account}:inference-profile/*`,
+          `arn:aws:bedrock:*::foundation-model/*`,
+        ],
+      })
+    );
+
+    // Grant Recommendation Engine access to AWS Marketplace for Bedrock model subscriptions
+    this.recommendationEngineRole.addToPolicy(
+      new iam.PolicyStatement({
+        effect: iam.Effect.ALLOW,
+        actions: [
+          'aws-marketplace:ViewSubscriptions',
+          'aws-marketplace:Subscribe',
+        ],
+        resources: ['*'],
       })
     );
 

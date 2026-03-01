@@ -17,7 +17,7 @@
     },
     {
         "OutputKey": "BedrockModels",
-        "OutputValue": "anthropic.claude-3-sonnet-20240229-v1:0,anthropic.claude-3-haiku-20240307-v1:0,amazon.titan-embed-text-v1,amazon.titan-text-express-v1",
+        "OutputValue": "us.amazon.nova-premier-v1:0,us.amazon.nova-premier-v1:0,amazon.titan-embed-text-v1,amazon.titan-text-express-v1",
         "Description": "Comma-separated list of Bedrock model IDs",
         "ExportName": "TravelAI-BedrockModels-dev"
     },

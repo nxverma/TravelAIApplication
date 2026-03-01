@@ -263,8 +263,8 @@ describe('AIStack', () => {
 
     // Verify model IDs
     const modelIds = aiStack.bedrockModels.map(m => m.modelId);
-    expect(modelIds).toContain('anthropic.claude-3-sonnet-20240229-v1:0');
-    expect(modelIds).toContain('anthropic.claude-3-haiku-20240307-v1:0');
+    expect(modelIds).toContain('us.amazon.nova-premier-v1:0');
+    expect(modelIds).toContain('us.amazon.nova-premier-v1:0');
     expect(modelIds).toContain('amazon.titan-embed-text-v1');
     expect(modelIds).toContain('amazon.titan-text-express-v1');
   });
@@ -277,8 +277,8 @@ describe('AIStack', () => {
     const arns = aiStack.getBedrockModelArns(region, accountId);
 
     expect(arns).toHaveLength(4);
-    expect(arns[0]).toBe('arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-3-sonnet-20240229-v1:0');
-    expect(arns[1]).toBe('arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-3-haiku-20240307-v1:0');
+    expect(arns[0]).toBe('arn:aws:bedrock:us-east-1::foundation-model/us.amazon.nova-premier-v1:0');
+    expect(arns[1]).toBe('arn:aws:bedrock:us-east-1::foundation-model/us.amazon.nova-premier-v1:0');
     expect(arns[2]).toBe('arn:aws:bedrock:us-east-1::foundation-model/amazon.titan-embed-text-v1');
     expect(arns[3]).toBe('arn:aws:bedrock:us-east-1::foundation-model/amazon.titan-text-express-v1');
   });
@@ -289,8 +289,8 @@ describe('AIStack', () => {
     const modelIds = aiStack.getBedrockModelIds();
 
     expect(modelIds).toEqual({
-      BEDROCK_RECOMMENDATION_MODEL: 'anthropic.claude-3-sonnet-20240229-v1:0',
-      BEDROCK_FAST_MODEL: 'anthropic.claude-3-haiku-20240307-v1:0',
+      BEDROCK_RECOMMENDATION_MODEL: 'us.amazon.nova-premier-v1:0',
+      BEDROCK_FAST_MODEL: 'us.amazon.nova-premier-v1:0',
       BEDROCK_EMBEDDING_MODEL: 'amazon.titan-embed-text-v1',
       BEDROCK_TEXT_MODEL: 'amazon.titan-text-express-v1',
     });

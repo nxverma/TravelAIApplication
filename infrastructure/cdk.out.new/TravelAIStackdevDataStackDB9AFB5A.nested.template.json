@@ -786,6 +786,11 @@
      "Arn"
     ]
    }
+  },
+  "TravelAIStackdevDataStackNotificationPreferencesTable85C5B23BRef": {
+   "Value": {
+    "Ref": "NotificationPreferencesTable22114903"
+   }
   }
  }
 }

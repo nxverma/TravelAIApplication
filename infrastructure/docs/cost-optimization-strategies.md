@@ -525,7 +525,7 @@ vpc.addInterfaceEndpoint('DynamoDBEndpoint', {
 ```typescript
 // Use cheaper model for simple tasks
 const simplePrompt = {
-  modelId: 'anthropic.claude-3-haiku-20240307-v1:0',
+  modelId: 'us.amazon.nova-premier-v1:0',
   // ...
 };
 
