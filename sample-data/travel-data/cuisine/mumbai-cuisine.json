@@ -1,0 +1,21 @@
+{
+  "DocumentId": "cuisine-mumbai-maharashtra",
+  "Title": "Local Cuisine Guide - Mumbai, Maharashtra",
+  "ContentType": "text/plain",
+  "Content": "Explore the vibrant street food and diverse culinary scene of Mumbai, India's financial capital. Mumbai's food culture is legendary, from iconic vada pav and pav bhaji to sophisticated fine dining. The city offers everything - Maharashtrian, Gujarati, Parsi, Mughlai, South Indian, Chinese, and international cuisines. Street food is the soul of Mumbai with famous spots like Juhu Beach, Mohammed Ali Road, and Khau Galli. The city never sleeps, and neither does its food scene with 24-hour eateries. Mumbai is also home to Irani cafes serving bun maska and chai. The coastal location means fresh seafood is abundant.",
+  "Attributes": {
+    "_category": "cuisine",
+    "_source_uri": "https://travel-ai.com/cuisine/mumbai",
+    "destination": "Mumbai",
+    "state": "Maharashtra",
+    "cuisine_type": "Maharashtrian, Multi-Cuisine, Street Food, Coastal",
+    "signature_dishes": "Vada Pav, Pav Bhaji, Misal Pav, Bombay Duck, Bhel Puri, Keema Pav",
+    "famous_restaurants": "Britannia & Co, Trishna, Bademiya, Cafe Mondegar, Leopold Cafe",
+    "street_food_areas": "Juhu Beach, Mohammed Ali Road, Khau Galli, Colaba Causeway",
+    "dietary_options": "All options available",
+    "price_range": "₹50-5000 per person",
+    "best_time_to_visit": "November to February",
+    "food_tours_available": "Yes",
+    "popular_sweet_shops": "Rustom's Ice Cream, K Rustom, Bachelorr's"
+  }
+}

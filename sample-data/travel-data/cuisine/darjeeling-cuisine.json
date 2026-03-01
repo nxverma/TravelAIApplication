@@ -1,0 +1,21 @@
+{
+  "DocumentId": "cuisine-darjeeling-west-bengal",
+  "Title": "Local Cuisine Guide - Darjeeling, West Bengal",
+  "ContentType": "text/plain",
+  "Content": "Savor the Himalayan flavors of Darjeeling, famous for its tea and momos. Darjeeling's cuisine is a blend of Nepali, Tibetan, and Bengali influences. The town is famous for momos (steamed dumplings), thukpa (noodle soup), and churpee (traditional cheese). The local food is warming and suited to the cold climate. Darjeeling tea is world-renowned, and tea tasting experiences are available at various estates. The town has numerous bakeries serving fresh bread, cakes, and pastries - a legacy of British colonial times. Bengali cuisine is also popular with dishes like fish curry and rice. The local markets offer fresh produce from the hills. Street food includes sel roti, alu dum, and various snacks.",
+  "Attributes": {
+    "_category": "cuisine",
+    "_source_uri": "https://travel-ai.com/cuisine/darjeeling",
+    "destination": "Darjeeling",
+    "state": "West Bengal",
+    "cuisine_type": "Nepali, Tibetan, Bengali, Himalayan",
+    "signature_dishes": "Momos, Thukpa, Churpee, Sel Roti, Alu Dum, Darjeeling Tea",
+    "famous_restaurants": "Glenary's, Keventers, Sonam's Kitchen, Kunga Restaurant, Hasty Tasty",
+    "street_food_areas": "Chowrasta Mall, Nehru Road, Laden La Road",
+    "dietary_options": "Vegetarian, Non-Vegetarian, Vegan options",
+    "price_range": "₹150-1200 per person",
+    "best_time_to_visit": "March to May, October to December",
+    "food_tours_available": "Yes",
+    "popular_sweet_shops": "Glenary's Bakery, Golden Tips Tea Lounge"
+  }
+}

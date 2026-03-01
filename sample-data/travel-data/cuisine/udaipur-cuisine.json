@@ -1,0 +1,21 @@
+{
+  "DocumentId": "cuisine-udaipur-rajasthan",
+  "Title": "Local Cuisine Guide - Udaipur, Rajasthan",
+  "ContentType": "text/plain",
+  "Content": "Savor the royal Mewari cuisine of Udaipur, the City of Lakes. Udaipur offers authentic Rajasthani cuisine with a Mewari touch, featuring dishes like dal baati churma, gatte ki sabzi, and ker sangri. The city's lakeside restaurants provide romantic dining experiences with views of Lake Pichola and City Palace. Traditional thalis offer a complete Rajasthani meal experience. The old city's narrow lanes hide family-run restaurants serving recipes passed down through generations. Udaipur is also famous for its miniature paintings-themed restaurants and rooftop cafes. The city offers both vegetarian Marwari cuisine and non-vegetarian Rajput dishes. Don't miss the traditional Rajasthani sweets like ghewar and malpua.",
+  "Attributes": {
+    "_category": "cuisine",
+    "_source_uri": "https://travel-ai.com/cuisine/udaipur",
+    "destination": "Udaipur",
+    "state": "Rajasthan",
+    "cuisine_type": "Mewari, Rajasthani, Royal Cuisine",
+    "signature_dishes": "Dal Baati Churma, Gatte ki Sabzi, Ker Sangri, Laal Maas, Safed Maas, Malpua",
+    "famous_restaurants": "Ambrai Restaurant, Upre by 1559 AD, Natraj Dining Hall, Millets of Mewar",
+    "street_food_areas": "Bapu Bazaar, Hathi Pol, Clock Tower",
+    "dietary_options": "Vegetarian, Non-Vegetarian, Jain options",
+    "price_range": "₹200-3000 per person",
+    "best_time_to_visit": "October to March",
+    "food_tours_available": "Yes",
+    "popular_sweet_shops": "Jhilmil Sweets, Laxmi Mishthan Bhandar"
+  }
+}

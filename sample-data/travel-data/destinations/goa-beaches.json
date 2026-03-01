@@ -1,0 +1,24 @@
+{
+  "DocumentId": "dest-goa-beaches-001",
+  "Title": "Goa - India's Beach Paradise",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Goa, India's smallest state, is famous for its pristine beaches, Portuguese heritage, vibrant nightlife, and laid-back atmosphere. Located on the western coast, Goa offers over 100 kilometers of coastline with beautiful beaches. North Goa beaches like Baga, Calangute, Anjuna, and Vagator are known for water sports, beach shacks, and lively nightlife. South Goa beaches like Palolem, Agonda, and Colva are quieter and perfect for relaxation. Old Goa showcases Portuguese colonial architecture with UNESCO World Heritage churches including Basilica of Bom Jesus and Se Cathedral. Explore spice plantations, take a river cruise on the Mandovi River, and visit the Saturday Night Market in Arpora. Goa is a food lover's paradise offering fresh seafood, Goan curries like fish curry rice and vindaloo, bebinca dessert, and feni (local liquor). Water sports include parasailing, jet skiing, banana boat rides, and scuba diving. Visit Dudhsagar Falls, one of India's tallest waterfalls, located on the Goa-Karnataka border. The state has a unique blend of Indian and Portuguese cultures reflected in its architecture, cuisine, and festivals. November to February is the peak season with pleasant weather and numerous music festivals. Goa is perfect for beach lovers, party enthusiasts, honeymooners, families, and adventure seekers.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://www.goatourism.gov.in",
+    "category": "destination",
+    "location": "Goa",
+    "state": "Goa",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "West India",
+    "best_season": "winter",
+    "activities": "beach,water sports,nightlife,heritage,dining",
+    "travel_style": "beach,party,romantic,family,adventure",
+    "duration_days": "4-7",
+    "highlights": "Baga Beach,Palolem Beach,Basilica of Bom Jesus,Dudhsagar Falls,Anjuna Flea Market",
+    "unesco_site": "yes"
+  }
+}

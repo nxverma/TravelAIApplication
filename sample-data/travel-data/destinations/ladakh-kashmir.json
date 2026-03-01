@@ -1,0 +1,23 @@
+{
+  "DocumentId": "dest-ladakh-kashmir-001",
+  "Title": "Ladakh - Land of High Passes",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Ladakh, located in the northernmost region of India, is known as the Land of High Passes and offers breathtaking Himalayan landscapes. This cold desert region sits at an altitude of 3,000 to 7,000 meters and is famous for its stark beauty, Buddhist monasteries, and adventure activities. Leh, the capital, serves as the base for exploring the region. Pangong Lake, at 4,350 meters, is a stunning blue saltwater lake that changes colors throughout the day and extends into Tibet. Nubra Valley, accessible via Khardung La (one of the world's highest motorable passes at 5,359 meters), features sand dunes, Bactrian camels, and Diskit Monastery. Magnetic Hill creates an optical illusion where vehicles appear to defy gravity. Visit ancient monasteries like Thiksey, Hemis, and Lamayuru that showcase Tibetan Buddhist culture and architecture. Tso Moriri Lake offers pristine beauty and wildlife sightings. Adventure activities include trekking (Markha Valley, Chadar Trek), river rafting on the Zanskar River, mountain biking, and motorbiking on scenic routes. Experience Ladakhi culture, cuisine (thukpa, momos, butter tea), and festivals like Hemis Festival. The region requires acclimatization due to high altitude. June to September is the best time when roads are open and weather is pleasant. Ladakh is perfect for adventure enthusiasts, nature lovers, photographers, and those seeking solitude in pristine landscapes.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://www.leh-ladakh.com",
+    "category": "destination",
+    "location": "Ladakh, Jammu and Kashmir",
+    "state": "Ladakh",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "North India",
+    "best_season": "summer",
+    "activities": "trekking,biking,photography,adventure,cultural",
+    "travel_style": "adventure,nature,photography,cultural",
+    "duration_days": "7-10",
+    "highlights": "Pangong Lake,Nubra Valley,Khardung La,Monasteries,Magnetic Hill"
+  }
+}

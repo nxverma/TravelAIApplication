@@ -1,0 +1,25 @@
+{
+  "DocumentId": "activity-jaipur-heritage-walk-001",
+  "Title": "Jaipur Old City Heritage Walking Tour with Local Guide",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Explore the Pink City's vibrant old quarter on this immersive walking tour through narrow lanes, bustling bazaars, and hidden gems. Start at Hawa Mahal (Palace of Winds) and walk through colorful markets selling textiles, jewelry, spices, and handicrafts. Visit traditional workshops where artisans create block-printed fabrics, blue pottery, and precious stone jewelry. Stop at local chai stalls and sample authentic Rajasthani street food including pyaaz kachori, mirchi vada, and lassi. Your local guide shares stories of royal history, architectural details, and daily life in the walled city. Visit the stunning Jantar Mantar astronomical observatory and City Palace. The tour includes visits to lesser-known temples and havelis with beautiful frescoes. Duration: 3-4 hours. Includes guide services, snacks, and chai. Wear comfortable walking shoes. Best for culture enthusiasts, photographers, food lovers, and those wanting authentic local experiences.",
+  "Attributes": {
+    "_category": "activity",
+    "_source_uri": "https://www.tourism.rajasthan.gov.in",
+    "category": "activity",
+    "location": "Jaipur, Rajasthan",
+    "state": "Rajasthan",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "budget",
+    "region": "North India",
+    "activity_type": "walking-tour,cultural,food,shopping,heritage",
+    "duration": "3-4 hours",
+    "best_time": "morning",
+    "difficulty": "easy",
+    "group_size": "small-group",
+    "includes": "guide,snacks,chai",
+    "destination": "Jaipur, Rajasthan"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "DocumentId": "cuisine-goa-beaches",
+  "Title": "Local Cuisine Guide - Goa",
+  "ContentType": "text/plain",
+  "Content": "Savor the unique Indo-Portuguese flavors of Goa, where coastal seafood meets colonial influences. Goan cuisine is a delightful fusion of Indian spices and Portuguese cooking techniques, famous for its seafood preparations, vindaloo, xacuti, and bebinca. The coastal state offers fresh catch daily - from prawns and crabs to kingfish and pomfret. Traditional Goan meals are served on banana leaves and include rice, fish curry, and various accompaniments. Beach shacks serve fresh grilled seafood, while local tavernas offer authentic Goan dishes. Don't miss the feni (local cashew or coconut spirit) and Goan sausages. The state's Catholic heritage brings unique dishes like sorpotel and sannas.",
+  "Attributes": {
+    "_category": "cuisine",
+    "_source_uri": "https://travel-ai.com/cuisine/goa",
+    "destination": "Goa",
+    "state": "Goa",
+    "cuisine_type": "Goan, Indo-Portuguese, Coastal Seafood",
+    "signature_dishes": "Fish Curry Rice, Vindaloo, Xacuti, Bebinca, Prawn Balchao, Goan Sausages",
+    "famous_restaurants": "Fisherman's Wharf, Thalassa, Gunpowder, Mum's Kitchen, Ritz Classic",
+    "street_food_areas": "Panjim Market, Mapusa Market, Beach Shacks",
+    "dietary_options": "Seafood, Non-Vegetarian, Vegetarian, Vegan options",
+    "price_range": "₹200-2500 per person",
+    "best_time_to_visit": "November to February",
+    "food_tours_available": "Yes",
+    "popular_sweet_shops": "Cafe Bhonsle, Cafe Tato"
+  }
+}

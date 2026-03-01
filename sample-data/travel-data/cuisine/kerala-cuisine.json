@@ -1,0 +1,21 @@
+{
+  "DocumentId": "cuisine-kerala-backwaters",
+  "Title": "Local Cuisine Guide - Kerala",
+  "ContentType": "text/plain",
+  "Content": "Explore the aromatic and coconut-rich cuisine of Kerala, God's Own Country. Kerala cuisine is characterized by the generous use of coconut, curry leaves, and spices, with a focus on seafood, rice, and vegetarian dishes. The traditional Kerala sadya (feast) served on banana leaf is a must-try experience with over 20 dishes. Appam with stew, puttu with kadala curry, fish moilee, and karimeen pollichathu are signature dishes. The Malabar region offers unique biryani and seafood preparations. Syrian Christian cuisine brings dishes like duck roast and beef fry. The backwaters region is famous for fresh toddy (palm wine) and toddy shop food. Don't miss the traditional Kerala breakfast with various types of appam, dosa, and idiyappam.",
+  "Attributes": {
+    "_category": "cuisine",
+    "_source_uri": "https://travel-ai.com/cuisine/kerala",
+    "destination": "Kerala",
+    "state": "Kerala",
+    "cuisine_type": "Kerala, South Indian, Coastal Seafood, Syrian Christian",
+    "signature_dishes": "Kerala Sadya, Appam with Stew, Puttu Kadala, Fish Moilee, Karimeen Pollichathu, Beef Fry",
+    "famous_restaurants": "Paragon, Kayees Rahmathulla Hotel, Dhe Puttu, Kashi Art Cafe, Villa Maya",
+    "street_food_areas": "Fort Kochi, Kozhikode Beach Road, Trivandrum Chalai Market",
+    "dietary_options": "Vegetarian, Non-Vegetarian, Seafood, Vegan options",
+    "price_range": "₹100-1800 per person",
+    "best_time_to_visit": "September to March",
+    "food_tours_available": "Yes",
+    "popular_sweet_shops": "Pai Brothers, Cocoa Tree"
+  }
+}

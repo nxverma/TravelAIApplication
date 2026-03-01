@@ -1,0 +1,98 @@
+{
+  "environment": "dev",
+  "awsAccount": "auto",
+  "awsRegion": "us-east-1",
+  "resourcePrefix": "travelai-dev",
+  "resourceSuffix": "",
+  "domainName": "dev.travelai.com",
+  "apiDomainName": "api-dev.travelai.com",
+  
+  "lambda": {
+    "defaultMemory": 512,
+    "defaultTimeout": 30,
+    "architecture": "arm64",
+    "runtime": "nodejs18.x",
+    "reservedConcurrency": null,
+    "provisionedConcurrency": 0
+  },
+  
+  "dynamodb": {
+    "billingMode": "PAY_PER_REQUEST",
+    "pointInTimeRecovery": false,
+    "deletionProtection": false,
+    "streamEnabled": true
+  },
+  
+  "apiGateway": {
+    "throttling": {
+      "rateLimit": 100,
+      "burstLimit": 200
+    },
+    "caching": {
+      "enabled": false,
+      "ttl": 300
+    },
+    "logging": {
+      "level": "INFO",
+      "dataTrace": true,
+      "metricsEnabled": true
+    }
+  },
+  
+  "monitoring": {
+    "enableDetailedMetrics": false,
+    "enableXRayTracing": true,
+    "logRetentionDays": 7,
+    "alarmActions": [],
+    "dashboardEnabled": true
+  },
+  
+  "alertEmail": "dev-alerts@example.com",
+  
+  "security": {
+    "enableWAF": false,
+    "enableGuardDuty": false,
+    "enableCloudTrail": false,
+    "corsAllowedOrigins": ["http://localhost:5173", "https://dev.travelai.com"],
+    "corsAllowedMethods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    "corsAllowedHeaders": ["Content-Type", "Authorization", "X-Amz-Date", "X-Api-Key", "X-Amz-Security-Token"]
+  },
+  
+  "cognito": {
+    "passwordPolicy": {
+      "minLength": 8,
+      "requireLowercase": true,
+      "requireUppercase": true,
+      "requireNumbers": true,
+      "requireSymbols": false
+    },
+    "mfaConfiguration": "OPTIONAL",
+    "emailVerificationRequired": true,
+    "selfSignUpEnabled": true
+  },
+  
+  "s3": {
+    "versioning": false,
+    "lifecycleRules": [
+      {
+        "id": "DeleteOldLogs",
+        "prefix": "logs/",
+        "expirationDays": 30
+      }
+    ]
+  },
+  
+  "costOptimization": {
+    "enableAutoScaling": false,
+    "enableScheduledScaling": false,
+    "enableSpotInstances": false
+  },
+  
+  "tags": {
+    "Environment": "dev",
+    "Project": "TravelAI",
+    "ManagedBy": "CDK",
+    "CostCenter": "Development",
+    "Owner": "DevTeam"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "DocumentId": "guide-darjeeling-west-bengal",
+  "Title": "Local Guide Services - Darjeeling, West Bengal",
+  "ContentType": "text/plain",
+  "Content": "Tea estate and mountain guides for the Queen of the Hills. Darjeeling guides specialize in tea plantation tours, trekking, and cultural experiences. Tea estate guides explain the tea-making process from plucking to processing, with tastings at famous estates. Trekking guides lead expeditions to Sandakphu, Singalila Ridge, and Tiger Hill for sunrise views of Kanchenjunga. Toy train guides explain the UNESCO heritage railway's history. Cultural guides cover Buddhist monasteries, colonial architecture, and Himalayan culture. Many guides are trained mountaineers and naturalists. They can arrange visits to nearby Kalimpong and Sikkim. Photography guides know the best viewpoints for mountain and tea garden shots.",
+  "Attributes": {
+    "_category": "local_guide",
+    "_source_uri": "https://travel-ai.com/guides/darjeeling",
+    "destination": "Darjeeling",
+    "state": "West Bengal",
+    "guide_types": "Tea Estate Guides, Trekking Guides, Cultural Guides, Photography Guides",
+    "languages_available": "English, Hindi, Bengali, Nepali, Tibetan",
+    "specializations": "Tea Plantations, Trekking, Buddhism, Colonial History, Photography",
+    "tour_duration": "2 hours to 7 days",
+    "price_range": "₹800-5000 per tour/day",
+    "booking_methods": "Tourism office, Hotels, Tea estates, Online platforms",
+    "group_size": "1-15 people",
+    "certification": "West Bengal Tourism Approved, Mountaineering Certified",
+    "additional_services": "Tea estate visits, Toy train bookings, Monastery access",
+    "best_time_for_tours": "March to May, October to December",
+    "popular_platforms": "Darjeeling Tourism, TripAdvisor, Trekking agencies"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "DocumentId": "dest-rishikesh-uttarakhand-001",
+  "Title": "Rishikesh - Yoga Capital of the World and Adventure Hub",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Rishikesh, nestled in the Himalayan foothills along the sacred Ganges River, is renowned as the Yoga Capital of the World and a spiritual haven. This holy city gained international fame when The Beatles visited in 1968. Rishikesh offers a unique blend of spirituality and adventure. The iconic Laxman Jhula and Ram Jhula suspension bridges offer stunning river views. Attend the mesmerizing Ganga Aarti ceremony at Triveni Ghat or Parmarth Niketan at sunset, where priests perform rituals with fire, bells, and chants. The city is home to numerous ashrams offering yoga and meditation courses, from beginner to advanced levels. The Beatles Ashram (Chaurasi Kutia) features colorful graffiti and abandoned meditation cells. For adventure seekers, Rishikesh is India's white-water rafting capital with rapids ranging from Grade I to IV. Other activities include bungee jumping (India's highest), cliff jumping, kayaking, camping, and trekking. Visit the ancient Neelkanth Mahadev Temple, explore cafes serving healthy vegetarian food, and shop for spiritual items and yoga gear. The city is alcohol and meat-free. Best visited from September to November and February to May. Gateway to the Char Dham pilgrimage. Perfect for spiritual seekers, yoga enthusiasts, adventure lovers, and nature admirers.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://www.uttarakhandtourism.gov.in",
+    "category": "destination",
+    "location": "Rishikesh, Uttarakhand",
+    "state": "Uttarakhand",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "budget",
+    "region": "North India",
+    "best_season": "spring,autumn",
+    "activities": "yoga,meditation,rafting,trekking,adventure,spiritual,camping",
+    "travel_style": "spiritual,adventure,wellness,backpacker,solo",
+    "duration_days": "3-5",
+    "highlights": "Laxman Jhula,Ram Jhula,Ganga Aarti,Beatles Ashram,Rafting,Bungee Jumping,Yoga Ashrams",
+    "unesco_site": "no"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "DocumentId": "hotel-taj-falaknuma-palace-hyderabad-001",
+  "Title": "Taj Falaknuma Palace Hyderabad - Opulent Nizami Palace Hotel",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Taj Falaknuma Palace is one of the world's most opulent palace hotels, perched 2,000 feet above Hyderabad city. Built in 1894 by the Nizam of Hyderabad, this Italian Renaissance-style palace features 60 luxurious rooms and suites. The palace showcases priceless artifacts including Venetian chandeliers, rare manuscripts, paintings, furniture, and the world's longest dining table seating 101 guests. Guests arrive via a horse-drawn carriage, setting a regal tone. The Jade Room houses a stunning jade collection, while the library contains rare books and manuscripts. Dining options include Adaa (authentic Hyderabadi cuisine), Celeste (European), and Gol Bungalow (Indian). The Jiva Spa offers royal treatments in luxurious surroundings. The palace offers billiards, a vintage car collection, and stunning city views from terraces. Cultural experiences include Shikara boat rides and traditional performances. The palace has hosted royalty, heads of state, and celebrities. Every detail reflects Nizami grandeur and hospitality. Perfect for luxury travelers, history enthusiasts, couples celebrating special occasions, and those seeking royal Indian heritage experiences.",
+  "Attributes": {
+    "_category": "hotel",
+    "_source_uri": "https://www.tajhotels.com",
+    "category": "hotel",
+    "location": "Hyderabad, Telangana",
+    "state": "Telangana",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "luxury",
+    "region": "South India",
+    "hotel_type": "heritage,luxury,palace",
+    "amenities": "spa,restaurants,library,billiards,vintage-cars,wifi,cultural-shows",
+    "nearby_attractions": "Charminar,Golconda Fort,Hussain Sagar Lake"
+  }
+}

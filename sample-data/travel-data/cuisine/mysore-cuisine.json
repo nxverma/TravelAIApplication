@@ -1,0 +1,21 @@
+{
+  "DocumentId": "cuisine-mysore-karnataka",
+  "Title": "Local Cuisine Guide - Mysore, Karnataka",
+  "ContentType": "text/plain",
+  "Content": "Experience the royal and traditional cuisine of Mysore, the cultural capital of Karnataka. Mysore is famous for its unique dishes like Mysore masala dosa, Mysore pak (traditional sweet), and Mysore bonda. The city offers authentic Karnataka cuisine with a royal touch, reflecting its heritage as the capital of the Wodeyar dynasty. Traditional meals are served on banana leaves with rice, sambar, rasam, and various vegetable preparations. The city is also known for its filter coffee culture. Devaraja Market is a great place to experience local food culture. The royal cuisine includes rich preparations with ghee and spices.",
+  "Attributes": {
+    "_category": "cuisine",
+    "_source_uri": "https://travel-ai.com/cuisine/mysore",
+    "destination": "Mysore",
+    "state": "Karnataka",
+    "cuisine_type": "Karnataka, South Indian, Royal Cuisine",
+    "signature_dishes": "Mysore Masala Dosa, Mysore Pak, Mysore Bonda, Ragi Mudde, Obbattu",
+    "famous_restaurants": "RRR Restaurant, Vinayaka Mylari, Hotel Mylari, Depth N Green",
+    "street_food_areas": "Devaraja Market, Sayyaji Rao Road, Gandhi Square",
+    "dietary_options": "Vegetarian, Non-Vegetarian, Vegan options",
+    "price_range": "₹100-1000 per person",
+    "best_time_to_visit": "October to February",
+    "food_tours_available": "Limited",
+    "popular_sweet_shops": "Guru Sweet Mart, Sri Krishna Sweets"
+  }
+}

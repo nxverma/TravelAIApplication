@@ -1,0 +1,23 @@
+{
+  "DocumentId": "guide-varanasi-uttar-pradesh",
+  "Title": "Local Guide Services - Varanasi, Uttar Pradesh",
+  "ContentType": "text/plain",
+  "Content": "Spiritual and cultural guides for experiencing the ancient city of Varanasi. Varanasi guides offer deep insights into Hindu spirituality, rituals, and the city's 3000-year history. Specialized guides lead Ganga Aarti tours, sunrise boat rides, temple walks, and food tours through narrow lanes. They explain the significance of ghats, cremation rituals at Manikarnika Ghat, and temple protocols. Many guides are scholars of Hindu philosophy and can discuss Vedic traditions. Photography guides help capture the essence of Varanasi's spiritual atmosphere. Music guides arrange classical music performances and explain the city's musical heritage. Guides can arrange meetings with sadhus, priests, and local artisans. Walking tours through the old city reveal hidden temples and centuries-old traditions.",
+  "Attributes": {
+    "_category": "local_guide",
+    "_source_uri": "https://travel-ai.com/guides/varanasi",
+    "destination": "Varanasi",
+    "state": "Uttar Pradesh",
+    "guide_types": "Spiritual Guides, Heritage Guides, Food Tour Guides, Photography Guides, Music Guides",
+    "languages_available": "English, Hindi, Sanskrit, Japanese, French, German, Spanish",
+    "specializations": "Hindu Philosophy, Rituals, Temples, Ghats, Classical Music, Street Food, Photography",
+    "tour_duration": "2-8 hours",
+    "price_range": "₹500-3000 per tour",
+    "booking_methods": "Hotel arrangements, Tourism office, Online platforms, Ghat-side booking",
+    "group_size": "1-15 people",
+    "certification": "UP Tourism Approved",
+    "additional_services": "Boat arrangements, Temple access, Cultural performance bookings, Yoga classes",
+    "best_time_for_tours": "October to March, Early morning (5-7 AM) for sunrise",
+    "popular_platforms": "Varanasi Walks, TripAdvisor, Airbnb Experiences"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "DocumentId": "guide-udaipur-rajasthan",
+  "Title": "Local Guide Services - Udaipur, Rajasthan",
+  "ContentType": "text/plain",
+  "Content": "Royal heritage and cultural guides for the City of Lakes. Udaipur guides specialize in palace tours, lake experiences, and Mewari culture. They provide detailed insights into the City Palace, its museums, and royal family history. Lake guides arrange boat rides on Lake Pichola and Fateh Sagar, explaining the lake palaces and surrounding architecture. Heritage walk guides navigate the old city's narrow lanes, revealing hidden havelis and temples. Art guides explain miniature painting traditions and can arrange workshops. Many guides offer sunset tours combining boat rides with palace views. Photography guides know the best vantage points for capturing Udaipur's romantic beauty. Guides can arrange visits to nearby attractions like Kumbhalgarh Fort and Ranakpur Temples.",
+  "Attributes": {
+    "_category": "local_guide",
+    "_source_uri": "https://travel-ai.com/guides/udaipur",
+    "destination": "Udaipur",
+    "state": "Rajasthan",
+    "guide_types": "Heritage Guides, Lake Guides, Art Guides, Photography Guides, Cultural Guides",
+    "languages_available": "English, Hindi, French, German, Spanish, Italian",
+    "specializations": "Royal History, Architecture, Miniature Painting, Lakes, Photography, Mewari Culture",
+    "tour_duration": "3-8 hours",
+    "price_range": "₹800-4000 per tour",
+    "booking_methods": "Tourism office, Hotels, Online platforms, Palace ticket counters",
+    "group_size": "1-20 people",
+    "certification": "Rajasthan Tourism Approved",
+    "additional_services": "Boat bookings, Art workshop arrangements, Restaurant recommendations, Multi-city tours",
+    "best_time_for_tours": "October to March, Sunset tours (4-6 PM)",
+    "popular_platforms": "Udaipur Tourism, TripAdvisor, Airbnb Experiences"
+  }
+}

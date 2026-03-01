@@ -1,0 +1,25 @@
+{
+  "DocumentId": "activity-andaman-snorkeling-001",
+  "Title": "Andaman Islands Snorkeling and Island Hopping Tour",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Discover the pristine underwater world of the Andaman Islands on this full-day snorkeling and island hopping adventure. Visit North Bay Island and Jolly Buoy Island (or Red Skin Island depending on season) featuring crystal-clear waters, vibrant coral reefs, and diverse marine life. Snorkel among colorful tropical fish, sea turtles, rays, and spectacular coral formations. The islands are part of the Mahatma Gandhi Marine National Park with protected ecosystems. The tour includes speedboat transfers, snorkeling equipment (mask, fins, life jacket), underwater guide, and lunch. Also enjoy glass-bottom boat rides for non-swimmers to view coral reefs. Visit Ross Island to explore British colonial ruins overtaken by nature, and North Bay for water sports options (sea walking, scuba diving available at extra cost). The tour provides opportunities for beach relaxation, photography, and swimming in turquoise waters. Duration: 8-10 hours. Includes all transfers, equipment, guide, lunch, and entrance fees. Best from October to May. Perfect for families, couples, and marine life enthusiasts.",
+  "Attributes": {
+    "_category": "activity",
+    "_source_uri": "https://www.andamantourism.gov.in",
+    "category": "activity",
+    "location": "Port Blair, Andaman and Nicobar Islands",
+    "state": "Andaman and Nicobar Islands",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "Islands",
+    "activity_type": "snorkeling,island-hopping,marine-life,beach,water-sports",
+    "duration": "8-10 hours",
+    "best_time": "morning",
+    "difficulty": "easy",
+    "group_size": "group",
+    "includes": "boat-transfer,equipment,guide,lunch,entrance-fees",
+    "destination": "Andaman Islands"
+  }
+}

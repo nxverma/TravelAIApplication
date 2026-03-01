@@ -1,0 +1,15 @@
+{
+  "DocumentId": "hotel-paris-ritz-001",
+  "Title": "Ritz Paris - Luxury Hotel in Place Vendôme",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "The legendary Ritz Paris is an iconic luxury hotel located in the heart of Paris on Place Vendôme. This historic property offers opulent rooms and suites with classic French décor, Michelin-starred dining at L'Espadon, the famous Bar Hemingway, a world-class spa and fitness center, and impeccable service. The hotel is steps away from the Louvre, Tuileries Garden, and high-end shopping on Rue Saint-Honoré. Perfect for luxury travelers seeking an unforgettable Parisian experience.",
+  "Attributes": {
+    "_category": "hotel",
+    "_source_uri": "https://example.com/hotels/ritz-paris",
+    "category": "hotel",
+    "location": "Paris, France",
+    "rating": 5,
+    "price_range": "luxury",
+    "region": "Europe"
+  }
+}

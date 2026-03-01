@@ -1,0 +1,23 @@
+{
+  "DocumentId": "guide-mysore-karnataka",
+  "Title": "Local Guide Services - Mysore, Karnataka",
+  "ContentType": "text/plain",
+  "Content": "Royal heritage and cultural guides for the City of Palaces. Mysore guides specialize in palace tours, yoga instruction, and cultural experiences. Palace guides provide detailed insights into Mysore Palace, its architecture, and the Wodeyar dynasty. They explain the Dasara festival traditions and royal ceremonies. Yoga guides offer classes in traditional Ashtanga yoga, as Mysore is a major yoga center. Heritage walk guides navigate the old city, covering markets, temples, and colonial buildings. Guides can arrange visits to Chamundi Hills, Brindavan Gardens, and nearby Srirangapatna. Many guides are knowledgeable about silk weaving, sandalwood crafts, and incense making. Cultural guides explain classical music and dance traditions.",
+  "Attributes": {
+    "_category": "local_guide",
+    "_source_uri": "https://travel-ai.com/guides/mysore",
+    "destination": "Mysore",
+    "state": "Karnataka",
+    "guide_types": "Heritage Guides, Yoga Teachers, Cultural Guides, Shopping Guides",
+    "languages_available": "English, Hindi, Kannada, Tamil, French, German",
+    "specializations": "Royal History, Yoga, Architecture, Handicrafts, Classical Arts",
+    "tour_duration": "2-8 hours",
+    "price_range": "₹500-3000 per tour",
+    "booking_methods": "Palace ticket counters, Tourism office, Hotels, Yoga centers",
+    "group_size": "1-20 people",
+    "certification": "Karnataka Tourism Approved, Yoga Alliance Certified",
+    "additional_services": "Yoga classes, Shopping assistance, Cultural show bookings",
+    "best_time_for_tours": "October to February, Dasara festival (September-October)",
+    "popular_platforms": "Mysore Tourism, TripAdvisor, Yoga schools"
+  }
+}

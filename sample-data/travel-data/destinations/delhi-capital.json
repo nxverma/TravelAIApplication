@@ -1,0 +1,24 @@
+{
+  "DocumentId": "dest-delhi-capital-001",
+  "Title": "Delhi - India's Historic Capital with Mughal and British Heritage",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Delhi, India's capital territory, is a fascinating blend of ancient history and modern development. The city showcases monuments from various dynasties spanning over 1,000 years. Old Delhi features the magnificent Red Fort (Lal Qila), a UNESCO World Heritage Site and symbol of Mughal power; Jama Masjid, India's largest mosque; and the chaotic yet charming Chandni Chowk market. New Delhi, designed by British architect Edwin Lutyens, includes India Gate (war memorial), Rashtrapati Bhavan (Presidential Palace), Parliament House, and the beautiful Lotus Temple. The Qutub Minar, a 73-meter tall victory tower from the 12th century, is another UNESCO site. Humayun's Tomb, the precursor to the Taj Mahal, showcases Persian-influenced Mughal architecture. Visit the peaceful Lodhi Gardens, the spiritual Akshardham Temple, and the bustling Connaught Place shopping district. Delhi is a food paradise offering everything from street food in Paranthe Wali Gali to fine dining. The city has excellent metro connectivity. Best visited from October to March. Nearby attractions include Agra (Taj Mahal) and Jaipur, forming the famous Golden Triangle circuit. Perfect for history buffs, architecture lovers, food enthusiasts, and shoppers.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://www.delhitourism.gov.in",
+    "category": "destination",
+    "location": "Delhi, National Capital Territory",
+    "state": "Delhi",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "North India",
+    "best_season": "winter",
+    "activities": "sightseeing,shopping,food,heritage,museums,markets",
+    "travel_style": "cultural,heritage,urban,food,family",
+    "duration_days": "3-4",
+    "highlights": "Red Fort,Qutub Minar,India Gate,Humayun's Tomb,Jama Masjid,Lotus Temple,Chandni Chowk",
+    "unesco_site": "yes"
+  }
+}

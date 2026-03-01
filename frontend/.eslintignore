@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+.vite/
+
+# Coverage
+coverage/
+
+# Configuration files
+*.config.js
+*.config.ts
+.eslintrc.cjs
+
+# Environment files
+.env
+.env.*
+
+# Test setup
+src/test/setup.ts
+
+# Generated files
+*.min.js

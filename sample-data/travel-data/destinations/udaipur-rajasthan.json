@@ -1,0 +1,24 @@
+{
+  "DocumentId": "dest-udaipur-rajasthan-001",
+  "Title": "Udaipur - The City of Lakes and Romantic Palaces",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Udaipur, known as the Venice of the East, is Rajasthan's most romantic city, famous for its stunning lakes, magnificent palaces, and regal heritage. The crown jewel is the City Palace, a massive complex overlooking Lake Pichola with intricate peacock mosaics, courtyards, and museums. The iconic Lake Palace (now a luxury hotel) appears to float on Lake Pichola and has been featured in James Bond films. Jag Mandir, another island palace, offers stunning sunset views. The Monsoon Palace (Sajjangarh) on a hilltop provides panoramic city views. Udaipur's old city features colorful bazaars, havelis with beautiful frescoes, and the ornate Jagdish Temple. Take a boat ride on Lake Pichola at sunset, visit the Saheliyon Ki Bari (Garden of Maidens), and explore the vintage car collection at the City Palace Museum. The city is known for miniature paintings, traditional Rajasthani handicrafts, and puppet shows. Enjoy rooftop restaurants with lake views serving authentic Rajasthani cuisine. Best visited from September to March. Udaipur is well-connected by air, rail, and road. Perfect for honeymooners, couples, heritage enthusiasts, and photographers seeking royal Rajasthani charm.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://www.tourism.rajasthan.gov.in",
+    "category": "destination",
+    "location": "Udaipur, Rajasthan",
+    "state": "Rajasthan",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "North India",
+    "best_season": "winter",
+    "activities": "sightseeing,boating,photography,heritage,shopping,cultural",
+    "travel_style": "romantic,heritage,luxury,cultural,family",
+    "duration_days": "2-3",
+    "highlights": "City Palace,Lake Pichola,Lake Palace,Jag Mandir,Monsoon Palace,Jagdish Temple",
+    "unesco_site": "no"
+  }
+}

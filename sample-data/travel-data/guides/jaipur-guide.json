@@ -1,0 +1,23 @@
+{
+  "DocumentId": "guide-jaipur-rajasthan",
+  "Title": "Local Guide Services - Jaipur, Rajasthan",
+  "ContentType": "text/plain",
+  "Content": "Expert local guides for exploring the Pink City's palaces, forts, and cultural heritage. Jaipur offers a wide range of professional guides specializing in history, architecture, culture, and shopping. Certified guides are available at major attractions like Amber Fort, City Palace, and Hawa Mahal. They provide insights into Rajput history, royal families, and architectural marvels. Many guides offer specialized tours - heritage walks, food tours, shopping tours, and photography tours. Female guides are available for women travelers. Guides can arrange visits to lesser-known gems like Panna Meena ka Kund and Galtaji Temple. Evening tours include cultural performances and traditional dinners. Multi-day tours covering Jaipur and nearby destinations like Pushkar and Ranthambore are available.",
+  "Attributes": {
+    "_category": "local_guide",
+    "_source_uri": "https://travel-ai.com/guides/jaipur",
+    "destination": "Jaipur",
+    "state": "Rajasthan",
+    "guide_types": "Heritage Guides, Food Tour Guides, Shopping Guides, Photography Guides, Female Guides",
+    "languages_available": "English, Hindi, French, Spanish, Italian, German, Japanese",
+    "specializations": "Rajput History, Architecture, Handicrafts, Cuisine, Photography, Astrology",
+    "tour_duration": "3-10 hours",
+    "price_range": "₹800-5000 per tour",
+    "booking_methods": "Tourism office, Online platforms, Hotel arrangements, Direct contact",
+    "group_size": "1-30 people",
+    "certification": "Rajasthan Tourism Approved",
+    "additional_services": "Shopping assistance, Restaurant recommendations, Cultural show bookings, Transportation",
+    "best_time_for_tours": "October to March, Early morning or late afternoon",
+    "popular_platforms": "Jaipur Tourism, TripAdvisor, Airbnb Experiences, Viator"
+  }
+}

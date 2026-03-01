@@ -1,0 +1,21 @@
+{
+  "DocumentId": "cuisine-jaipur-rajasthan",
+  "Title": "Local Cuisine Guide - Jaipur, Rajasthan",
+  "ContentType": "text/plain",
+  "Content": "Experience the royal flavors of Jaipur, where Rajasthani cuisine meets regal traditions. Jaipur's culinary landscape is characterized by rich, spicy vegetarian dishes that reflect the desert climate and royal heritage. The city is famous for dal baati churma, laal maas (spicy mutton curry), ghewar (traditional sweet), and pyaaz kachori. The old city's Johari Bazaar and MI Road are food lover's paradise with countless eateries serving authentic Rajasthani thalis. Don't miss the famous lassi at Lassiwala, which has been serving since 1944. The city also offers heritage dining experiences in converted havelis and palaces.",
+  "Attributes": {
+    "_category": "cuisine",
+    "_source_uri": "https://travel-ai.com/cuisine/jaipur",
+    "destination": "Jaipur",
+    "state": "Rajasthan",
+    "cuisine_type": "Rajasthani, North Indian, Royal Cuisine",
+    "signature_dishes": "Dal Baati Churma, Laal Maas, Ghewar, Pyaaz Kachori, Mirchi Vada",
+    "famous_restaurants": "Chokhi Dhani, Laxmi Misthan Bhandar (LMB), Rawat Mishthan Bhandar, Peacock Rooftop Restaurant",
+    "street_food_areas": "Johari Bazaar, MI Road, Bapu Bazaar, Chandpole",
+    "dietary_options": "Predominantly Vegetarian, Non-Vegetarian available",
+    "price_range": "₹150-2000 per person",
+    "best_time_to_visit": "October to March",
+    "food_tours_available": "Yes",
+    "popular_sweet_shops": "LMB, Rawat, Niros"
+  }
+}

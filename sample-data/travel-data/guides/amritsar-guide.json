@@ -1,0 +1,23 @@
+{
+  "DocumentId": "guide-amritsar-punjab",
+  "Title": "Local Guide Services - Amritsar, Punjab",
+  "ContentType": "text/plain",
+  "Content": "Spiritual and heritage guides for the Golden Temple city. Amritsar guides specialize in Sikh heritage, Golden Temple protocols, and Partition history. They explain the significance of the Golden Temple, its architecture, and the langar (community kitchen) system. Guides help visitors understand Sikh philosophy and temple etiquette. Historical guides cover Jallianwala Bagh massacre site and its impact on India's freedom struggle. Wagah Border ceremony guides explain the flag-lowering ritual and Indo-Pak relations. Food tour guides take you through the famous eateries and street food. Many guides are Sikh volunteers who offer free services at the Golden Temple. Heritage walk guides cover the old city's narrow lanes and bazaars.",
+  "Attributes": {
+    "_category": "local_guide",
+    "_source_uri": "https://travel-ai.com/guides/amritsar",
+    "destination": "Amritsar",
+    "state": "Punjab",
+    "guide_types": "Spiritual Guides, Heritage Guides, Food Tour Guides, Historical Guides",
+    "languages_available": "English, Hindi, Punjabi, French, German",
+    "specializations": "Sikhism, Golden Temple, Partition History, Punjabi Cuisine, Border Ceremony",
+    "tour_duration": "2-8 hours",
+    "price_range": "₹500-2500 per tour (many volunteer guides available)",
+    "booking_methods": "Golden Temple information center, Hotels, Online platforms",
+    "group_size": "1-25 people",
+    "certification": "Punjab Tourism Approved",
+    "additional_services": "Langar participation, Wagah Border transport, Accommodation at Golden Temple",
+    "best_time_for_tours": "October to March, Early morning or evening",
+    "popular_platforms": "Punjab Tourism, TripAdvisor, Volunteer guides at Golden Temple"
+  }
+}

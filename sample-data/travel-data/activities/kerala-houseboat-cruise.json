@@ -1,0 +1,25 @@
+{
+  "DocumentId": "activity-kerala-houseboat-cruise-001",
+  "Title": "Kerala Backwaters Luxury Houseboat Cruise with Meals",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Experience the serene beauty of Kerala's backwaters on a traditional kettuvallam (houseboat) cruise through palm-fringed canals, lagoons, and lakes. Choose from day cruises or overnight stays on fully-equipped luxury houseboats with bedrooms, bathrooms, living areas, and open-air decks. Watch village life unfold along the banks - fishermen casting nets, women washing clothes, children playing, and farmers tending paddy fields. The cruise includes freshly prepared Kerala cuisine featuring fish curry, appam, karimeen fry, and coconut-based dishes cooked onboard by your personal chef. Stop at local villages, visit coir-making units, toddy shops, and temples. Enjoy sunset views with traditional Kerala snacks and chai. Overnight cruises include candlelit dinner and breakfast. The houseboats are eco-friendly with solar panels and modern amenities. Available routes: Alleppey, Kumarakom, Kollam. Duration: 4 hours (day cruise) to 22 hours (overnight). Best from November to February. Perfect for couples, families, and those seeking peaceful relaxation.",
+  "Attributes": {
+    "_category": "activity",
+    "_source_uri": "https://www.keralatourism.org",
+    "category": "activity",
+    "location": "Alleppey, Kerala",
+    "state": "Kerala",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "South India",
+    "activity_type": "houseboat,cruise,cultural,relaxation,scenic",
+    "duration": "4-22 hours",
+    "best_time": "all-day",
+    "difficulty": "easy",
+    "group_size": "private",
+    "includes": "meals,chef,accommodation,guide",
+    "destination": "Kerala Backwaters"
+  }
+}

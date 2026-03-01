@@ -1,0 +1,23 @@
+{
+  "DocumentId": "guide-hampi-karnataka",
+  "Title": "Local Guide Services - Hampi, Karnataka",
+  "ContentType": "text/plain",
+  "Content": "Archaeological and heritage guides for exploring the ruins of Vijayanagara Empire. Hampi guides are experts in the history and architecture of the UNESCO World Heritage Site. They explain the significance of temples, royal structures, and the empire's glory. Archaeological guides provide detailed insights into Vijayanagara architecture, sculpture, and urban planning. Many guides are trained by the Archaeological Survey of India. They lead tours covering major sites like Virupaksha Temple, Vittala Temple, and Royal Enclosure. Boulder climbing guides help explore Hampi's unique landscape. Cycling tour guides offer a different perspective of the vast ruins. Sunset point guides take visitors to the best viewpoints. Guides can arrange coracle rides across the Tungabhadra River.",
+  "Attributes": {
+    "_category": "local_guide",
+    "_source_uri": "https://travel-ai.com/guides/hampi",
+    "destination": "Hampi",
+    "state": "Karnataka",
+    "guide_types": "Archaeological Guides, Heritage Guides, Cycling Guides, Boulder Climbing Guides",
+    "languages_available": "English, Hindi, Kannada, French, German, Spanish",
+    "specializations": "Vijayanagara History, Temple Architecture, Archaeology, Photography, Boulder Climbing",
+    "tour_duration": "3-8 hours",
+    "price_range": "₹500-2000 per tour",
+    "booking_methods": "ASI ticket counters, Hotels, Guesthouses, Online platforms",
+    "group_size": "1-15 people",
+    "certification": "ASI Approved, Karnataka Tourism Certified",
+    "additional_services": "Bicycle rental, Coracle rides, Photography tips, Multi-day tours",
+    "best_time_for_tours": "October to February, Early morning or late afternoon",
+    "popular_platforms": "Hampi Tourism, TripAdvisor, Local guesthouses"
+  }
+}

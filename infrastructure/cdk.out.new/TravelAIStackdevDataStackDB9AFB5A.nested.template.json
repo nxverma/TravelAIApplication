@@ -1,0 +1,791 @@
+{
+ "Resources": {
+  "UsersTable9725E9C8": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "userId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "email",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "EmailIndex",
+      "KeySchema": [
+       {
+        "AttributeName": "email",
+        "KeyType": "HASH"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "userId",
+      "KeyType": "HASH"
+     }
+    ],
+    "PointInTimeRecoverySpecification": {
+     "PointInTimeRecoveryEnabled": false
+    },
+    "SSESpecification": {
+     "SSEEnabled": true
+    },
+    "StreamSpecification": {
+     "StreamViewType": "NEW_AND_OLD_IMAGES"
+    },
+    "TableName": "travel-ai-users-dev",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Data"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/DataStack/UsersTable/Resource"
+   }
+  },
+  "BookingsTableB2628485": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "bookingId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "userId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "createdAt",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "status",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "UserIdIndex",
+      "KeySchema": [
+       {
+        "AttributeName": "userId",
+        "KeyType": "HASH"
+       },
+       {
+        "AttributeName": "createdAt",
+        "KeyType": "RANGE"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     },
+     {
+      "IndexName": "StatusIndex",
+      "KeySchema": [
+       {
+        "AttributeName": "status",
+        "KeyType": "HASH"
+       },
+       {
+        "AttributeName": "createdAt",
+        "KeyType": "RANGE"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "bookingId",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "userId",
+      "KeyType": "RANGE"
+     }
+    ],
+    "PointInTimeRecoverySpecification": {
+     "PointInTimeRecoveryEnabled": false
+    },
+    "SSESpecification": {
+     "SSEEnabled": true
+    },
+    "StreamSpecification": {
+     "StreamViewType": "NEW_AND_OLD_IMAGES"
+    },
+    "TableName": "travel-ai-bookings-dev",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Data"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/DataStack/BookingsTable/Resource"
+   }
+  },
+  "TravelDataTableCAB6F2D3": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "locationId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "category",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "ratings",
+      "AttributeType": "N"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "CategoryIndex",
+      "KeySchema": [
+       {
+        "AttributeName": "category",
+        "KeyType": "HASH"
+       },
+       {
+        "AttributeName": "ratings",
+        "KeyType": "RANGE"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "locationId",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "category",
+      "KeyType": "RANGE"
+     }
+    ],
+    "PointInTimeRecoverySpecification": {
+     "PointInTimeRecoveryEnabled": false
+    },
+    "SSESpecification": {
+     "SSEEnabled": true
+    },
+    "TableName": "travel-ai-travel-data-dev",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Data"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/DataStack/TravelDataTable/Resource"
+   }
+  },
+  "NotificationPreferencesTable22114903": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "userId",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "KeySchema": [
+     {
+      "AttributeName": "userId",
+      "KeyType": "HASH"
+     }
+    ],
+    "PointInTimeRecoverySpecification": {
+     "PointInTimeRecoveryEnabled": false
+    },
+    "SSESpecification": {
+     "SSEEnabled": true
+    },
+    "TableName": "travel-ai-notification-preferences-dev",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Data"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/DataStack/NotificationPreferencesTable/Resource"
+   }
+  },
+  "StaticAssetsBucketC3095769": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "BucketEncryption": {
+     "ServerSideEncryptionConfiguration": [
+      {
+       "ServerSideEncryptionByDefault": {
+        "SSEAlgorithm": "AES256"
+       }
+      }
+     ]
+    },
+    "BucketName": {
+     "Fn::Join": [
+      "",
+      [
+       "travel-ai-static-assets-dev-",
+       {
+        "Ref": "AWS::AccountId"
+       }
+      ]
+     ]
+    },
+    "CorsConfiguration": {
+     "CorsRules": [
+      {
+       "AllowedHeaders": [
+        "*"
+       ],
+       "AllowedMethods": [
+        "GET",
+        "PUT",
+        "POST"
+       ],
+       "AllowedOrigins": [
+        "*"
+       ],
+       "MaxAge": 3000
+      }
+     ]
+    },
+    "LifecycleConfiguration": {
+     "Rules": [
+      {
+       "Id": "DeleteOldVersions",
+       "NoncurrentVersionExpiration": {
+        "NoncurrentDays": 30
+       },
+       "Status": "Enabled"
+      }
+     ]
+    },
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "Tags": [
+     {
+      "Key": "aws-cdk:auto-delete-objects",
+      "Value": "true"
+     },
+     {
+      "Key": "Component",
+      "Value": "Data"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/DataStack/StaticAssetsBucket/Resource"
+   }
+  },
+  "StaticAssetsBucketPolicy3DFC5B6F": {
+   "Type": "AWS::S3::BucketPolicy",
+   "Properties": {
+    "Bucket": {
+     "Ref": "StaticAssetsBucketC3095769"
+    },
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:List*",
+        "s3:PutBucketPolicy"
+       ],
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": {
+         "Fn::GetAtt": [
+          "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+          "Arn"
+         ]
+        }
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "StaticAssetsBucketC3095769",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "StaticAssetsBucketC3095769",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/DataStack/StaticAssetsBucket/Policy/Resource"
+   }
+  },
+  "StaticAssetsBucketAutoDeleteObjectsCustomResource861F8E4C": {
+   "Type": "Custom::S3AutoDeleteObjects",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+      "Arn"
+     ]
+    },
+    "BucketName": {
+     "Ref": "StaticAssetsBucketC3095769"
+    }
+   },
+   "DependsOn": [
+    "StaticAssetsBucketPolicy3DFC5B6F"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/DataStack/StaticAssetsBucket/AutoDeleteObjectsCustomResource/Default"
+   }
+  },
+  "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/DataStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role"
+   }
+  },
+  "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-956414396615-us-east-1",
+     "S3Key": "faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6.zip"
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x",
+    "Description": {
+     "Fn::Join": [
+      "",
+      [
+       "Lambda function for auto-deleting objects in ",
+       {
+        "Ref": "StaticAssetsBucketC3095769"
+       },
+       " S3 bucket."
+      ]
+     ]
+    }
+   },
+   "DependsOn": [
+    "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/DataStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6",
+    "aws:asset:property": "Code"
+   }
+  },
+  "BackupsBucketC69911ED": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "BucketEncryption": {
+     "ServerSideEncryptionConfiguration": [
+      {
+       "ServerSideEncryptionByDefault": {
+        "SSEAlgorithm": "AES256"
+       }
+      }
+     ]
+    },
+    "BucketName": {
+     "Fn::Join": [
+      "",
+      [
+       "travel-ai-backups-dev-",
+       {
+        "Ref": "AWS::AccountId"
+       }
+      ]
+     ]
+    },
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "Tags": [
+     {
+      "Key": "aws-cdk:auto-delete-objects",
+      "Value": "true"
+     },
+     {
+      "Key": "Component",
+      "Value": "Data"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/DataStack/BackupsBucket/Resource"
+   }
+  },
+  "BackupsBucketPolicyBD983994": {
+   "Type": "AWS::S3::BucketPolicy",
+   "Properties": {
+    "Bucket": {
+     "Ref": "BackupsBucketC69911ED"
+    },
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:List*",
+        "s3:PutBucketPolicy"
+       ],
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": {
+         "Fn::GetAtt": [
+          "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+          "Arn"
+         ]
+        }
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "BackupsBucketC69911ED",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "BackupsBucketC69911ED",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/DataStack/BackupsBucket/Policy/Resource"
+   }
+  },
+  "BackupsBucketAutoDeleteObjectsCustomResourceBFD76303": {
+   "Type": "Custom::S3AutoDeleteObjects",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+      "Arn"
+     ]
+    },
+    "BucketName": {
+     "Ref": "BackupsBucketC69911ED"
+    }
+   },
+   "DependsOn": [
+    "BackupsBucketPolicyBD983994"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/DataStack/BackupsBucket/AutoDeleteObjectsCustomResource/Default"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/3WPSw6CMBCGz+K+VAQvIO6VoHtT2pGUR2s6UwwhvbtFTFi5+h9fZjKT8eyY8nQn3phI1SW9rvl8ASRQNxKyYxE8ZjUZMVgV0V3UPbDz03xNYJjzufCyA1rKn1ultL2W01avOQRWAVrvZFzjkeywxaf5g0pnR63AFQKBnRCB4nGNNs0yc/X08hSYsQp4i/sxy/lh+alFrRPnDekBeLXqB3EecUjwAAAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/DataStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "UsersTableName": {
+   "Description": "Users DynamoDB Table Name",
+   "Value": {
+    "Ref": "UsersTable9725E9C8"
+   },
+   "Export": {
+    "Name": "TravelAI-UsersTableName-dev"
+   }
+  },
+  "UsersTableArn": {
+   "Description": "Users DynamoDB Table ARN",
+   "Value": {
+    "Fn::GetAtt": [
+     "UsersTable9725E9C8",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "TravelAI-UsersTableArn-dev"
+   }
+  },
+  "BookingsTableName": {
+   "Description": "Bookings DynamoDB Table Name",
+   "Value": {
+    "Ref": "BookingsTableB2628485"
+   },
+   "Export": {
+    "Name": "TravelAI-BookingsTableName-dev"
+   }
+  },
+  "BookingsTableArn": {
+   "Description": "Bookings DynamoDB Table ARN",
+   "Value": {
+    "Fn::GetAtt": [
+     "BookingsTableB2628485",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "TravelAI-BookingsTableArn-dev"
+   }
+  },
+  "TravelDataTableName": {
+   "Description": "TravelData DynamoDB Table Name",
+   "Value": {
+    "Ref": "TravelDataTableCAB6F2D3"
+   },
+   "Export": {
+    "Name": "TravelAI-TravelDataTableName-dev"
+   }
+  },
+  "TravelDataTableArn": {
+   "Description": "TravelData DynamoDB Table ARN",
+   "Value": {
+    "Fn::GetAtt": [
+     "TravelDataTableCAB6F2D3",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "TravelAI-TravelDataTableArn-dev"
+   }
+  },
+  "NotificationPreferencesTableName": {
+   "Description": "Notification Preferences DynamoDB Table Name",
+   "Value": {
+    "Ref": "NotificationPreferencesTable22114903"
+   },
+   "Export": {
+    "Name": "TravelAI-NotificationPreferencesTableName-dev"
+   }
+  },
+  "NotificationPreferencesTableArn": {
+   "Description": "Notification Preferences DynamoDB Table ARN",
+   "Value": {
+    "Fn::GetAtt": [
+     "NotificationPreferencesTable22114903",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "TravelAI-NotificationPreferencesTableArn-dev"
+   }
+  },
+  "StaticAssetsBucketName": {
+   "Description": "Static Assets S3 Bucket Name",
+   "Value": {
+    "Ref": "StaticAssetsBucketC3095769"
+   },
+   "Export": {
+    "Name": "TravelAI-StaticAssetsBucketName-dev"
+   }
+  },
+  "StaticAssetsBucketArn": {
+   "Description": "Static Assets S3 Bucket ARN",
+   "Value": {
+    "Fn::GetAtt": [
+     "StaticAssetsBucketC3095769",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "TravelAI-StaticAssetsBucketArn-dev"
+   }
+  },
+  "BackupsBucketName": {
+   "Description": "Backups S3 Bucket Name",
+   "Value": {
+    "Ref": "BackupsBucketC69911ED"
+   },
+   "Export": {
+    "Name": "TravelAI-BackupsBucketName-dev"
+   }
+  },
+  "BackupsBucketArn": {
+   "Description": "Backups S3 Bucket ARN",
+   "Value": {
+    "Fn::GetAtt": [
+     "BackupsBucketC69911ED",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "TravelAI-BackupsBucketArn-dev"
+   }
+  },
+  "TravelAIStackdevDataStackUsersTable38E275A8Ref": {
+   "Value": {
+    "Ref": "UsersTable9725E9C8"
+   }
+  },
+  "TravelAIStackdevDataStackBookingsTable5CFBA1B3Ref": {
+   "Value": {
+    "Ref": "BookingsTableB2628485"
+   }
+  },
+  "TravelAIStackdevDataStackTravelDataTable2366BB89Ref": {
+   "Value": {
+    "Ref": "TravelDataTableCAB6F2D3"
+   }
+  },
+  "TravelAIStackdevDataStackUsersTable38E275A8Arn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "UsersTable9725E9C8",
+     "Arn"
+    ]
+   }
+  },
+  "TravelAIStackdevDataStackTravelDataTable2366BB89Arn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "TravelDataTableCAB6F2D3",
+     "Arn"
+    ]
+   }
+  },
+  "TravelAIStackdevDataStackBookingsTable5CFBA1B3Arn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "BookingsTableB2628485",
+     "Arn"
+    ]
+   }
+  }
+ }
+}

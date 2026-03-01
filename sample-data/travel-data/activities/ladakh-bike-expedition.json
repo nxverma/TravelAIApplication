@@ -1,0 +1,25 @@
+{
+  "DocumentId": "activity-ladakh-bike-expedition-001",
+  "Title": "Ladakh Motorcycle Expedition - Manali to Leh Adventure",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Embark on the ultimate adventure - a motorcycle expedition through the world's highest motorable passes in the Himalayas. This 8-10 day journey from Manali to Leh covers 475 km through breathtaking landscapes including Rohtang Pass (3,978m), Baralacha La (4,890m), and Tanglang La (5,328m). Ride through dramatic terrain - snow-capped peaks, barren mountains, turquoise lakes, Buddhist monasteries, and remote villages. Key stops include Jispa, Sarchu, Pang, and Pangong Lake. The expedition includes Royal Enfield motorcycles (350cc or 500cc), experienced road captain, support vehicle, mechanic, camping equipment, meals, and permits. Accommodation in camps and guesthouses. Daily riding: 80-120 km. Acclimatization days included. Requires moderate riding experience and good fitness. The journey offers unparalleled adventure, stunning photography opportunities, and cultural immersion. Best season: June to September when passes are open. Includes safety briefing, first aid, and oxygen cylinders. Perfect for adventure enthusiasts, bikers, and thrill-seekers.",
+  "Attributes": {
+    "_category": "activity",
+    "_source_uri": "https://www.ladakh.nic.in",
+    "category": "activity",
+    "location": "Ladakh, Jammu and Kashmir",
+    "state": "Jammu and Kashmir",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "North India",
+    "activity_type": "motorcycle,adventure,expedition,camping,photography",
+    "duration": "8-10 days",
+    "best_time": "summer",
+    "difficulty": "challenging",
+    "group_size": "small-group",
+    "includes": "motorcycle,guide,support-vehicle,meals,accommodation,permits",
+    "destination": "Ladakh"
+  }
+}

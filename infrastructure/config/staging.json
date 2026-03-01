@@ -1,0 +1,105 @@
+{
+  "environment": "staging",
+  "awsAccount": "auto",
+  "awsRegion": "us-east-1",
+  "resourcePrefix": "travelai-staging",
+  "resourceSuffix": "",
+  "domainName": "staging.travelai.com",
+  "apiDomainName": "api-staging.travelai.com",
+  
+  "lambda": {
+    "defaultMemory": 1024,
+    "defaultTimeout": 60,
+    "architecture": "arm64",
+    "runtime": "nodejs18.x",
+    "reservedConcurrency": null,
+    "provisionedConcurrency": 0
+  },
+  
+  "dynamodb": {
+    "billingMode": "PAY_PER_REQUEST",
+    "pointInTimeRecovery": true,
+    "deletionProtection": false,
+    "streamEnabled": true
+  },
+  
+  "apiGateway": {
+    "throttling": {
+      "rateLimit": 500,
+      "burstLimit": 1000
+    },
+    "caching": {
+      "enabled": true,
+      "ttl": 300,
+      "cacheSize": "0.5"
+    },
+    "logging": {
+      "level": "INFO",
+      "dataTrace": true,
+      "metricsEnabled": true
+    }
+  },
+  
+  "monitoring": {
+    "enableDetailedMetrics": true,
+    "enableXRayTracing": true,
+    "logRetentionDays": 30,
+    "alarmActions": [],
+    "dashboardEnabled": true
+  },
+  
+  "alertEmail": "staging-alerts@example.com",
+  
+  "security": {
+    "enableWAF": true,
+    "enableGuardDuty": false,
+    "enableCloudTrail": true,
+    "corsAllowedOrigins": ["https://staging.travelai.com"],
+    "corsAllowedMethods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    "corsAllowedHeaders": ["Content-Type", "Authorization", "X-Amz-Date", "X-Api-Key", "X-Amz-Security-Token"]
+  },
+  
+  "cognito": {
+    "passwordPolicy": {
+      "minLength": 10,
+      "requireLowercase": true,
+      "requireUppercase": true,
+      "requireNumbers": true,
+      "requireSymbols": true
+    },
+    "mfaConfiguration": "OPTIONAL",
+    "emailVerificationRequired": true,
+    "selfSignUpEnabled": true
+  },
+  
+  "s3": {
+    "versioning": true,
+    "lifecycleRules": [
+      {
+        "id": "DeleteOldLogs",
+        "prefix": "logs/",
+        "expirationDays": 60
+      },
+      {
+        "id": "TransitionOldBackups",
+        "prefix": "backups/",
+        "transitionDays": 30,
+        "transitionStorageClass": "GLACIER"
+      }
+    ]
+  },
+  
+  "costOptimization": {
+    "enableAutoScaling": true,
+    "enableScheduledScaling": false,
+    "enableSpotInstances": false
+  },
+  
+  "tags": {
+    "Environment": "staging",
+    "Project": "TravelAI",
+    "ManagedBy": "CDK",
+    "CostCenter": "Staging",
+    "Owner": "DevTeam"
+  }
+}

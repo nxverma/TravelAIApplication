@@ -1,0 +1,21 @@
+{
+  "DocumentId": "cuisine-ranthambore-rajasthan",
+  "Title": "Local Cuisine Guide - Ranthambore, Rajasthan",
+  "ContentType": "text/plain",
+  "Content": "Taste the rustic Rajasthani flavors near Ranthambore National Park. The area around Ranthambore offers traditional Rajasthani cuisine with a focus on vegetarian dishes, though non-vegetarian options are available. The food is similar to other parts of Rajasthan with dal baati churma, gatte ki sabzi, and ker sangri being popular. Most resorts and hotels near the park offer buffet-style meals with both Indian and continental options. The nearby town of Sawai Madhopur has local eateries serving authentic Rajasthani thalis. The food is generally spicy and flavorful, designed to suit the semi-arid climate. Some luxury resorts offer special dining experiences in the wilderness.",
+  "Attributes": {
+    "_category": "cuisine",
+    "_source_uri": "https://travel-ai.com/cuisine/ranthambore",
+    "destination": "Ranthambore",
+    "state": "Rajasthan",
+    "cuisine_type": "Rajasthani, North Indian, Resort Cuisine",
+    "signature_dishes": "Dal Baati Churma, Gatte ki Sabzi, Ker Sangri, Laal Maas, Bajre ki Roti",
+    "famous_restaurants": "The Oberoi Vanyavilas Restaurant, Vivanta by Taj, Ranthambore Regency",
+    "street_food_areas": "Sawai Madhopur Market",
+    "dietary_options": "Vegetarian, Non-Vegetarian, Jain options",
+    "price_range": "₹200-3000 per person",
+    "best_time_to_visit": "October to April",
+    "food_tours_available": "No",
+    "popular_sweet_shops": "Local sweet shops in Sawai Madhopur"
+  }
+}

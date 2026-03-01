@@ -1,0 +1,24 @@
+{
+  "DocumentId": "dest-mysore-karnataka-001",
+  "Title": "Mysore - The Palace City and Cultural Capital of Karnataka",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Mysore (Mysuru), the cultural capital of Karnataka, is famous for its royal heritage, magnificent palaces, and sandalwood products. The crown jewel is the Mysore Palace (Amba Vilas), one of India's most visited monuments, featuring Indo-Saracenic architecture with intricate carvings, stained glass, and ornate interiors. The palace is illuminated with 100,000 lights on Sundays and during the grand Dasara festival. Chamundi Hills offers panoramic city views and houses the Chamundeshwari Temple, reached by climbing 1,000 steps past a giant Nandi bull statue. The Brindavan Gardens feature musical fountains and illuminated terraces. St. Philomena's Cathedral is one of Asia's tallest churches with neo-gothic architecture. Visit the Mysore Zoo, one of India's oldest and best-maintained zoos. The city is renowned for Mysore silk sarees, sandalwood products, and traditional paintings. Learn yoga at the famous Ashtanga Yoga Institute. The Devaraja Market offers colorful displays of flowers, spices, and local produce. Mysore is known for its cleanliness and well-planned layout. Best visited during Dasara festival (September-October) or from October to February. Well-connected by road and rail. Perfect for heritage lovers, culture enthusiasts, families, and those seeking royal grandeur.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://www.karnatakatourism.org",
+    "category": "destination",
+    "location": "Mysore, Karnataka",
+    "state": "Karnataka",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "South India",
+    "best_season": "winter,festival",
+    "activities": "sightseeing,heritage,shopping,yoga,photography,cultural",
+    "travel_style": "heritage,cultural,family,luxury",
+    "duration_days": "2-3",
+    "highlights": "Mysore Palace,Chamundi Hills,Brindavan Gardens,St. Philomena's Cathedral,Dasara Festival",
+    "unesco_site": "no"
+  }
+}

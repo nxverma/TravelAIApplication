@@ -1,0 +1,24 @@
+{
+  "DocumentId": "dest-hampi-karnataka-001",
+  "Title": "Hampi - Ancient Ruins of the Vijayanagara Empire",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Hampi, a UNESCO World Heritage Site, is an extraordinary archaeological wonder featuring the ruins of the magnificent Vijayanagara Empire (14th-16th century). Spread across 4,100 hectares, this surreal landscape contains over 1,600 monuments including temples, palaces, markets, and fortifications set among giant boulder formations. The iconic Virupaksha Temple, still active after 700 years, features a 50-meter gopuram. The Stone Chariot at Vijaya Vittala Temple is Hampi's most photographed monument, showcasing incredible stone craftsmanship. The musical pillars of Vittala Temple produce different notes when tapped. Explore the Royal Enclosure with the Lotus Mahal, Elephant Stables, and Queen's Bath. Climb Matanga Hill for sunrise views over the boulder-strewn landscape. The Tungabhadra River adds scenic beauty with coracle boat rides. Visit the Monkey Temple (Hanuman Temple) for panoramic views. Hampi Bazaar and the hippie island of Anegundi offer budget accommodations and cafes. The landscape is perfect for rock climbing and bouldering. Best visited from October to February. Accessible from Hospet (13 km away). Perfect for history enthusiasts, photographers, backpackers, and adventure seekers fascinated by ancient civilizations.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://www.karnatakatourism.org",
+    "category": "destination",
+    "location": "Hampi, Karnataka",
+    "state": "Karnataka",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "budget",
+    "region": "South India",
+    "best_season": "winter",
+    "activities": "sightseeing,photography,heritage,trekking,rock-climbing,cycling",
+    "travel_style": "heritage,backpacker,adventure,cultural,solo",
+    "duration_days": "2-3",
+    "highlights": "Virupaksha Temple,Stone Chariot,Vittala Temple,Royal Enclosure,Matanga Hill,Boulder Landscape",
+    "unesco_site": "yes"
+  }
+}

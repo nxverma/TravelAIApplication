@@ -1,0 +1,21 @@
+{
+  "DocumentId": "cuisine-andaman-nicobar",
+  "Title": "Local Cuisine Guide - Andaman and Nicobar Islands",
+  "ContentType": "text/plain",
+  "Content": "Discover the fresh seafood and multicultural cuisine of the Andaman Islands. Andaman cuisine is a delightful mix of Bengali, South Indian, and seafood preparations, reflecting the diverse population of the islands. Fresh catch includes lobsters, crabs, prawns, and various fish prepared in Bengali, Tamil, and local styles. Coconut is extensively used in curries and chutneys. The islands offer unique dishes like fish curry with coconut, grilled seafood, and amritsari kulcha. Beach shacks serve fresh grilled fish and seafood platters. The tribal communities have their own traditional preparations. Don't miss the fresh tropical fruits and coconut water. The food is generally spicy and flavorful, with emphasis on fresh ingredients.",
+  "Attributes": {
+    "_category": "cuisine",
+    "_source_uri": "https://travel-ai.com/cuisine/andaman",
+    "destination": "Andaman and Nicobar Islands",
+    "state": "Andaman and Nicobar Islands",
+    "cuisine_type": "Seafood, Bengali, South Indian, Island Cuisine",
+    "signature_dishes": "Fish Curry, Grilled Lobster, Prawn Masala, Coconut Prawn Curry, Amritsari Kulcha",
+    "famous_restaurants": "Anju Coco Resto, Red Snapper, SeaShell, Full Moon Cafe, Annapurna Restaurant",
+    "street_food_areas": "Aberdeen Bazaar, Havelock Island Beach Shacks",
+    "dietary_options": "Seafood, Non-Vegetarian, Vegetarian, Limited Vegan",
+    "price_range": "₹300-2000 per person",
+    "best_time_to_visit": "October to May",
+    "food_tours_available": "Limited",
+    "popular_sweet_shops": "Annapurna Cafe, Dariya Mahal"
+  }
+}

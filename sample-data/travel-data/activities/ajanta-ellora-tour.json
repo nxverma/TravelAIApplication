@@ -1,0 +1,25 @@
+{
+  "DocumentId": "activity-ajanta-ellora-tour-001",
+  "Title": "Ajanta and Ellora Caves Full Day UNESCO Heritage Tour",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Explore two of India's most spectacular UNESCO World Heritage Sites on this comprehensive full-day tour from Aurangabad. Visit the Ellora Caves (30 km from Aurangabad) featuring 34 rock-cut temples representing Buddhism, Hinduism, and Jainism. Marvel at the magnificent Kailasa Temple (Cave 16), the world's largest monolithic structure carved top-down from a single rock. Your expert guide explains the architectural techniques, religious symbolism, and intricate sculptures. After lunch, visit the Ajanta Caves (100 km away) comprising 30 Buddhist cave monuments with exquisite 2,000-year-old murals and frescoes depicting Buddha's life and Jataka tales. The paintings showcase advanced artistic techniques and have survived remarkably well. Learn about the caves' abandonment and rediscovery. The tour includes comfortable air-conditioned transport, entrance fees, guide services, and lunch. Duration: 10-12 hours. Best from October to March. Wear comfortable walking shoes. Perfect for history enthusiasts, art lovers, and archaeology buffs.",
+  "Attributes": {
+    "_category": "activity",
+    "_source_uri": "https://www.maharashtratourism.gov.in",
+    "category": "activity",
+    "location": "Aurangabad, Maharashtra",
+    "state": "Maharashtra",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "West India",
+    "activity_type": "heritage,sightseeing,archaeology,cultural,art",
+    "duration": "10-12 hours",
+    "best_time": "all-day",
+    "difficulty": "moderate",
+    "group_size": "small-group",
+    "includes": "transport,entrance-fees,guide,lunch",
+    "destination": "Ajanta-Ellora Caves"
+  }
+}

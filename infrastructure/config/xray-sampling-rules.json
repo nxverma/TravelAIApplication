@@ -1,0 +1,113 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "description": "High priority - Authentication endpoints (always trace)",
+      "priority": 100,
+      "serviceName": "*",
+      "httpMethod": "POST",
+      "urlPath": "/auth/*",
+      "reservoirSize": 10,
+      "fixedRate": 1.0,
+      "host": "*",
+      "serviceType": "*",
+      "resourceARN": "*",
+      "attributes": {}
+    },
+    {
+      "description": "High priority - Booking endpoints (always trace)",
+      "priority": 200,
+      "serviceName": "*",
+      "httpMethod": "*",
+      "urlPath": "/bookings/*",
+      "reservoirSize": 10,
+      "fixedRate": 1.0,
+      "host": "*",
+      "serviceType": "*",
+      "resourceARN": "*",
+      "attributes": {}
+    },
+    {
+      "description": "High priority - Payment endpoints (always trace)",
+      "priority": 300,
+      "serviceName": "*",
+      "httpMethod": "POST",
+      "urlPath": "/payments/*",
+      "reservoirSize": 10,
+      "fixedRate": 1.0,
+      "host": "*",
+      "serviceType": "*",
+      "resourceARN": "*",
+      "attributes": {}
+    },
+    {
+      "description": "Medium priority - Search endpoints (sample 50%)",
+      "priority": 500,
+      "serviceName": "*",
+      "httpMethod": "*",
+      "urlPath": "/search/*",
+      "reservoirSize": 5,
+      "fixedRate": 0.5,
+      "host": "*",
+      "serviceType": "*",
+      "resourceARN": "*",
+      "attributes": {}
+    },
+    {
+      "description": "Medium priority - Recommendations endpoints (sample 50%)",
+      "priority": 600,
+      "serviceName": "*",
+      "httpMethod": "*",
+      "urlPath": "/recommendations/*",
+      "reservoirSize": 5,
+      "fixedRate": 0.5,
+      "host": "*",
+      "serviceType": "*",
+      "resourceARN": "*",
+      "attributes": {}
+    },
+    {
+      "description": "Low priority - Health check endpoints (sample 10%)",
+      "priority": 800,
+      "serviceName": "*",
+      "httpMethod": "GET",
+      "urlPath": "/health",
+      "reservoirSize": 1,
+      "fixedRate": 0.1,
+      "host": "*",
+      "serviceType": "*",
+      "resourceARN": "*",
+      "attributes": {}
+    },
+    {
+      "description": "Low priority - Static content (sample 5%)",
+      "priority": 900,
+      "serviceName": "*",
+      "httpMethod": "GET",
+      "urlPath": "/static/*",
+      "reservoirSize": 1,
+      "fixedRate": 0.05,
+      "host": "*",
+      "serviceType": "*",
+      "resourceARN": "*",
+      "attributes": {}
+    },
+    {
+      "description": "Default rule - All other requests (sample 20%)",
+      "priority": 10000,
+      "serviceName": "*",
+      "httpMethod": "*",
+      "urlPath": "*",
+      "reservoirSize": 3,
+      "fixedRate": 0.2,
+      "host": "*",
+      "serviceType": "*",
+      "resourceARN": "*",
+      "attributes": {}
+    }
+  ],
+  "default": {
+    "fixedRate": 0.05,
+    "reservoirSize": 1
+  }
+}

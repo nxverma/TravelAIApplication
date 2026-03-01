@@ -1,0 +1,25 @@
+{
+  "DocumentId": "activity-rishikesh-rafting-001",
+  "Title": "Rishikesh White Water Rafting Adventure on the Ganges",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Experience the thrill of white water rafting on the holy Ganges River in Rishikesh, India's adventure capital. Choose from multiple routes ranging from 9 km to 36 km with rapids graded from I to IV. Popular routes include Shivpuri to Rishikesh (16 km, 2-3 hours) featuring exciting rapids like Roller Coaster, Golf Course, Club House, and Double Trouble. The Marine Drive to Rishikesh route (9 km, 1.5 hours) is perfect for beginners and families. For experienced rafters, the Kaudiyala to Rishikesh route (36 km, full day) offers Grade IV rapids and camping. All trips include professional river guides, safety equipment (helmets, life jackets), safety kayakers, and riverside lunch for longer routes. Enjoy cliff jumping, body surfing, and swimming in calm stretches. The experience combines adventure with stunning Himalayan scenery and spiritual atmosphere. Safety briefing and training provided. Minimum age 14 years. Best season: March to June and September to November. Includes transport from Rishikesh, equipment, guide, and refreshments.",
+  "Attributes": {
+    "_category": "activity",
+    "_source_uri": "https://www.uttarakhandtourism.gov.in",
+    "category": "activity",
+    "location": "Rishikesh, Uttarakhand",
+    "state": "Uttarakhand",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "budget",
+    "region": "North India",
+    "activity_type": "rafting,adventure,water-sports,cliff-jumping",
+    "duration": "1.5-8 hours",
+    "best_time": "morning",
+    "difficulty": "beginner-to-advanced",
+    "group_size": "group",
+    "includes": "equipment,guide,safety-kayaker,lunch,transport",
+    "destination": "Rishikesh"
+  }
+}

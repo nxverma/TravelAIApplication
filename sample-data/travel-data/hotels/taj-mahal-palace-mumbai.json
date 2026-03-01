@@ -1,0 +1,21 @@
+{
+  "DocumentId": "hotel-taj-mahal-palace-mumbai-001",
+  "Title": "Taj Mahal Palace Mumbai - Iconic Luxury Hotel at Gateway of India",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "The Taj Mahal Palace is Mumbai's most iconic luxury hotel, located directly opposite the Gateway of India monument. Built in 1903, this historic property combines old-world charm with modern luxury. The hotel features 560 rooms and suites with stunning views of the Arabian Sea or the city skyline. Guests can choose between the Heritage Wing (original building with colonial architecture) and the modern Tower Wing. The hotel offers multiple award-winning restaurants including Wasabi by Morimoto (Japanese), Golden Dragon (Chinese), and Shamiana (all-day dining). The Jiva Spa provides traditional Indian wellness treatments. The hotel has hosted numerous dignitaries, celebrities, and royalty. It played a significant role during the 2008 Mumbai terror attacks, showing remarkable resilience. Amenities include a rooftop pool, fitness center, business center, and luxury boutiques. The location is perfect for exploring Colaba, shopping, and Mumbai's heritage sites. Impeccable service and attention to detail make every stay memorable. Perfect for luxury travelers, business executives, honeymooners, and those seeking Mumbai's finest hospitality experience.",
+  "Attributes": {
+    "_category": "hotel",
+    "_source_uri": "https://www.tajhotels.com",
+    "category": "hotel",
+    "location": "Mumbai, Maharashtra",
+    "state": "Maharashtra",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "luxury",
+    "region": "West India",
+    "hotel_type": "heritage,luxury,business",
+    "amenities": "spa,pool,restaurants,business-center,wifi,gym",
+    "nearby_attractions": "Gateway of India,Colaba,Marine Drive"
+  }
+}

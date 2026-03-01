@@ -1,0 +1,21 @@
+{
+  "DocumentId": "hotel-aman-i-khas-ranthambore-001",
+  "Title": "Aman-i-Khas Ranthambore - Luxury Tented Camp near Tiger Reserve",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Aman-i-Khas is an exclusive luxury tented camp located near Ranthambore National Park, offering an intimate wildlife experience with only 10 tents. Each Mughal-inspired tent features air conditioning, king-size beds, freestanding bathtubs, and private dining areas. The camp blends seamlessly with the natural environment while providing five-star comfort. The main pavilion houses a lounge, library, and dining area serving Indian and international cuisine. The camp arranges twice-daily game drives into Ranthambore with expert naturalists. Between safaris, guests can enjoy spa treatments, yoga sessions, nature walks, and visits to nearby temples and forts. The camp operates seasonally from October to April. The intimate setting ensures personalized service and exclusive wildlife experiences. Evening campfires under the stars create magical moments. The camp follows sustainable practices and supports local communities. Perfect for wildlife enthusiasts, luxury travelers, photographers, and couples seeking an exclusive safari experience in comfort and style.",
+  "Attributes": {
+    "_category": "hotel",
+    "_source_uri": "https://www.aman.com",
+    "category": "hotel",
+    "location": "Ranthambore, Rajasthan",
+    "state": "Rajasthan",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "luxury",
+    "region": "North India",
+    "hotel_type": "luxury,tented-camp,wildlife,seasonal",
+    "amenities": "spa,safari,dining,yoga,library,naturalist-guides",
+    "nearby_attractions": "Ranthambore National Park,Ranthambore Fort,Tiger Safari"
+  }
+}

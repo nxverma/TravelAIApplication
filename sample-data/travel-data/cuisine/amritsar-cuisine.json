@@ -1,0 +1,21 @@
+{
+  "DocumentId": "cuisine-amritsar-punjab",
+  "Title": "Local Cuisine Guide - Amritsar, Punjab",
+  "ContentType": "text/plain",
+  "Content": "Indulge in the rich and hearty Punjabi cuisine of Amritsar, the spiritual and culinary capital of Punjab. Amritsar is a food lover's paradise, famous for its Amritsari kulcha, chole bhature, lassi, and tandoori preparations. The city's food is characterized by generous use of butter, cream, and spices. The Golden Temple's langar serves free meals to thousands daily. The old city's narrow lanes hide legendary dhabas and sweet shops. Amritsari fish is a must-try delicacy. The city is also famous for its street food, especially in the areas around Golden Temple and Hall Bazaar. Don't miss the kulfi and phirni from traditional shops.",
+  "Attributes": {
+    "_category": "cuisine",
+    "_source_uri": "https://travel-ai.com/cuisine/amritsar",
+    "destination": "Amritsar",
+    "state": "Punjab",
+    "cuisine_type": "Punjabi, North Indian, Dhaba Food",
+    "signature_dishes": "Amritsari Kulcha, Chole Bhature, Amritsari Fish, Lassi, Makki di Roti Sarson da Saag",
+    "famous_restaurants": "Kesar da Dhaba, Bharawan da Dhaba, Brothers Dhaba, Beera Chicken House",
+    "street_food_areas": "Hall Bazaar, Lawrence Road, Golden Temple Complex",
+    "dietary_options": "Vegetarian, Non-Vegetarian",
+    "price_range": "₹100-1200 per person",
+    "best_time_to_visit": "October to March",
+    "food_tours_available": "Yes",
+    "popular_sweet_shops": "Gurdas Ram Jalebi Wala, Kanha Sweets"
+  }
+}

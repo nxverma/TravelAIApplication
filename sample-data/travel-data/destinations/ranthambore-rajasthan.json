@@ -1,0 +1,24 @@
+{
+  "DocumentId": "dest-ranthambore-rajasthan-001",
+  "Title": "Ranthambore National Park - Tiger Safari and Wildlife Paradise",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Ranthambore National Park in Rajasthan is one of India's premier tiger reserves and offers the best opportunity to spot Bengal tigers in their natural habitat. Spread across 1,334 square kilometers, the park features diverse landscapes including dry deciduous forests, grasslands, lakes, and the historic Ranthambore Fort (UNESCO World Heritage Site) dating back to the 10th century. The park is home to over 70 tigers, along with leopards, sloth bears, wild boars, sambar deer, spotted deer, nilgai, and over 300 bird species. Safari options include morning and evening jeep safaris and larger canter vehicles. The best tiger sighting zones are Zones 1-5. The park's lakes, including Padam Talao, Raj Bagh Talao, and Malik Talao, attract wildlife and provide scenic backdrops. The ancient Ranthambore Fort within the park offers panoramic views and houses temples and ruins. The nearby town of Sawai Madhopur serves as the base with various accommodation options. Best visited from October to April, with peak tiger sighting season from March to May when water sources dry up. Advance safari bookings are essential. Perfect for wildlife enthusiasts, photographers, nature lovers, and families seeking adventure.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://www.tourism.rajasthan.gov.in",
+    "category": "destination",
+    "location": "Ranthambore, Rajasthan",
+    "state": "Rajasthan",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "North India",
+    "best_season": "winter,summer",
+    "activities": "wildlife-safari,photography,bird-watching,nature,heritage",
+    "travel_style": "wildlife,adventure,nature,photography,family",
+    "duration_days": "2-3",
+    "highlights": "Tiger Safari,Ranthambore Fort,Wildlife Photography,Padam Talao,Jungle Safari",
+    "unesco_site": "yes"
+  }
+}

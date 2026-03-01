@@ -1,0 +1,25 @@
+{
+  "DocumentId": "activity-mumbai-slum-tour-001",
+  "Title": "Mumbai Dharavi Slum Tour - Community and Enterprise Experience",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Discover the entrepreneurial spirit and vibrant community life of Dharavi, Asia's largest slum and a thriving economic hub with an annual turnover of over $1 billion. This responsible tourism experience, led by local residents, showcases small-scale industries including pottery, leather goods, textiles, recycling, and bakeries. Visit workshops where artisans create products exported worldwide. Learn about the recycling industry that processes 80% of Mumbai's plastic waste. Meet residents, hear their stories, and understand the challenges and resilience of the community. The tour breaks stereotypes and shows Dharavi as a place of hope, hard work, and innovation. A portion of tour proceeds supports local NGOs working on education and healthcare. The tour is conducted respectfully with no photography of people without permission. Duration: 2-2.5 hours. Includes local guide, workshop visits, and chai. Best for socially conscious travelers, students, and those interested in urban development.",
+  "Attributes": {
+    "_category": "activity",
+    "_source_uri": "https://www.maharashtratourism.gov.in",
+    "category": "activity",
+    "location": "Mumbai, Maharashtra",
+    "state": "Maharashtra",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "budget",
+    "region": "West India",
+    "activity_type": "cultural,community-tour,educational,social-impact",
+    "duration": "2-2.5 hours",
+    "best_time": "morning,afternoon",
+    "difficulty": "easy",
+    "group_size": "small-group",
+    "includes": "local-guide,workshop-visits,chai",
+    "destination": "Mumbai"
+  }
+}

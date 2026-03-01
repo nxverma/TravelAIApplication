@@ -1,0 +1,24 @@
+{
+  "DocumentId": "dest-mumbai-maharashtra-001",
+  "Title": "Mumbai - The City of Dreams and Bollywood Capital",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Mumbai, formerly known as Bombay, is India's financial capital and the heart of Bollywood film industry. This vibrant metropolis on the Arabian Sea coast offers a fascinating blend of colonial architecture, modern skyscrapers, and bustling street life. Key attractions include the iconic Gateway of India, a grand arch monument built in 1924; Marine Drive, a picturesque 3.6 km promenade known as the Queen's Necklace; Chhatrapati Shivaji Terminus, a UNESCO World Heritage Victorian Gothic railway station; and the Elephanta Caves, ancient rock-cut temples on an island. The city is home to the historic Taj Mahal Palace Hotel, vibrant markets like Crawford Market and Colaba Causeway, and the upscale Bandra-Worli Sea Link. Experience Bollywood culture, visit film studios, explore the Dharavi slum (Asia's largest), and enjoy street food like vada pav, pav bhaji, and bhel puri. The Kanheri Caves in Sanjay Gandhi National Park offer a peaceful escape. Mumbai's nightlife is legendary with rooftop bars, clubs, and beach shacks. Best visited from November to February when the weather is pleasant. The city is well-connected internationally and domestically. Perfect for culture enthusiasts, food lovers, architecture buffs, and those seeking urban energy.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://www.maharashtratourism.gov.in",
+    "category": "destination",
+    "location": "Mumbai, Maharashtra",
+    "state": "Maharashtra",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "West India",
+    "best_season": "winter",
+    "activities": "sightseeing,shopping,nightlife,food,heritage,beaches",
+    "travel_style": "urban,cultural,food,nightlife,family",
+    "duration_days": "3-4",
+    "highlights": "Gateway of India,Marine Drive,Elephanta Caves,CST Station,Taj Hotel,Bollywood,Dharavi",
+    "unesco_site": "yes"
+  }
+}

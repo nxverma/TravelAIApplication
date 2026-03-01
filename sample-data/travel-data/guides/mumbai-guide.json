@@ -1,0 +1,23 @@
+{
+  "DocumentId": "guide-mumbai-maharashtra",
+  "Title": "Local Guide Services - Mumbai, Maharashtra",
+  "ContentType": "text/plain",
+  "Content": "Diverse guide services for India's entertainment and financial capital. Mumbai offers specialized guides for every interest - Bollywood tours, heritage walks, food tours, slum tours, and art gallery tours. Bollywood guides take you to film studios, shooting locations, and explain the film industry. Heritage guides cover colonial architecture, art deco buildings, and historical sites. Food tour guides navigate street food havens and hidden restaurants. Dharavi slum tour guides provide ethical insights into the community. Art guides cover galleries, street art, and the Kala Ghoda district. Many guides offer night tours showcasing Mumbai's vibrant nightlife. Photography guides know the best spots for capturing the city's energy.",
+  "Attributes": {
+    "_category": "local_guide",
+    "_source_uri": "https://travel-ai.com/guides/mumbai",
+    "destination": "Mumbai",
+    "state": "Maharashtra",
+    "guide_types": "Bollywood Guides, Heritage Guides, Food Tour Guides, Slum Tour Guides, Art Guides",
+    "languages_available": "English, Hindi, Marathi, Gujarati, French, German, Spanish",
+    "specializations": "Bollywood, Colonial Architecture, Street Food, Art, Photography, Nightlife",
+    "tour_duration": "3-10 hours",
+    "price_range": "₹1500-6000 per tour",
+    "booking_methods": "Online platforms, Hotels, Tourism office, Direct booking",
+    "group_size": "1-20 people",
+    "certification": "Maharashtra Tourism Approved",
+    "additional_services": "Transportation, Restaurant bookings, Show tickets, Photography assistance",
+    "best_time_for_tours": "November to February, Evening tours (5-9 PM)",
+    "popular_platforms": "Mumbai Tourism, Reality Tours, TripAdvisor, Airbnb Experiences"
+  }
+}

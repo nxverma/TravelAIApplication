@@ -1,0 +1,21 @@
+{
+  "DocumentId": "cuisine-ladakh-kashmir",
+  "Title": "Local Cuisine Guide - Ladakh",
+  "ContentType": "text/plain",
+  "Content": "Discover the hearty Tibetan-influenced cuisine of Ladakh, adapted to the high-altitude cold desert. Ladakhi cuisine is simple, warming, and influenced by Tibetan traditions, featuring dishes like thukpa (noodle soup), momos (dumplings), skyu (traditional pasta dish), and butter tea. The harsh climate means limited vegetables, so barley, wheat, and meat are staples. Apricots are abundant and used in various forms. Traditional Ladakhi kitchen serves dishes in a specific order during festivals. The local chang (barley beer) and butter tea are traditional beverages. Leh's cafes offer a mix of Ladakhi, Tibetan, and international cuisine. The food is designed to provide warmth and energy in the cold climate.",
+  "Attributes": {
+    "_category": "cuisine",
+    "_source_uri": "https://travel-ai.com/cuisine/ladakh",
+    "destination": "Ladakh",
+    "state": "Ladakh",
+    "cuisine_type": "Ladakhi, Tibetan, High-Altitude Cuisine",
+    "signature_dishes": "Thukpa, Momos, Skyu, Butter Tea, Tingmo, Chhurpi, Apricot Jam",
+    "famous_restaurants": "Gesmo Restaurant, Tibetan Kitchen, Bon Appetit, Lamayuru Restaurant",
+    "street_food_areas": "Leh Main Bazaar, Changspa Road",
+    "dietary_options": "Non-Vegetarian, Vegetarian, Limited Vegan options",
+    "price_range": "₹150-1200 per person",
+    "best_time_to_visit": "May to September",
+    "food_tours_available": "Limited",
+    "popular_sweet_shops": "German Bakery, Pumpernickel German Bakery"
+  }
+}

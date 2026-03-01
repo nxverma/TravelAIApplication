@@ -1,0 +1,15 @@
+{
+  "DocumentId": "destination-paris-001",
+  "Title": "Paris, France - The City of Light",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Paris, the capital of France, is one of the most iconic cities in the world. Known as the City of Light, Paris offers world-class museums like the Louvre and Musée d'Orsay, iconic landmarks including the Eiffel Tower and Arc de Triomphe, charming neighborhoods like Montmartre and Le Marais, and exceptional cuisine. The city is perfect for romantic getaways, art lovers, and history enthusiasts. Best visited in spring (April-June) or fall (September-November) when the weather is pleasant and crowds are smaller.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://example.com/destinations/paris",
+    "category": "destination",
+    "location": "Paris, France",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "Europe"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "DocumentId": "cuisine-ajanta-ellora-maharashtra",
+  "Title": "Local Cuisine Guide - Ajanta-Ellora Caves Region, Maharashtra",
+  "ContentType": "text/plain",
+  "Content": "Explore the Maharashtrian cuisine near the historic Ajanta and Ellora caves. The region around Aurangabad offers authentic Maharashtrian cuisine with specialties like naan khaliya (mutton dish), tahri (vegetarian biryani), and sheermal (sweet bread). The area has Mughal influences visible in its food. Traditional Maharashtrian thalis include bhakri, pitla, and various vegetable preparations. The city is famous for its unique breads and non-vegetarian preparations. Street food includes vada pav, misal pav, and pav bhaji. The local markets offer fresh produce and traditional snacks. Being a tourist hub, restaurants also serve North Indian and Chinese cuisine. Don't miss the local bakeries serving Irani chai and bun maska.",
+  "Attributes": {
+    "_category": "cuisine",
+    "_source_uri": "https://travel-ai.com/cuisine/ajanta-ellora",
+    "destination": "Ajanta-Ellora Caves",
+    "state": "Maharashtra",
+    "cuisine_type": "Maharashtrian, Mughlai, North Indian",
+    "signature_dishes": "Naan Khaliya, Tahri, Sheermal, Bhakri-Pitla, Misal Pav, Vada Pav",
+    "famous_restaurants": "Tandoor Restaurant, Kailash Restaurant, Foodwala, Bhoj Thali",
+    "street_food_areas": "Aurangabad City Market, Station Road",
+    "dietary_options": "Vegetarian, Non-Vegetarian, Jain options",
+    "price_range": "₹100-800 per person",
+    "best_time_to_visit": "October to March",
+    "food_tours_available": "Limited",
+    "popular_sweet_shops": "Naivedya, Shree Swami Samarth Sweets"
+  }
+}

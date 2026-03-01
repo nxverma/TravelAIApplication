@@ -1,0 +1,24 @@
+{
+  "DocumentId": "dest-jaipur-rajasthan-001",
+  "Title": "Jaipur, Rajasthan - The Pink City",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Jaipur, the capital of Rajasthan, is known as the Pink City due to its distinctive pink-colored buildings. Founded in 1727 by Maharaja Sawai Jai Singh II, Jaipur is part of India's famous Golden Triangle tourist circuit along with Delhi and Agra. The city is home to magnificent palaces and forts that showcase Rajput architecture. The Amber Fort, located on a hilltop, offers stunning views and features the Sheesh Mahal (Mirror Palace) with intricate mirror work. The City Palace complex houses museums displaying royal artifacts, textiles, and weapons. Hawa Mahal (Palace of Winds) is an iconic five-story structure with 953 small windows designed for royal ladies to observe street life. Jantar Mantar, a UNESCO World Heritage Site, is an astronomical observatory with the world's largest stone sundial. Nahargarh Fort provides panoramic views of the city, especially beautiful at sunset. Jaipur is famous for its vibrant bazaars selling textiles, jewelry, handicrafts, and blue pottery. The city offers authentic Rajasthani cuisine including dal baati churma, laal maas, and ghewar. Experience traditional puppet shows, folk dances, and camel rides. October to March is ideal for visiting. Jaipur is perfect for history buffs, architecture enthusiasts, shoppers, and cultural explorers.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://www.tourism.rajasthan.gov.in",
+    "category": "destination",
+    "location": "Jaipur, Rajasthan",
+    "state": "Rajasthan",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "North India",
+    "best_season": "winter",
+    "activities": "sightseeing,shopping,heritage,photography,cultural",
+    "travel_style": "cultural,heritage,luxury,family,adventure",
+    "duration_days": "2-3",
+    "highlights": "Amber Fort,City Palace,Hawa Mahal,Jantar Mantar,Nahargarh Fort",
+    "unesco_site": "yes"
+  }
+}

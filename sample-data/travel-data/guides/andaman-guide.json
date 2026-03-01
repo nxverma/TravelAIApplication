@@ -1,0 +1,23 @@
+{
+  "DocumentId": "guide-andaman-nicobar",
+  "Title": "Local Guide Services - Andaman and Nicobar Islands",
+  "ContentType": "text/plain",
+  "Content": "Marine and island exploration guides for the Andaman Islands. Andaman guides specialize in water activities, island hopping, and marine life exploration. Scuba diving instructors guide underwater experiences at Havelock and Neil Islands, showing coral reefs and marine biodiversity. Snorkeling guides lead trips to shallow reefs suitable for beginners. Island hopping guides arrange multi-island tours covering Ross Island, North Bay, and Baratang. Mangrove guides navigate kayaking tours through mangrove forests. Historical guides explain the Cellular Jail's significance and the islands' role in India's freedom struggle. Tribal culture guides provide ethical insights into indigenous communities. Many guides are trained in marine conservation and promote responsible tourism.",
+  "Attributes": {
+    "_category": "local_guide",
+    "_source_uri": "https://travel-ai.com/guides/andaman",
+    "destination": "Andaman and Nicobar Islands",
+    "state": "Andaman and Nicobar Islands",
+    "guide_types": "Scuba Diving Instructors, Snorkeling Guides, Island Guides, Historical Guides, Kayaking Guides",
+    "languages_available": "English, Hindi, Bengali, Tamil",
+    "specializations": "Scuba Diving, Snorkeling, Marine Life, Island History, Mangroves, Photography",
+    "tour_duration": "2 hours to 3 days",
+    "price_range": "₹2000-15000 per activity/tour",
+    "booking_methods": "Dive centers, Hotels, Online platforms, Tour operators",
+    "group_size": "2-15 people",
+    "certification": "PADI Certified, SSI Certified, First Aid Trained",
+    "additional_services": "Equipment rental, Boat arrangements, Accommodation booking, Permits",
+    "best_time_for_tours": "October to May",
+    "popular_platforms": "Andaman Tourism, Dive India, TripAdvisor"
+  }
+}

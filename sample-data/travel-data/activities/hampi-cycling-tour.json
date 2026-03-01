@@ -1,0 +1,25 @@
+{
+  "DocumentId": "activity-hampi-cycling-tour-001",
+  "Title": "Hampi Sunrise Cycling Tour Through Ancient Ruins",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Explore the UNESCO World Heritage Site of Hampi on a guided cycling tour through 500-year-old ruins of the Vijayanagara Empire. Start before sunrise to witness the magical golden hour light over boulder-strewn landscapes and ancient temples. Cycle through quiet village paths, banana plantations, and past 1,600 monuments including the iconic Stone Chariot, Vittala Temple with musical pillars, Royal Enclosure, Lotus Mahal, and Elephant Stables. Your guide shares fascinating history, mythology, and architectural details. Stop at Matanga Hill for panoramic views, visit the active Virupaksha Temple, and explore the ancient bazaar street. The route covers 15-20 km on mostly flat terrain with some gentle climbs. Includes mountain bike, helmet, guide, breakfast at a local cafe, and bottled water. The cycling tour offers a unique perspective of Hampi, allowing you to cover more ground than walking while maintaining an intimate connection with the landscape. Duration: 4-5 hours. Best time: October to February. Suitable for moderate fitness levels. Perfect for history buffs, photographers, and adventure travelers.",
+  "Attributes": {
+    "_category": "activity",
+    "_source_uri": "https://www.karnatakatourism.org",
+    "category": "activity",
+    "location": "Hampi, Karnataka",
+    "state": "Karnataka",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "budget",
+    "region": "South India",
+    "activity_type": "cycling,heritage,photography,adventure,cultural",
+    "duration": "4-5 hours",
+    "best_time": "sunrise",
+    "difficulty": "moderate",
+    "group_size": "small-group",
+    "includes": "bicycle,helmet,guide,breakfast,water",
+    "destination": "Hampi"
+  }
+}

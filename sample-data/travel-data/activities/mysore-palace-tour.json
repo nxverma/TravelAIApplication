@@ -1,0 +1,25 @@
+{
+  "DocumentId": "activity-mysore-palace-tour-001",
+  "Title": "Mysore Palace Illumination Tour and Cultural Show",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Experience the grandeur of Mysore Palace, one of India's most magnificent royal residences, on this evening tour culminating with the spectacular illumination. Explore the Indo-Saracenic palace featuring ornate interiors, stained glass ceilings, intricate carvings, and royal artifacts. Visit the Durbar Hall with its painted ceiling, the Kalyana Mantapa (marriage hall) with peacock motifs, and the private chambers. Learn about the Wodeyar dynasty's 600-year rule and their contributions to art and culture. After the palace tour, visit Chamundi Hills for sunset views and the Chamundeshwari Temple. Return to the palace at 7 PM on Sundays or festival days to witness the magical illumination when 100,000 light bulbs transform the palace into a golden spectacle. Optional: Attend a classical dance or music performance at the palace. Duration: 4-5 hours. Includes palace entry, guide services, and transport. Best for heritage enthusiasts, photographers, and culture lovers.",
+  "Attributes": {
+    "_category": "activity",
+    "_source_uri": "https://www.karnatakatourism.org",
+    "category": "activity",
+    "location": "Mysore, Karnataka",
+    "state": "Karnataka",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "budget",
+    "region": "South India",
+    "activity_type": "heritage,sightseeing,cultural,photography,evening-tour",
+    "duration": "4-5 hours",
+    "best_time": "evening",
+    "difficulty": "easy",
+    "group_size": "small-group",
+    "includes": "palace-entry,guide,transport",
+    "destination": "Mysore"
+  }
+}

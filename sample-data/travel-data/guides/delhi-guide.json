@@ -1,0 +1,23 @@
+{
+  "DocumentId": "guide-delhi-national-capital",
+  "Title": "Local Guide Services - Delhi",
+  "ContentType": "text/plain",
+  "Content": "Comprehensive guide services for exploring India's diverse capital city. Delhi offers the widest variety of specialized guides - heritage walks, food tours, shopping guides, photography tours, and cultural experiences. Old Delhi guides navigate the chaotic lanes of Chandni Chowk, explaining Mughal history and street food culture. New Delhi guides cover colonial architecture, government buildings, and modern attractions. Food tour guides take you through hidden gems and legendary eateries. Shopping guides help navigate markets like Sarojini Nagar and Dilli Haat. Photography guides know the best spots and timing for iconic shots. Many guides offer themed tours - Sufi heritage, Partition history, literary Delhi, and Bollywood locations. Multi-lingual guides cater to international tourists.",
+  "Attributes": {
+    "_category": "local_guide",
+    "_source_uri": "https://travel-ai.com/guides/delhi",
+    "destination": "Delhi",
+    "state": "Delhi",
+    "guide_types": "Heritage Guides, Food Tour Guides, Shopping Guides, Photography Guides, Cultural Guides",
+    "languages_available": "English, Hindi, French, Spanish, German, Japanese, Chinese, Russian, Italian",
+    "specializations": "Mughal History, Colonial Architecture, Street Food, Markets, Photography, Sufi Culture",
+    "tour_duration": "3-10 hours",
+    "price_range": "₹1000-5000 per tour",
+    "booking_methods": "Tourism office, Online platforms, Hotel concierge, Direct booking",
+    "group_size": "1-25 people",
+    "certification": "Delhi Tourism Approved, Government Certified",
+    "additional_services": "Transportation, Restaurant bookings, Shopping assistance, Museum access",
+    "best_time_for_tours": "October to March, Early morning or evening",
+    "popular_platforms": "Delhi Tourism, Delhi by Cycle, Airbnb Experiences, TripAdvisor"
+  }
+}

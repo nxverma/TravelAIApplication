@@ -1,0 +1,15 @@
+{
+  "DocumentId": "activity-eiffel-tower-001",
+  "Title": "Eiffel Tower Visit - Skip-the-Line Tickets",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Visit the iconic Eiffel Tower, Paris's most famous landmark and symbol of France. Skip the long lines with priority access tickets and ascend to the summit for breathtaking panoramic views of Paris. The experience includes access to all three levels, informative exhibits about the tower's history, optional guided tours available in multiple languages, and stunning photo opportunities. Best visited at sunset for magical views of the city transitioning from day to night. Duration: 2-3 hours.",
+  "Attributes": {
+    "_category": "activity",
+    "_source_uri": "https://example.com/activities/eiffel-tower",
+    "category": "activity",
+    "location": "Paris, France",
+    "rating": 5,
+    "price_range": "budget",
+    "region": "Europe"
+  }
+}

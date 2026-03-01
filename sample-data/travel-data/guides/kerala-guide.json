@@ -1,0 +1,23 @@
+{
+  "DocumentId": "guide-kerala-backwaters",
+  "Title": "Local Guide Services - Kerala",
+  "ContentType": "text/plain",
+  "Content": "Expert guides for backwater cruises, hill stations, and Ayurveda experiences in God's Own Country. Kerala guides specialize in diverse experiences - backwater navigation, tea plantation tours, wildlife safaris, Ayurveda consultations, and cultural performances. Houseboat guides explain the ecosystem of backwaters and local life. Hill station guides in Munnar and Wayanad lead tea estate tours and trekking expeditions. Wildlife guides in Periyar and Thekkady offer jungle safaris and bird watching. Ayurveda experts guide wellness retreats and treatment selection. Kathakali and Kalaripayattu performance guides explain the art forms. Guides can arrange homestays for authentic Kerala experiences. Many guides are trained in eco-tourism and sustainable practices.",
+  "Attributes": {
+    "_category": "local_guide",
+    "_source_uri": "https://travel-ai.com/guides/kerala",
+    "destination": "Kerala",
+    "state": "Kerala",
+    "guide_types": "Backwater Guides, Wildlife Guides, Ayurveda Consultants, Trekking Guides, Cultural Guides",
+    "languages_available": "English, Hindi, Malayalam, Tamil, German, French",
+    "specializations": "Backwaters, Ayurveda, Wildlife, Tea Plantations, Cultural Arts, Eco-tourism",
+    "tour_duration": "4 hours to 3 days",
+    "price_range": "₹1500-8000 per tour",
+    "booking_methods": "Kerala Tourism, Houseboat operators, Hotels, Online platforms",
+    "group_size": "2-20 people",
+    "certification": "Kerala Tourism Approved, Eco-tourism Certified",
+    "additional_services": "Houseboat booking, Ayurveda treatment arrangement, Homestay coordination",
+    "best_time_for_tours": "September to March",
+    "popular_platforms": "Kerala Tourism, TripAdvisor, Responsible Tourism Kerala"
+  }
+}

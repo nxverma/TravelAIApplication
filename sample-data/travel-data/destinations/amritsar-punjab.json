@@ -1,0 +1,24 @@
+{
+  "DocumentId": "dest-amritsar-punjab-001",
+  "Title": "Amritsar - The Golden Temple and Spiritual Heart of Sikhism",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Amritsar, the spiritual and cultural center of Sikhism, is home to the magnificent Golden Temple (Harmandir Sahib), one of the world's most serene and beautiful religious sites. The temple's gold-plated dome reflects in the sacred Amrit Sarovar (Pool of Nectar), creating a mesmerizing sight, especially at night when illuminated. The temple welcomes people of all faiths and serves free meals (langar) to over 100,000 visitors daily in the world's largest community kitchen. The Jallianwala Bagh memorial commemorates the 1919 massacre where British troops killed hundreds of peaceful protesters. The Wagah Border ceremony, 30 km away, features an elaborate flag-lowering ceremony between Indian and Pakistani soldiers, attracting thousands of spectators daily. Visit the Partition Museum to understand India's 1947 partition history. The old city offers narrow lanes filled with traditional Punjabi food including Amritsari kulcha, lassi, and fish. The Gobindgarh Fort showcases Punjab's history through museums and cultural shows. Best visited from October to March. The city is well-connected by air, rail, and road. Perfect for spiritual seekers, history enthusiasts, food lovers, and those interested in Sikh culture and heritage.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://www.punjabtourism.gov.in",
+    "category": "destination",
+    "location": "Amritsar, Punjab",
+    "state": "Punjab",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "budget",
+    "region": "North India",
+    "best_season": "winter",
+    "activities": "spiritual,sightseeing,food,heritage,cultural,photography",
+    "travel_style": "spiritual,cultural,heritage,food,family",
+    "duration_days": "2-3",
+    "highlights": "Golden Temple,Jallianwala Bagh,Wagah Border,Partition Museum,Langar,Gobindgarh Fort",
+    "unesco_site": "no"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "DocumentId": "guide-rishikesh-uttarakhand",
+  "Title": "Local Guide Services - Rishikesh, Uttarakhand",
+  "ContentType": "text/plain",
+  "Content": "Yoga, adventure, and spiritual guides in the Yoga Capital of the World. Rishikesh guides specialize in yoga instruction, meditation guidance, river rafting, trekking, and spiritual tours. Certified yoga teachers offer classes from beginner to advanced levels, explaining philosophy and techniques. Adventure guides lead white-water rafting expeditions on the Ganges, bungee jumping, and cliff jumping. Trekking guides take groups to nearby Himalayan trails and waterfalls. Spiritual guides explain the significance of ashrams, temples, and Ganga Aarti ceremonies. Many guides are trained in multiple disciplines - yoga, Ayurveda, and adventure sports. They can arrange ashram stays, yoga teacher training courses, and meditation retreats. Guides help navigate the spiritual and commercial aspects of Rishikesh.",
+  "Attributes": {
+    "_category": "local_guide",
+    "_source_uri": "https://travel-ai.com/guides/rishikesh",
+    "destination": "Rishikesh",
+    "state": "Uttarakhand",
+    "guide_types": "Yoga Teachers, Adventure Guides, Spiritual Guides, Trekking Guides, Ayurveda Consultants",
+    "languages_available": "English, Hindi, Sanskrit, German, French, Spanish, Russian",
+    "specializations": "Yoga, Meditation, River Rafting, Trekking, Spirituality, Ayurveda",
+    "tour_duration": "2 hours to 30 days",
+    "price_range": "₹500-5000 per session/tour",
+    "booking_methods": "Ashrams, Adventure operators, Online platforms, Cafes",
+    "group_size": "1-20 people",
+    "certification": "Yoga Alliance Certified, Adventure Sports Certified, First Aid Trained",
+    "additional_services": "Ashram arrangements, Course enrollment, Equipment rental, Accommodation booking",
+    "best_time_for_tours": "September to November, February to May",
+    "popular_platforms": "Rishikesh Tourism, Adventure tour operators, Yoga schools"
+  }
+}

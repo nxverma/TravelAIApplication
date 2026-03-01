@@ -1,0 +1,23 @@
+{
+  "DocumentId": "guide-ranthambore-rajasthan",
+  "Title": "Local Guide Services - Ranthambore National Park, Rajasthan",
+  "ContentType": "text/plain",
+  "Content": "Wildlife and naturalist guides for tiger safaris in Ranthambore. Ranthambore guides are expert naturalists trained in wildlife tracking and forest ecology. They lead jeep and canter safaris through different zones of the national park. Guides are skilled at spotting tigers, leopards, and other wildlife, understanding animal behavior and movement patterns. They explain the park's ecosystem, flora, and fauna. Many guides have years of experience and know individual tigers by their stripe patterns. Bird watching guides help identify over 300 bird species. Photography guides assist with wildlife photography techniques and best positions. Guides also cover the historical Ranthambore Fort within the park. They ensure safety protocols and park regulations are followed.",
+  "Attributes": {
+    "_category": "local_guide",
+    "_source_uri": "https://travel-ai.com/guides/ranthambore",
+    "destination": "Ranthambore National Park",
+    "state": "Rajasthan",
+    "guide_types": "Wildlife Guides, Naturalists, Bird Watching Guides, Photography Guides",
+    "languages_available": "English, Hindi, French, German",
+    "specializations": "Tiger Tracking, Wildlife Photography, Bird Watching, Forest Ecology, Conservation",
+    "tour_duration": "3-4 hours per safari",
+    "price_range": "₹2000-8000 per safari (including vehicle)",
+    "booking_methods": "Forest department, Hotels, Online platforms, Tour operators",
+    "group_size": "6 people per jeep, 20 per canter",
+    "certification": "Forest Department Certified, Naturalist Training",
+    "additional_services": "Safari bookings, Zone recommendations, Photography tips, Multi-day packages",
+    "best_time_for_tours": "October to April, Early morning (6-10 AM) or afternoon (2-6 PM)",
+    "popular_platforms": "Ranthambore National Park official, TripAdvisor, Wildlife tour operators"
+  }
+}

@@ -1,0 +1,11 @@
+export { default as LandingPage } from './LandingPage';
+export { default as SearchResultsPage } from './SearchResultsPage';
+export { default as TripDetailsPage } from './TripDetailsPage';
+export { default as BookingPage } from './BookingPage';
+export { default as DashboardPage } from './DashboardPage';
+export { default as LoginPage } from './LoginPage';
+export { default as RegisterPage } from './RegisterPage';
+export { default as VerifyEmailPage } from './VerifyEmailPage';
+export { default as ForgotPasswordPage } from './ForgotPasswordPage';
+export { default as UserProfilePage } from './UserProfilePage';
+export { default as NotFoundPage } from './NotFoundPage';

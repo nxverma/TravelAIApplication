@@ -1,0 +1,21 @@
+{
+  "DocumentId": "hotel-oberoi-udaivilas-udaipur-001",
+  "Title": "The Oberoi Udaivilas - Palatial Luxury Resort on Lake Pichola",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "The Oberoi Udaivilas is consistently ranked among the world's best hotels, offering an unparalleled luxury experience on the banks of Lake Pichola in Udaipur. This palatial resort features stunning Rajasthani architecture with domes, courtyards, and fountains spread across 50 acres. The property offers 87 rooms and suites, many with private pools and lake views. Guests arrive by boat, setting the tone for a royal experience. The rooms feature hand-painted frescoes, silk fabrics, and marble bathrooms. The resort has two exceptional restaurants serving Indian and international cuisine, with romantic lakeside dining options. The Oberoi Spa offers traditional Indian therapies in luxurious treatment rooms. Facilities include a stunning infinity pool overlooking the lake, a fitness center, and a wildlife reserve within the property. The hotel arranges boat rides on Lake Pichola, visits to City Palace, and cultural performances. The service is legendary with a high staff-to-guest ratio ensuring personalized attention. Perfect for honeymooners, luxury travelers, and those seeking a once-in-a-lifetime royal Rajasthani experience.",
+  "Attributes": {
+    "_category": "hotel",
+    "_source_uri": "https://www.oberoihotels.com",
+    "category": "hotel",
+    "location": "Udaipur, Rajasthan",
+    "state": "Rajasthan",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "luxury",
+    "region": "North India",
+    "hotel_type": "luxury,resort,romantic",
+    "amenities": "spa,pool,restaurants,private-pools,boat-service,wifi,gym",
+    "nearby_attractions": "Lake Pichola,City Palace,Jag Mandir"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "DocumentId": "destination-tokyo-001",
+  "Title": "Tokyo, Japan - Where Tradition Meets Future",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Tokyo is a vibrant metropolis that seamlessly blends ancient traditions with cutting-edge technology. Experience serene temples and shrines alongside neon-lit skyscrapers, enjoy world-renowned sushi and ramen, explore diverse neighborhoods from trendy Shibuya to historic Asakusa, and immerse yourself in unique Japanese culture. Tokyo offers something for everyone: foodies, tech enthusiasts, culture seekers, and shoppers. The city is especially beautiful during cherry blossom season (late March to early April) and autumn foliage (November).",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://example.com/destinations/tokyo",
+    "category": "destination",
+    "location": "Tokyo, Japan",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "Asia"
+  }
+}

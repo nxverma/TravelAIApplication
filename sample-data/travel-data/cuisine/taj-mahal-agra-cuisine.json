@@ -1,0 +1,21 @@
+{
+  "DocumentId": "cuisine-taj-mahal-agra",
+  "Title": "Local Cuisine Guide - Agra, Uttar Pradesh",
+  "ContentType": "text/plain",
+  "Content": "Discover the rich culinary heritage of Agra, famous for its Mughlai cuisine and traditional sweets. Agra's food scene reflects its Mughal history with rich, aromatic dishes that have been perfected over centuries. The city is particularly famous for its petha (a translucent soft candy made from ash gourd), bedai with jalebi for breakfast, and Mughlai delicacies like biryani and kebabs. The old city areas near Taj Mahal offer authentic street food experiences, while modern restaurants serve refined versions of traditional recipes. Don't miss the famous Agra ka petha from Panchi Petha or Panchhi Petha stores.",
+  "Attributes": {
+    "_category": "cuisine",
+    "_source_uri": "https://travel-ai.com/cuisine/agra",
+    "destination": "Agra",
+    "state": "Uttar Pradesh",
+    "cuisine_type": "Mughlai, North Indian, Street Food",
+    "signature_dishes": "Petha, Bedai-Jalebi, Mughlai Biryani, Tandoori Chicken, Dalmoth",
+    "famous_restaurants": "Pinch of Spice, Dasaprakash, Joney's Place, Mama Chicken",
+    "street_food_areas": "Sadar Bazaar, Kinari Bazaar, Taj Ganj",
+    "dietary_options": "Vegetarian, Non-Vegetarian, Jain options available",
+    "price_range": "₹100-1500 per person",
+    "best_time_to_visit": "October to March",
+    "food_tours_available": "Yes",
+    "popular_sweet_shops": "Panchi Petha, Panchhi Petha, Deviram Sweets"
+  }
+}

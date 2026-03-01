@@ -1,0 +1,21 @@
+{
+  "DocumentId": "cuisine-delhi-national-capital",
+  "Title": "Local Cuisine Guide - Delhi",
+  "ContentType": "text/plain",
+  "Content": "Experience the diverse culinary landscape of Delhi, India's food capital with influences from across the country. Delhi's food scene is incredibly diverse, from Mughlai cuisine in Old Delhi to modern fusion restaurants in South Delhi. The city is famous for its street food - chaat, parathas, kebabs, and chole bhature. Old Delhi's Chandni Chowk is a food lover's paradise with legendary eateries like Karim's and Paranthe Wali Gali. The city offers everything from budget street food to Michelin-starred restaurants. Delhi's food reflects its history as the capital of multiple empires. Each neighborhood has its own food identity - from Bengali Market's South Indian food to Khan Market's cafes.",
+  "Attributes": {
+    "_category": "cuisine",
+    "_source_uri": "https://travel-ai.com/cuisine/delhi",
+    "destination": "Delhi",
+    "state": "Delhi",
+    "cuisine_type": "Mughlai, North Indian, Street Food, Multi-Cuisine",
+    "signature_dishes": "Chole Bhature, Parathas, Kebabs, Butter Chicken, Chaat, Nihari",
+    "famous_restaurants": "Karim's, Bukhara, Indian Accent, Moti Mahal, Saravana Bhavan",
+    "street_food_areas": "Chandni Chowk, Paranthe Wali Gali, Dilli Haat, Connaught Place",
+    "dietary_options": "All options - Vegetarian, Non-Vegetarian, Vegan, Jain",
+    "price_range": "₹50-5000 per person",
+    "best_time_to_visit": "October to March",
+    "food_tours_available": "Yes",
+    "popular_sweet_shops": "Ghantewala, Nathu's Sweets, Bengali Sweet House"
+  }
+}

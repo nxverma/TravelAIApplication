@@ -1,0 +1,24 @@
+{
+  "DocumentId": "dest-andaman-islands-001",
+  "Title": "Andaman and Nicobar Islands - Tropical Paradise with Pristine Beaches",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "The Andaman and Nicobar Islands are a tropical archipelago in the Bay of Bengal, offering pristine white-sand beaches, crystal-clear turquoise waters, vibrant coral reefs, and lush rainforests. Port Blair, the capital, features the historic Cellular Jail (Kala Pani), a colonial prison where Indian freedom fighters were imprisoned. The moving Light and Sound Show narrates India's freedom struggle. Havelock Island (Swaraj Dweep) is famous for Radhanagar Beach, rated among Asia's best beaches, with powdery white sand and stunning sunsets. Elephant Beach offers excellent snorkeling and water sports. Neil Island (Shaheed Dweep) features the natural rock formation at Howrah Bridge and peaceful beaches. Ross Island showcases British colonial ruins overtaken by nature. North Bay Island and Jolly Buoy Island offer spectacular snorkeling and scuba diving with colorful coral reefs and marine life including sea turtles, rays, and tropical fish. Baratang Island features limestone caves and mud volcanoes. The islands offer kayaking through mangroves, glass-bottom boat rides, and sea walking. Try fresh seafood and coconut-based cuisine. Best visited from October to May. Accessible only by flight to Port Blair. Perfect for beach lovers, honeymooners, scuba divers, and nature enthusiasts seeking tropical island paradise.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://www.andamantourism.gov.in",
+    "category": "destination",
+    "location": "Andaman and Nicobar Islands",
+    "state": "Andaman and Nicobar Islands",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "Islands",
+    "best_season": "winter",
+    "activities": "beaches,snorkeling,scuba-diving,water-sports,island-hopping,kayaking",
+    "travel_style": "beach,adventure,romantic,honeymoon,nature",
+    "duration_days": "5-7",
+    "highlights": "Radhanagar Beach,Cellular Jail,Havelock Island,Neil Island,Coral Reefs,Scuba Diving",
+    "unesco_site": "no"
+  }
+}

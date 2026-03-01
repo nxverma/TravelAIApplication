@@ -1,0 +1,183 @@
+{
+  "queries": [
+    {
+      "name": "Error Analysis - All Lambda Functions",
+      "description": "Find all errors across Lambda functions with context",
+      "queryString": "fields @timestamp, @message, @logStream\n| filter @message like /ERROR|Error|error/\n| sort @timestamp desc\n| limit 100",
+      "logGroupNames": [
+        "/aws/travel-ai/lambda/{stage}",
+        "/aws/travel-ai/api/{stage}",
+        "/aws/travel-ai/application/{stage}"
+      ]
+    },
+    {
+      "name": "Performance Analysis - Slow Requests",
+      "description": "Identify slow API requests (>2 seconds)",
+      "queryString": "fields @timestamp, @message, @requestId, @duration\n| filter @type = \"REPORT\"\n| filter @duration > 2000\n| sort @duration desc\n| limit 50",
+      "logGroupNames": [
+        "/aws/travel-ai/lambda/{stage}"
+      ]
+    },
+    {
+      "name": "User Activity Tracking",
+      "description": "Track user authentication and activity patterns",
+      "queryString": "fields @timestamp, userId, action, @message\n| filter action in [\"login\", \"register\", \"logout\", \"password_reset\"]\n| stats count() by action, bin(5m)\n| sort @timestamp desc",
+      "logGroupNames": [
+        "/aws/travel-ai/auth/{stage}",
+        "/aws/travel-ai/application/{stage}"
+      ]
+    },
+    {
+      "name": "API Endpoint Usage Patterns",
+      "description": "Analyze API endpoint usage and response times",
+      "queryString": "fields @timestamp, method, path, statusCode, duration\n| filter ispresent(path)\n| stats count() as requestCount, avg(duration) as avgDuration, max(duration) as maxDuration by path, method\n| sort requestCount desc",
+      "logGroupNames": [
+        "/aws/travel-ai/api/{stage}"
+      ]
+    },
+    {
+      "name": "Authentication Failures",
+      "description": "Track failed authentication attempts for security monitoring",
+      "queryString": "fields @timestamp, userId, email, ipAddress, @message\n| filter @message like /authentication failed|invalid credentials|unauthorized/\n| stats count() as failureCount by email, ipAddress\n| sort failureCount desc\n| limit 100",
+      "logGroupNames": [
+        "/aws/travel-ai/auth/{stage}"
+      ]
+    },
+    {
+      "name": "Booking Flow Analysis",
+      "description": "Analyze booking creation, success, and failure rates",
+      "queryString": "fields @timestamp, bookingId, userId, status, @message\n| filter @message like /booking/\n| stats count() as total, \n        sum(status = \"confirmed\") as confirmed,\n        sum(status = \"failed\") as failed,\n        sum(status = \"pending\") as pending\n        by bin(1h)\n| sort @timestamp desc",
+      "logGroupNames": [
+        "/aws/travel-ai/application/{stage}",
+        "/aws/travel-ai/lambda/{stage}"
+      ]
+    },
+    {
+      "name": "Lambda Cold Starts",
+      "description": "Identify Lambda cold starts and their impact",
+      "queryString": "fields @timestamp, @requestId, @initDuration, @duration, @logStream\n| filter @type = \"REPORT\"\n| filter ispresent(@initDuration)\n| stats count() as coldStarts, avg(@initDuration) as avgInitDuration, avg(@duration) as avgDuration by @logStream\n| sort coldStarts desc",
+      "logGroupNames": [
+        "/aws/travel-ai/lambda/{stage}"
+      ]
+    },
+    {
+      "name": "Memory Usage Analysis",
+      "description": "Analyze Lambda memory usage patterns",
+      "queryString": "fields @timestamp, @requestId, @memorySize, @maxMemoryUsed, @logStream\n| filter @type = \"REPORT\"\n| stats avg(@maxMemoryUsed) as avgMemoryUsed, max(@maxMemoryUsed) as maxMemoryUsed, avg(@memorySize) as allocatedMemory by @logStream\n| sort avgMemoryUsed desc",
+      "logGroupNames": [
+        "/aws/travel-ai/lambda/{stage}"
+      ]
+    },
+    {
+      "name": "Search Query Analysis",
+      "description": "Analyze search queries and performance",
+      "queryString": "fields @timestamp, query, resultCount, duration, userId\n| filter @message like /search/\n| stats count() as searchCount, avg(duration) as avgDuration, avg(resultCount) as avgResults by query\n| sort searchCount desc\n| limit 50",
+      "logGroupNames": [
+        "/aws/travel-ai/application/{stage}"
+      ]
+    },
+    {
+      "name": "Error Rate by Service",
+      "description": "Calculate error rates across different services",
+      "queryString": "fields @timestamp, @logStream, @message\n| stats count() as total, \n        sum(@message like /ERROR|Error|error/) as errors\n        by @logStream\n| fields @logStream, total, errors, (errors / total * 100) as errorRate\n| sort errorRate desc",
+      "logGroupNames": [
+        "/aws/travel-ai/lambda/{stage}",
+        "/aws/travel-ai/api/{stage}",
+        "/aws/travel-ai/application/{stage}"
+      ]
+    },
+    {
+      "name": "DynamoDB Throttling Events",
+      "description": "Identify DynamoDB throttling in application logs",
+      "queryString": "fields @timestamp, tableName, operation, @message\n| filter @message like /ProvisionedThroughputExceededException|throttl/\n| stats count() as throttleCount by tableName, operation\n| sort throttleCount desc",
+      "logGroupNames": [
+        "/aws/travel-ai/lambda/{stage}",
+        "/aws/travel-ai/application/{stage}"
+      ]
+    },
+    {
+      "name": "External API Failures",
+      "description": "Track failures when calling external APIs (booking, payment, etc.)",
+      "queryString": "fields @timestamp, apiName, endpoint, statusCode, errorMessage\n| filter @message like /external api|third-party|booking api|payment api/\n| filter statusCode >= 400 or ispresent(errorMessage)\n| stats count() as failureCount by apiName, statusCode\n| sort failureCount desc",
+      "logGroupNames": [
+        "/aws/travel-ai/lambda/{stage}",
+        "/aws/travel-ai/application/{stage}"
+      ]
+    },
+    {
+      "name": "Recommendation Engine Performance",
+      "description": "Analyze AI recommendation generation performance",
+      "queryString": "fields @timestamp, userId, duration, modelUsed, tokenCount, @message\n| filter @message like /recommendation|bedrock/\n| stats count() as requestCount, avg(duration) as avgDuration, avg(tokenCount) as avgTokens by modelUsed\n| sort requestCount desc",
+      "logGroupNames": [
+        "/aws/travel-ai/lambda/{stage}",
+        "/aws/travel-ai/application/{stage}"
+      ]
+    },
+    {
+      "name": "Cost Analysis - Bedrock Usage",
+      "description": "Track Bedrock API usage for cost monitoring",
+      "queryString": "fields @timestamp, modelId, inputTokens, outputTokens, @message\n| filter @message like /bedrock/\n| stats sum(inputTokens) as totalInputTokens, sum(outputTokens) as totalOutputTokens, count() as apiCalls by modelId, bin(1h)\n| sort @timestamp desc",
+      "logGroupNames": [
+        "/aws/travel-ai/lambda/{stage}",
+        "/aws/travel-ai/application/{stage}"
+      ]
+    },
+    {
+      "name": "User Journey - Booking Funnel",
+      "description": "Track user journey through booking funnel",
+      "queryString": "fields @timestamp, userId, step, @message\n| filter @message like /search|trip-details|booking|payment|confirmation/\n| sort @timestamp asc\n| limit 1000",
+      "logGroupNames": [
+        "/aws/travel-ai/application/{stage}"
+      ]
+    },
+    {
+      "name": "Notification Delivery Status",
+      "description": "Track notification delivery success and failures",
+      "queryString": "fields @timestamp, notificationType, userId, status, channel, @message\n| filter @message like /notification|email|sms/\n| stats count() as total,\n        sum(status = \"delivered\") as delivered,\n        sum(status = \"failed\") as failed\n        by notificationType, channel, bin(1h)\n| sort @timestamp desc",
+      "logGroupNames": [
+        "/aws/travel-ai/lambda/{stage}",
+        "/aws/travel-ai/application/{stage}"
+      ]
+    },
+    {
+      "name": "Security Events",
+      "description": "Monitor security-related events and potential threats",
+      "queryString": "fields @timestamp, eventType, userId, ipAddress, userAgent, @message\n| filter @message like /unauthorized|forbidden|suspicious|rate limit|blocked/\n| stats count() as eventCount by eventType, ipAddress\n| sort eventCount desc\n| limit 100",
+      "logGroupNames": [
+        "/aws/travel-ai/auth/{stage}",
+        "/aws/travel-ai/api/{stage}",
+        "/aws/travel-ai/application/{stage}"
+      ]
+    },
+    {
+      "name": "Cache Hit Rate Analysis",
+      "description": "Analyze cache performance for search and recommendations",
+      "queryString": "fields @timestamp, cacheKey, cacheHit, @message\n| filter @message like /cache/\n| stats count() as total,\n        sum(cacheHit = true) as hits,\n        sum(cacheHit = false) as misses\n        by bin(5m)\n| fields @timestamp, total, hits, misses, (hits / total * 100) as hitRate\n| sort @timestamp desc",
+      "logGroupNames": [
+        "/aws/travel-ai/lambda/{stage}",
+        "/aws/travel-ai/application/{stage}"
+      ]
+    },
+    {
+      "name": "Top Error Messages",
+      "description": "Identify most common error messages for prioritization",
+      "queryString": "fields @timestamp, @message\n| filter @message like /ERROR|Error|error/\n| parse @message /(?<errorType>\\w+Error|\\w+Exception):\\s*(?<errorMsg>.*)/\n| stats count() as occurrences by errorType, errorMsg\n| sort occurrences desc\n| limit 20",
+      "logGroupNames": [
+        "/aws/travel-ai/lambda/{stage}",
+        "/aws/travel-ai/api/{stage}",
+        "/aws/travel-ai/application/{stage}"
+      ]
+    },
+    {
+      "name": "Request Correlation Tracking",
+      "description": "Track requests across services using correlation ID",
+      "queryString": "fields @timestamp, @message, correlationId, service, @logStream\n| filter correlationId = \"<REPLACE_WITH_CORRELATION_ID>\"\n| sort @timestamp asc",
+      "logGroupNames": [
+        "/aws/travel-ai/lambda/{stage}",
+        "/aws/travel-ai/api/{stage}",
+        "/aws/travel-ai/auth/{stage}",
+        "/aws/travel-ai/application/{stage}"
+      ]
+    }
+  ]
+}

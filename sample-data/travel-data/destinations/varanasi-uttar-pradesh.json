@@ -1,0 +1,23 @@
+{
+  "DocumentId": "dest-varanasi-uttar-pradesh-001",
+  "Title": "Varanasi - The Spiritual Capital of India",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Varanasi, also known as Benares or Kashi, is one of the world's oldest continuously inhabited cities and the spiritual capital of India. Located on the banks of the sacred Ganges River, Varanasi is the holiest city for Hindus and an important pilgrimage site. The city has over 2,000 temples including the famous Kashi Vishwanath Temple dedicated to Lord Shiva. The ghats (riverfront steps) are the heart of Varanasi - there are 88 ghats where pilgrims perform rituals, take holy dips, and cremations take place. Dashashwamedh Ghat hosts the spectacular Ganga Aarti ceremony every evening with priests performing synchronized rituals with fire, bells, and chants. Take a sunrise boat ride on the Ganges to witness the city awakening with morning prayers and rituals. Sarnath, located 10 km away, is where Buddha gave his first sermon after enlightenment and houses ancient Buddhist stupas and museums. Explore the narrow lanes (galis) of the old city filled with temples, shops selling Banarasi silk sarees, and street food. Try local delicacies like kachori sabzi, chaat, lassi, and paan. Experience classical music concerts and witness traditional silk weaving. The city offers a profound spiritual experience with its ancient rituals, philosophy, and timeless traditions. October to March is the best time to visit. Varanasi is perfect for spiritual seekers, culture enthusiasts, photographers, and those seeking authentic Indian experiences.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://www.varanasi.nic.in",
+    "category": "destination",
+    "location": "Varanasi, Uttar Pradesh",
+    "state": "Uttar Pradesh",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "budget",
+    "region": "North India",
+    "best_season": "winter",
+    "activities": "spiritual,heritage,photography,cultural,boat ride",
+    "travel_style": "spiritual,cultural,heritage,photography",
+    "duration_days": "2-3",
+    "highlights": "Ganga Aarti,Kashi Vishwanath Temple,Boat Ride,Sarnath,Dashashwamedh Ghat"
+  }
+}

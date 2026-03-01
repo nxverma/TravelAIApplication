@@ -1,0 +1,23 @@
+{
+  "DocumentId": "guide-taj-mahal-agra",
+  "Title": "Local Guide Services - Taj Mahal, Agra",
+  "ContentType": "text/plain",
+  "Content": "Professional local guides for exploring the Taj Mahal and Agra's Mughal heritage. Certified guides are available at the Taj Mahal entrance and can be booked through official tourism offices or online platforms. Expert guides provide historical context, architectural insights, and photography tips. They explain the love story of Shah Jahan and Mumtaz Mahal, the construction techniques, and the symbolism in the design. Multi-lingual guides are available (English, French, Spanish, Japanese, Chinese). Guides can also arrange visits to Agra Fort, Fatehpur Sikri, and Mehtab Bagh. Private tours offer personalized experiences with flexible timing. Group tours are more economical. Sunrise and sunset tours are popular for the best lighting and fewer crowds.",
+  "Attributes": {
+    "_category": "local_guide",
+    "_source_uri": "https://travel-ai.com/guides/taj-mahal-agra",
+    "destination": "Taj Mahal, Agra",
+    "state": "Uttar Pradesh",
+    "guide_types": "Government Certified, Private Tour Guides, Group Tour Leaders",
+    "languages_available": "English, Hindi, French, Spanish, Japanese, Chinese, German, Russian",
+    "specializations": "Mughal History, Architecture, Photography, Heritage Sites",
+    "tour_duration": "2-8 hours",
+    "price_range": "₹500-3000 per tour",
+    "booking_methods": "On-site, Online platforms, Hotel concierge, Tourism office",
+    "group_size": "1-20 people",
+    "certification": "Government of India Approved Tourist Guides",
+    "additional_services": "Transportation arrangement, Photography assistance, Multi-city tours",
+    "best_time_for_tours": "Sunrise (6-8 AM), Sunset (4-6 PM)",
+    "popular_platforms": "TripAdvisor, Viator, GetYourGuide, Thrillophilia"
+  }
+}

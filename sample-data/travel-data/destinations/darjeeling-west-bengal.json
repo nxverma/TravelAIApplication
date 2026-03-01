@@ -1,0 +1,24 @@
+{
+  "DocumentId": "dest-darjeeling-west-bengal-001",
+  "Title": "Darjeeling - Queen of the Hills and Tea Garden Paradise",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Darjeeling, the Queen of the Hills, is a charming Himalayan hill station famous for its world-renowned tea gardens, stunning views of Kanchenjunga (world's third-highest peak), and colonial-era charm. Wake up early for sunrise at Tiger Hill (2,590m) to witness the golden rays illuminating Kanchenjunga and Mount Everest on clear days. The UNESCO-listed Darjeeling Himalayan Railway (Toy Train) offers a nostalgic journey through misty mountains, tea estates, and quaint villages. Visit working tea estates like Happy Valley Tea Estate to learn about tea production and sample the famous Darjeeling tea. The Padmaja Naidu Himalayan Zoological Park houses rare species including red pandas and snow leopards. The Himalayan Mountaineering Institute showcases mountaineering history and Tenzing Norgay's achievements. Explore the colorful Tibetan Buddhist monasteries like Ghoom Monastery and Bhutia Busty Monastery. The Mall Road and Chowrasta offer shopping, cafes, and people-watching. Take the Darjeeling Ropeway for aerial views of tea gardens. Visit the Peace Pagoda and Japanese Temple. The town's colonial architecture, including Planters' Club and Windamere Hotel, adds old-world charm. Best visited from March to May and September to November. Perfect for nature lovers, tea enthusiasts, photographers, and those seeking mountain tranquility.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://www.wbtourism.gov.in",
+    "category": "destination",
+    "location": "Darjeeling, West Bengal",
+    "state": "West Bengal",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "East India",
+    "best_season": "spring,autumn",
+    "activities": "sightseeing,tea-tasting,toy-train,trekking,photography,monasteries",
+    "travel_style": "nature,cultural,romantic,family,photography",
+    "duration_days": "3-4",
+    "highlights": "Tiger Hill,Toy Train,Tea Gardens,Kanchenjunga Views,Monasteries,Himalayan Zoo",
+    "unesco_site": "yes"
+  }
+}

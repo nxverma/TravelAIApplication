@@ -1,0 +1,25 @@
+{
+  "DocumentId": "activity-delhi-food-tour-001",
+  "Title": "Old Delhi Street Food Walking Tour with Local Guide",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Embark on a culinary adventure through the narrow lanes of Old Delhi, sampling authentic street food that has delighted locals for generations. Start at Chandni Chowk and visit iconic food spots including Paranthe Wali Gali (famous for stuffed parathas since 1872), Karim's (legendary Mughlai cuisine), and Ghantewala (oldest sweet shop). Taste over 15 different dishes including aloo tikki, chole bhature, jalebi, rabri faluda, dahi bhalla, and kulfi. Your local guide shares stories about Delhi's food culture, Mughal influence, and family recipes passed down through centuries. Visit spice markets, observe traditional cooking methods, and learn about ingredients. The tour includes visits to hidden gems known only to locals. Vegetarian and non-vegetarian options available. Duration: 3-4 hours. Includes all food tastings, guide services, and bottled water. Best for food lovers, culture enthusiasts, and adventurous eaters.",
+  "Attributes": {
+    "_category": "activity",
+    "_source_uri": "https://www.delhitourism.gov.in",
+    "category": "activity",
+    "location": "Delhi, National Capital Territory",
+    "state": "Delhi",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "budget",
+    "region": "North India",
+    "activity_type": "food-tour,walking-tour,cultural,street-food",
+    "duration": "3-4 hours",
+    "best_time": "morning,evening",
+    "difficulty": "easy",
+    "group_size": "small-group",
+    "includes": "food-tastings,guide,water",
+    "destination": "Delhi"
+  }
+}

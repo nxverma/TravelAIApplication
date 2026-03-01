@@ -1,0 +1,23 @@
+{
+  "DocumentId": "guide-goa-beaches",
+  "Title": "Local Guide Services - Goa",
+  "ContentType": "text/plain",
+  "Content": "Local guides for beach experiences, heritage tours, and water sports in Goa. Goa offers diverse guide services from beach activities to heritage walks in Old Goa. Guides specialize in different areas - North Goa beaches, South Goa tranquility, Portuguese heritage, spice plantations, and wildlife sanctuaries. Water sports instructors guide activities like parasailing, jet skiing, and scuba diving. Heritage guides explain the history of churches, forts, and colonial architecture. Food tour guides take you through local markets and authentic Goan restaurants. Guides can arrange boat cruises, dolphin watching, and island hopping. Many guides offer customized tours combining beaches, culture, and adventure. Bike tour guides are popular for exploring Goa's countryside.",
+  "Attributes": {
+    "_category": "local_guide",
+    "_source_uri": "https://travel-ai.com/guides/goa",
+    "destination": "Goa",
+    "state": "Goa",
+    "guide_types": "Beach Guides, Heritage Guides, Adventure Guides, Food Tour Guides, Bike Tour Guides",
+    "languages_available": "English, Hindi, Konkani, Portuguese, Russian, German",
+    "specializations": "Water Sports, Portuguese Heritage, Beaches, Cuisine, Nightlife, Spice Plantations",
+    "tour_duration": "2-12 hours",
+    "price_range": "₹1000-6000 per tour",
+    "booking_methods": "Beach shacks, Hotels, Online platforms, Tour operators",
+    "group_size": "1-15 people",
+    "certification": "Goa Tourism Approved, Water Sports Certified",
+    "additional_services": "Water sports booking, Restaurant reservations, Party arrangements, Transportation",
+    "best_time_for_tours": "November to February",
+    "popular_platforms": "Goa Tourism, TripAdvisor, Airbnb Experiences, Local tour operators"
+  }
+}

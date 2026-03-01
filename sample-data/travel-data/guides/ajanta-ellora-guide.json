@@ -1,0 +1,23 @@
+{
+  "DocumentId": "guide-ajanta-ellora-maharashtra",
+  "Title": "Local Guide Services - Ajanta-Ellora Caves, Maharashtra",
+  "ContentType": "text/plain",
+  "Content": "Archaeological guides for exploring the ancient rock-cut caves of Ajanta and Ellora. Expert guides explain the Buddhist, Hindu, and Jain art and architecture spanning over 1000 years. Ajanta guides focus on Buddhist cave paintings and sculptures from 2nd century BCE to 6th century CE. They explain the Jataka tales depicted in murals and the techniques used in ancient painting. Ellora guides cover the multi-religious complex, with special emphasis on the magnificent Kailasa temple carved from a single rock. They explain the architectural marvel and religious symbolism. Many guides are trained by ASI and have deep knowledge of art history. They help visitors understand the historical context and religious significance. Photography guides help capture the caves' beauty in challenging lighting conditions.",
+  "Attributes": {
+    "_category": "local_guide",
+    "_source_uri": "https://travel-ai.com/guides/ajanta-ellora",
+    "destination": "Ajanta-Ellora Caves",
+    "state": "Maharashtra",
+    "guide_types": "Archaeological Guides, Art History Guides, Heritage Guides, Photography Guides",
+    "languages_available": "English, Hindi, Marathi, French, German, Japanese, Spanish",
+    "specializations": "Buddhist Art, Rock-cut Architecture, Ancient Paintings, Hindu Temples, Jain Caves",
+    "tour_duration": "3-8 hours per site",
+    "price_range": "₹600-2500 per tour",
+    "booking_methods": "Cave entrance, Tourism office, Hotels in Aurangabad, Online platforms",
+    "group_size": "1-25 people",
+    "certification": "ASI Approved, Maharashtra Tourism Certified",
+    "additional_services": "Transportation between sites, Multi-day tours, Photography assistance",
+    "best_time_for_tours": "October to March, Early morning to avoid crowds",
+    "popular_platforms": "Maharashtra Tourism, ASI guides, TripAdvisor"
+  }
+}

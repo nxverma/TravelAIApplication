@@ -1,0 +1,25 @@
+{
+  "DocumentId": "activity-udaipur-palace-tour-001",
+  "Title": "Udaipur City Palace and Lake Pichola Sunset Boat Ride",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Explore Udaipur's magnificent City Palace, one of Rajasthan's largest palace complexes, followed by a romantic sunset boat ride on Lake Pichola. The palace tour includes the museum showcasing royal artifacts, miniature paintings, crystal gallery, peacock mosaics, and stunning courtyards with lake views. Your guide shares stories of Mewar dynasty rulers and architectural details. Visit the Zenana Mahal (women's quarters), Moti Mahal (Pearl Palace), and Sheesh Mahal (Mirror Palace). After the palace, board a traditional boat for a sunset cruise on Lake Pichola. Sail past the iconic Lake Palace (now a luxury hotel), Jag Mandir island palace, and the City Palace waterfront. Watch the sun set behind the Aravalli hills, painting the sky in golden hues. The boat ride offers spectacular photography opportunities and views of lakeside temples and ghats. Duration: 4-5 hours total (2 hours palace, 1 hour boat ride). Includes entrance fees, guide services, and boat ride. Best time: Afternoon starting at 3 PM to catch sunset. Perfect for couples, photographers, and heritage enthusiasts.",
+  "Attributes": {
+    "_category": "activity",
+    "_source_uri": "https://www.tourism.rajasthan.gov.in",
+    "category": "activity",
+    "location": "Udaipur, Rajasthan",
+    "state": "Rajasthan",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "North India",
+    "activity_type": "sightseeing,boat-ride,heritage,photography,romantic",
+    "duration": "4-5 hours",
+    "best_time": "afternoon",
+    "difficulty": "easy",
+    "group_size": "small-group",
+    "includes": "entrance-fees,guide,boat-ride",
+    "destination": "Udaipur"
+  }
+}

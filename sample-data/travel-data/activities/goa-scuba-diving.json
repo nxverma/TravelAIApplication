@@ -1,0 +1,25 @@
+{
+  "DocumentId": "activity-goa-scuba-diving-001",
+  "Title": "Goa Scuba Diving Experience at Grande Island",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Discover the underwater world of Goa with this scuba diving adventure at Grande Island, one of the best diving spots in India. Perfect for beginners and certified divers alike. The experience includes a boat ride to Grande Island, professional PADI-certified instructors, complete diving equipment, and underwater photography. Explore vibrant coral reefs, colorful tropical fish, sea turtles, rays, and if lucky, dolphins. The dive site features depths of 6-12 meters with excellent visibility. Beginners receive a 30-minute training session covering safety procedures and basic techniques. The actual dive lasts 20-30 minutes underwater. The full experience takes 4-5 hours including boat transfers. Safety equipment and insurance included. Minimum age 10 years. No prior experience required for introductory dives. Also available: Advanced dives, wreck diving, and PADI certification courses. Best from October to May when waters are calm and visibility is excellent.",
+  "Attributes": {
+    "_category": "activity",
+    "_source_uri": "https://www.goatourism.gov.in",
+    "category": "activity",
+    "location": "Goa",
+    "state": "Goa",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "West India",
+    "activity_type": "scuba-diving,water-sports,adventure,marine-life",
+    "duration": "4-5 hours",
+    "best_time": "morning",
+    "difficulty": "beginner-friendly",
+    "group_size": "small-group",
+    "includes": "equipment,instructor,boat-transfer,photography,insurance",
+    "destination": "Goa Beaches"
+  }
+}

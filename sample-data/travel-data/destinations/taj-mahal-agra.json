@@ -1,0 +1,24 @@
+{
+  "DocumentId": "dest-taj-mahal-agra-001",
+  "Title": "Taj Mahal, Agra - Symbol of Eternal Love",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "The Taj Mahal in Agra is one of the Seven Wonders of the World and India's most iconic monument. Built by Mughal Emperor Shah Jahan in memory of his beloved wife Mumtaz Mahal, this white marble mausoleum is a masterpiece of Mughal architecture. The monument took 22 years to complete (1632-1653) and employed over 20,000 artisans. The Taj Mahal is renowned for its perfect symmetry, intricate marble inlay work with semi-precious stones, and stunning calligraphy. The main dome rises to 73 meters and is surrounded by four minarets. The complex includes beautiful Mughal gardens, a mosque, and a guest house. The monument changes color throughout the day - pinkish in the morning, milky white in the evening, and golden under moonlight. Best viewed at sunrise when the crowds are minimal and the light is magical. Agra also offers other Mughal monuments like Agra Fort (a UNESCO World Heritage Site) and Fatehpur Sikri. The city is well-connected by road and rail from Delhi (200 km away). October to March is the best time to visit when the weather is pleasant. The Taj Mahal is perfect for history enthusiasts, architecture lovers, photographers, and couples seeking a romantic experience.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://www.tajmahal.gov.in",
+    "category": "destination",
+    "location": "Agra, Uttar Pradesh",
+    "state": "Uttar Pradesh",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "budget",
+    "region": "North India",
+    "best_season": "winter",
+    "activities": "sightseeing,photography,heritage,architecture",
+    "travel_style": "romantic,cultural,heritage,family",
+    "duration_days": "1-2",
+    "highlights": "Taj Mahal,Agra Fort,Fatehpur Sikri,Mehtab Bagh,Itmad-ud-Daulah",
+    "unesco_site": "yes"
+  }
+}

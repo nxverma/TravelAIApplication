@@ -1,0 +1,25 @@
+{
+  "DocumentId": "activity-taj-mahal-sunrise-001",
+  "Title": "Taj Mahal Sunrise Tour with Skip-the-Line Access",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Experience the Taj Mahal at its most magical during this early morning sunrise tour. Beat the crowds with skip-the-line access and witness the monument transform from pink to golden to white as the sun rises. Your expert guide will share the romantic history of Shah Jahan and Mumtaz Mahal, explain the intricate marble inlay work, and reveal architectural secrets. The tour includes visits to the main mausoleum, mosque, guest house, and Mughal gardens. Photography enthusiasts will love the soft morning light perfect for capturing stunning images. The tour typically lasts 2-3 hours, starting at 5:30 AM. Includes entrance fees, guide services, and bottled water. Optional add-on: Visit to Agra Fort after the Taj Mahal. Best for couples, photographers, history enthusiasts, and anyone wanting to avoid crowds.",
+  "Attributes": {
+    "_category": "activity",
+    "_source_uri": "https://www.tajmahal.gov.in",
+    "category": "activity",
+    "location": "Agra, Uttar Pradesh",
+    "state": "Uttar Pradesh",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "North India",
+    "activity_type": "sightseeing,photography,heritage,guided-tour",
+    "duration": "2-3 hours",
+    "best_time": "sunrise",
+    "difficulty": "easy",
+    "group_size": "small-group",
+    "includes": "entrance-fees,guide,water",
+    "destination": "Taj Mahal, Agra"
+  }
+}

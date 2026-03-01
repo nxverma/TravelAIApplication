@@ -1,0 +1,1270 @@
+{
+ "Resources": {
+  "NotificationEncryptionKey02BEA426": {
+   "Type": "AWS::KMS::Key",
+   "Properties": {
+    "Description": "Encryption key for Travel AI notifications - dev",
+    "EnableKeyRotation": true,
+    "KeyPolicy": {
+     "Statement": [
+      {
+       "Action": "kms:*",
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": "arn:aws:iam::956414396615:root"
+       },
+       "Resource": "*"
+      },
+      {
+       "Action": [
+        "kms:Decrypt",
+        "kms:GenerateDataKey"
+       ],
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "sns.amazonaws.com"
+       },
+       "Resource": "*",
+       "Sid": "Allow SNS to use the key"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Notification"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/NotificationEncryptionKey/Resource"
+   }
+  },
+  "NotificationEncryptionKeyAlias01FCCCEA": {
+   "Type": "AWS::KMS::Alias",
+   "Properties": {
+    "AliasName": "alias/travel-ai-notifications-dev",
+    "TargetKeyId": {
+     "Fn::GetAtt": [
+      "NotificationEncryptionKey02BEA426",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/NotificationEncryptionKey/Alias/Resource"
+   }
+  },
+  "BookingConfirmationDLQ7948A162": {
+   "Type": "AWS::SQS::Queue",
+   "Properties": {
+    "KmsMasterKeyId": {
+     "Fn::GetAtt": [
+      "NotificationEncryptionKey02BEA426",
+      "Arn"
+     ]
+    },
+    "MessageRetentionPeriod": 1209600,
+    "QueueName": "travel-ai-booking-confirmation-dlq-dev",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Notification"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/BookingConfirmationDLQ/Resource"
+   }
+  },
+  "TravelUpdatesDLQ02699C24": {
+   "Type": "AWS::SQS::Queue",
+   "Properties": {
+    "KmsMasterKeyId": {
+     "Fn::GetAtt": [
+      "NotificationEncryptionKey02BEA426",
+      "Arn"
+     ]
+    },
+    "MessageRetentionPeriod": 1209600,
+    "QueueName": "travel-ai-travel-updates-dlq-dev",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Notification"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/TravelUpdatesDLQ/Resource"
+   }
+  },
+  "GeneralNotificationsDLQC8D77D30": {
+   "Type": "AWS::SQS::Queue",
+   "Properties": {
+    "KmsMasterKeyId": {
+     "Fn::GetAtt": [
+      "NotificationEncryptionKey02BEA426",
+      "Arn"
+     ]
+    },
+    "MessageRetentionPeriod": 1209600,
+    "QueueName": "travel-ai-general-notifications-dlq-dev",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Notification"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/GeneralNotificationsDLQ/Resource"
+   }
+  },
+  "BookingConfirmationTopicAC43D020": {
+   "Type": "AWS::SNS::Topic",
+   "Properties": {
+    "DisplayName": "Travel AI Booking Confirmations - dev",
+    "KmsMasterKeyId": {
+     "Fn::GetAtt": [
+      "NotificationEncryptionKey02BEA426",
+      "Arn"
+     ]
+    },
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Notification"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "TopicName": "travel-ai-booking-confirmation-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/BookingConfirmationTopic/Resource"
+   }
+  },
+  "BookingConfirmationTopicPolicy1A73B23E": {
+   "Type": "AWS::SNS::TopicPolicy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sns:Publish",
+       "Condition": {
+        "StringEquals": {
+         "aws:SourceAccount": {
+          "Ref": "AWS::AccountId"
+         }
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       },
+       "Resource": {
+        "Ref": "BookingConfirmationTopicAC43D020"
+       },
+       "Sid": "AllowLambdaPublish"
+      },
+      {
+       "Action": "sns:Publish",
+       "Condition": {
+        "StringEquals": {
+         "aws:SourceAccount": {
+          "Ref": "AWS::AccountId"
+         }
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ses.amazonaws.com"
+       },
+       "Resource": {
+        "Ref": "BookingConfirmationTopicAC43D020"
+       },
+       "Sid": "AllowSESPublish"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Topics": [
+     {
+      "Ref": "BookingConfirmationTopicAC43D020"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/BookingConfirmationTopic/Policy/Resource"
+   }
+  },
+  "TravelUpdatesTopic63AD124B": {
+   "Type": "AWS::SNS::Topic",
+   "Properties": {
+    "DisplayName": "Travel AI Travel Updates - dev",
+    "KmsMasterKeyId": {
+     "Fn::GetAtt": [
+      "NotificationEncryptionKey02BEA426",
+      "Arn"
+     ]
+    },
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Notification"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "TopicName": "travel-ai-travel-updates-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/TravelUpdatesTopic/Resource"
+   }
+  },
+  "TravelUpdatesTopicPolicy1B58AD94": {
+   "Type": "AWS::SNS::TopicPolicy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sns:Publish",
+       "Condition": {
+        "StringEquals": {
+         "aws:SourceAccount": {
+          "Ref": "AWS::AccountId"
+         }
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       },
+       "Resource": {
+        "Ref": "TravelUpdatesTopic63AD124B"
+       },
+       "Sid": "AllowLambdaPublish"
+      },
+      {
+       "Action": "sns:Publish",
+       "Condition": {
+        "StringEquals": {
+         "aws:SourceAccount": {
+          "Ref": "AWS::AccountId"
+         }
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ses.amazonaws.com"
+       },
+       "Resource": {
+        "Ref": "TravelUpdatesTopic63AD124B"
+       },
+       "Sid": "AllowSESPublish"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Topics": [
+     {
+      "Ref": "TravelUpdatesTopic63AD124B"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/TravelUpdatesTopic/Policy/Resource"
+   }
+  },
+  "GeneralNotificationsTopic3F0C21AD": {
+   "Type": "AWS::SNS::Topic",
+   "Properties": {
+    "DisplayName": "Travel AI General Notifications - dev",
+    "KmsMasterKeyId": {
+     "Fn::GetAtt": [
+      "NotificationEncryptionKey02BEA426",
+      "Arn"
+     ]
+    },
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Notification"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "TopicName": "travel-ai-general-notifications-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/GeneralNotificationsTopic/Resource"
+   }
+  },
+  "GeneralNotificationsTopicPolicy2F6022B8": {
+   "Type": "AWS::SNS::TopicPolicy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sns:Publish",
+       "Condition": {
+        "StringEquals": {
+         "aws:SourceAccount": {
+          "Ref": "AWS::AccountId"
+         }
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       },
+       "Resource": {
+        "Ref": "GeneralNotificationsTopic3F0C21AD"
+       },
+       "Sid": "AllowLambdaPublish"
+      },
+      {
+       "Action": "sns:Publish",
+       "Condition": {
+        "StringEquals": {
+         "aws:SourceAccount": {
+          "Ref": "AWS::AccountId"
+         }
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ses.amazonaws.com"
+       },
+       "Resource": {
+        "Ref": "GeneralNotificationsTopic3F0C21AD"
+       },
+       "Sid": "AllowSESPublish"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Topics": [
+     {
+      "Ref": "GeneralNotificationsTopic3F0C21AD"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/GeneralNotificationsTopic/Policy/Resource"
+   }
+  },
+  "SESBounceTopicD7910C38": {
+   "Type": "AWS::SNS::Topic",
+   "Properties": {
+    "DisplayName": "Travel AI SES Bounces - dev",
+    "KmsMasterKeyId": {
+     "Fn::GetAtt": [
+      "NotificationEncryptionKey02BEA426",
+      "Arn"
+     ]
+    },
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Notification"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "TopicName": "travel-ai-ses-bounces-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/SESBounceTopic/Resource"
+   }
+  },
+  "SESBounceTopicPolicy40C842EF": {
+   "Type": "AWS::SNS::TopicPolicy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sns:Publish",
+       "Condition": {
+        "StringEquals": {
+         "aws:SourceAccount": {
+          "Ref": "AWS::AccountId"
+         }
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       },
+       "Resource": {
+        "Ref": "SESBounceTopicD7910C38"
+       },
+       "Sid": "AllowLambdaPublish"
+      },
+      {
+       "Action": "sns:Publish",
+       "Condition": {
+        "StringEquals": {
+         "aws:SourceAccount": {
+          "Ref": "AWS::AccountId"
+         }
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ses.amazonaws.com"
+       },
+       "Resource": {
+        "Ref": "SESBounceTopicD7910C38"
+       },
+       "Sid": "AllowSESPublish"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Topics": [
+     {
+      "Ref": "SESBounceTopicD7910C38"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/SESBounceTopic/Policy/Resource"
+   }
+  },
+  "SESComplaintTopicA9D3F1CC": {
+   "Type": "AWS::SNS::Topic",
+   "Properties": {
+    "DisplayName": "Travel AI SES Complaints - dev",
+    "KmsMasterKeyId": {
+     "Fn::GetAtt": [
+      "NotificationEncryptionKey02BEA426",
+      "Arn"
+     ]
+    },
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Notification"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "TopicName": "travel-ai-ses-complaints-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/SESComplaintTopic/Resource"
+   }
+  },
+  "SESComplaintTopicPolicy5E89EBD2": {
+   "Type": "AWS::SNS::TopicPolicy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sns:Publish",
+       "Condition": {
+        "StringEquals": {
+         "aws:SourceAccount": {
+          "Ref": "AWS::AccountId"
+         }
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       },
+       "Resource": {
+        "Ref": "SESComplaintTopicA9D3F1CC"
+       },
+       "Sid": "AllowLambdaPublish"
+      },
+      {
+       "Action": "sns:Publish",
+       "Condition": {
+        "StringEquals": {
+         "aws:SourceAccount": {
+          "Ref": "AWS::AccountId"
+         }
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ses.amazonaws.com"
+       },
+       "Resource": {
+        "Ref": "SESComplaintTopicA9D3F1CC"
+       },
+       "Sid": "AllowSESPublish"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Topics": [
+     {
+      "Ref": "SESComplaintTopicA9D3F1CC"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/SESComplaintTopic/Policy/Resource"
+   }
+  },
+  "SESDeliveryTopic5E2C58E3": {
+   "Type": "AWS::SNS::Topic",
+   "Properties": {
+    "DisplayName": "Travel AI SES Deliveries - dev",
+    "KmsMasterKeyId": {
+     "Fn::GetAtt": [
+      "NotificationEncryptionKey02BEA426",
+      "Arn"
+     ]
+    },
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Notification"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "TopicName": "travel-ai-ses-deliveries-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/SESDeliveryTopic/Resource"
+   }
+  },
+  "SESDeliveryTopicPolicyF76FFB87": {
+   "Type": "AWS::SNS::TopicPolicy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sns:Publish",
+       "Condition": {
+        "StringEquals": {
+         "aws:SourceAccount": {
+          "Ref": "AWS::AccountId"
+         }
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       },
+       "Resource": {
+        "Ref": "SESDeliveryTopic5E2C58E3"
+       },
+       "Sid": "AllowLambdaPublish"
+      },
+      {
+       "Action": "sns:Publish",
+       "Condition": {
+        "StringEquals": {
+         "aws:SourceAccount": {
+          "Ref": "AWS::AccountId"
+         }
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ses.amazonaws.com"
+       },
+       "Resource": {
+        "Ref": "SESDeliveryTopic5E2C58E3"
+       },
+       "Sid": "AllowSESPublish"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Topics": [
+     {
+      "Ref": "SESDeliveryTopic5E2C58E3"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/SESDeliveryTopic/Policy/Resource"
+   }
+  },
+  "PinpointApp": {
+   "Type": "AWS::Pinpoint::App",
+   "Properties": {
+    "Name": "travel-ai-mobile-dev",
+    "Tags": {
+     "Application": "TravelAI",
+     "Component": "Notification",
+     "Stage": "dev"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/PinpointApp"
+   }
+  },
+  "PinpointAPNSChannel": {
+   "Type": "AWS::Pinpoint::APNSChannel",
+   "Properties": {
+    "ApplicationId": {
+     "Ref": "PinpointApp"
+    },
+    "DefaultAuthenticationMethod": "TOKEN",
+    "Enabled": false
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/PinpointAPNSChannel"
+   }
+  },
+  "PinpointGCMChannel": {
+   "Type": "AWS::Pinpoint::GCMChannel",
+   "Properties": {
+    "ApplicationId": {
+     "Ref": "PinpointApp"
+    },
+    "Enabled": false
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/PinpointGCMChannel"
+   }
+  },
+  "PinpointPushFailureAlarm21B63C8A": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmDescription": "Alert when Pinpoint push notification failure rate is high",
+    "AlarmName": "travel-ai-pinpoint-push-failures-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "Dimensions": [
+     {
+      "Name": "ApplicationId",
+      "Value": {
+       "Ref": "PinpointApp"
+      }
+     }
+    ],
+    "EvaluationPeriods": 2,
+    "MetricName": "DirectSendMessagePermanentFailure",
+    "Namespace": "AWS/Pinpoint",
+    "Period": 300,
+    "Statistic": "Sum",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Notification"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 10,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/PinpointPushFailureAlarm/Resource"
+   }
+  },
+  "PinpointPushDeliveryRateAlarm65F88173": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmDescription": "Alert when Pinpoint push notification delivery rate is low",
+    "AlarmName": "travel-ai-pinpoint-delivery-rate-dev",
+    "ComparisonOperator": "LessThanThreshold",
+    "EvaluationPeriods": 2,
+    "Metrics": [
+     {
+      "Expression": "(delivered / (delivered + failed)) * 100",
+      "Id": "expr_1",
+      "ReturnData": true
+     },
+     {
+      "Id": "delivered",
+      "MetricStat": {
+       "Metric": {
+        "Dimensions": [
+         {
+          "Name": "ApplicationId",
+          "Value": {
+           "Ref": "PinpointApp"
+          }
+         }
+        ],
+        "MetricName": "DirectSendMessageSuccess",
+        "Namespace": "AWS/Pinpoint"
+       },
+       "Period": 300,
+       "Stat": "Sum"
+      },
+      "ReturnData": false
+     },
+     {
+      "Id": "failed",
+      "MetricStat": {
+       "Metric": {
+        "Dimensions": [
+         {
+          "Name": "ApplicationId",
+          "Value": {
+           "Ref": "PinpointApp"
+          }
+         }
+        ],
+        "MetricName": "DirectSendMessagePermanentFailure",
+        "Namespace": "AWS/Pinpoint"
+       },
+       "Period": 300,
+       "Stat": "Sum"
+      },
+      "ReturnData": false
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Notification"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 90,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/PinpointPushDeliveryRateAlarm/Resource"
+   }
+  },
+  "BookingConfirmationPushTemplate": {
+   "Type": "AWS::Pinpoint::PushTemplate",
+   "Properties": {
+    "APNS": {
+     "Action": "OPEN_APP",
+     "Body": "Your trip to {{destination}} is confirmed. Booking ID: {{bookingId}}",
+     "Sound": "default",
+     "Title": "Booking Confirmed! ✈️"
+    },
+    "DefaultSubstitutions": "{\"bookingId\":\"N/A\",\"destination\":\"N/A\",\"confirmationCode\":\"N/A\"}",
+    "GCM": {
+     "Action": "OPEN_APP",
+     "Body": "Your trip to {{destination}} is confirmed. Booking ID: {{bookingId}}",
+     "Sound": "default",
+     "Title": "Booking Confirmed! ✈️"
+    },
+    "Tags": {
+     "Component": "Notification",
+     "Stage": "dev"
+    },
+    "TemplateDescription": "Push notification template for booking confirmations",
+    "TemplateName": "travel-ai-booking-confirmation-push-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/BookingConfirmationPushTemplate"
+   }
+  },
+  "TravelAlertPushTemplate": {
+   "Type": "AWS::Pinpoint::PushTemplate",
+   "Properties": {
+    "APNS": {
+     "Action": "OPEN_APP",
+     "Body": "{{message}}",
+     "Sound": "default",
+     "Title": "⚠️ Travel Alert: {{alertType}}"
+    },
+    "DefaultSubstitutions": "{\"alertType\":\"Update\",\"message\":\"N/A\",\"bookingId\":\"N/A\"}",
+    "GCM": {
+     "Action": "OPEN_APP",
+     "Body": "{{message}}",
+     "Sound": "default",
+     "Title": "⚠️ Travel Alert: {{alertType}}"
+    },
+    "Tags": {
+     "Component": "Notification",
+     "Stage": "dev"
+    },
+    "TemplateDescription": "Push notification template for travel alerts",
+    "TemplateName": "travel-ai-travel-alert-push-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/TravelAlertPushTemplate"
+   }
+  },
+  "GeneralNotificationPushTemplate": {
+   "Type": "AWS::Pinpoint::PushTemplate",
+   "Properties": {
+    "APNS": {
+     "Action": "OPEN_APP",
+     "Body": "{{message}}",
+     "Sound": "default",
+     "Title": "{{title}}"
+    },
+    "DefaultSubstitutions": "{\"title\":\"Travel AI\",\"message\":\"N/A\"}",
+    "GCM": {
+     "Action": "OPEN_APP",
+     "Body": "{{message}}",
+     "Sound": "default",
+     "Title": "{{title}}"
+    },
+    "Tags": {
+     "Component": "Notification",
+     "Stage": "dev"
+    },
+    "TemplateDescription": "Push notification template for general notifications",
+    "TemplateName": "travel-ai-general-notification-push-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/GeneralNotificationPushTemplate"
+   }
+  },
+  "BookingConfirmationDLQAlarm906A3DCB": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackCriticalAlertTopic12E789B3Ref"
+     }
+    ],
+    "AlarmDescription": "Alert when booking confirmation notifications fail and land in DLQ",
+    "AlarmName": "travel-ai-booking-confirmation-dlq-dev",
+    "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+    "Dimensions": [
+     {
+      "Name": "QueueName",
+      "Value": {
+       "Fn::GetAtt": [
+        "BookingConfirmationDLQ7948A162",
+        "QueueName"
+       ]
+      }
+     }
+    ],
+    "EvaluationPeriods": 1,
+    "MetricName": "ApproximateNumberOfMessagesVisible",
+    "Namespace": "AWS/SQS",
+    "Period": 300,
+    "Statistic": "Sum",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Notification"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 1,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/BookingConfirmationDLQAlarm/Resource"
+   }
+  },
+  "TravelUpdatesDLQAlarm5402C3C8": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackCriticalAlertTopic12E789B3Ref"
+     }
+    ],
+    "AlarmDescription": "Alert when travel update notifications fail and land in DLQ",
+    "AlarmName": "travel-ai-travel-updates-dlq-dev",
+    "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+    "Dimensions": [
+     {
+      "Name": "QueueName",
+      "Value": {
+       "Fn::GetAtt": [
+        "TravelUpdatesDLQ02699C24",
+        "QueueName"
+       ]
+      }
+     }
+    ],
+    "EvaluationPeriods": 1,
+    "MetricName": "ApproximateNumberOfMessagesVisible",
+    "Namespace": "AWS/SQS",
+    "Period": 300,
+    "Statistic": "Sum",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Notification"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 1,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/TravelUpdatesDLQAlarm/Resource"
+   }
+  },
+  "GeneralNotificationsDLQAlarm43479782": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackCriticalAlertTopic12E789B3Ref"
+     }
+    ],
+    "AlarmDescription": "Alert when general notifications fail and land in DLQ",
+    "AlarmName": "travel-ai-general-notifications-dlq-dev",
+    "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+    "Dimensions": [
+     {
+      "Name": "QueueName",
+      "Value": {
+       "Fn::GetAtt": [
+        "GeneralNotificationsDLQC8D77D30",
+        "QueueName"
+       ]
+      }
+     }
+    ],
+    "EvaluationPeriods": 1,
+    "MetricName": "ApproximateNumberOfMessagesVisible",
+    "Namespace": "AWS/SQS",
+    "Period": 300,
+    "Statistic": "Sum",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Notification"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 1,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/GeneralNotificationsDLQAlarm/Resource"
+   }
+  },
+  "NotificationFailureAlarmFDEEE783": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackCriticalAlertTopic12E789B3Ref"
+     }
+    ],
+    "AlarmDescription": "Alert when notification failure rate is high",
+    "AlarmName": "travel-ai-notification-failures-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "DatapointsToAlarm": 2,
+    "EvaluationPeriods": 2,
+    "Metrics": [
+     {
+      "Expression": "m1 + m2 + m3",
+      "Id": "expr_1",
+      "ReturnData": true
+     },
+     {
+      "Id": "m1",
+      "MetricStat": {
+       "Metric": {
+        "Dimensions": [
+         {
+          "Name": "TopicName",
+          "Value": {
+           "Fn::GetAtt": [
+            "BookingConfirmationTopicAC43D020",
+            "TopicName"
+           ]
+          }
+         }
+        ],
+        "MetricName": "NumberOfNotificationsFailed",
+        "Namespace": "AWS/SNS"
+       },
+       "Period": 300,
+       "Stat": "Sum"
+      },
+      "ReturnData": false
+     },
+     {
+      "Id": "m2",
+      "MetricStat": {
+       "Metric": {
+        "Dimensions": [
+         {
+          "Name": "TopicName",
+          "Value": {
+           "Fn::GetAtt": [
+            "TravelUpdatesTopic63AD124B",
+            "TopicName"
+           ]
+          }
+         }
+        ],
+        "MetricName": "NumberOfNotificationsFailed",
+        "Namespace": "AWS/SNS"
+       },
+       "Period": 300,
+       "Stat": "Sum"
+      },
+      "ReturnData": false
+     },
+     {
+      "Id": "m3",
+      "MetricStat": {
+       "Metric": {
+        "Dimensions": [
+         {
+          "Name": "TopicName",
+          "Value": {
+           "Fn::GetAtt": [
+            "GeneralNotificationsTopic3F0C21AD",
+            "TopicName"
+           ]
+          }
+         }
+        ],
+        "MetricName": "NumberOfNotificationsFailed",
+        "Namespace": "AWS/SNS"
+       },
+       "Period": 300,
+       "Stat": "Sum"
+      },
+      "ReturnData": false
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Notification"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "Threshold": 10,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/NotificationFailureAlarm/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/02Pzw7CIAyHn8U7qzp9AbODB6POP3eDrGZ1DFBAYwjvLmyJ8dJ+v69JoSWUyxnMJvxtC9F0haQrhB1ah83JcdGxNLiErrcQNvhh1U3ltpLEbQ4DRGYfaX7w6DHLAZJUSZ61IZHlCEOttSTx+ckxRmZIGU3KQciLjRn217tT1XKlUOa4rrZ/qfa2PWNvJHfpOSG1b97ciRbCSvJnP/4vQYwZ994Z7yJTukG42+mrXMA8n363RMXTK0c9wnHsX+M/oAQXAQAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "BookingConfirmationTopicArn": {
+   "Description": "SNS Topic ARN for Booking Confirmations",
+   "Value": {
+    "Ref": "BookingConfirmationTopicAC43D020"
+   },
+   "Export": {
+    "Name": "TravelAI-BookingConfirmationTopicArn-dev"
+   }
+  },
+  "BookingConfirmationTopicName": {
+   "Description": "SNS Topic Name for Booking Confirmations",
+   "Value": {
+    "Fn::GetAtt": [
+     "BookingConfirmationTopicAC43D020",
+     "TopicName"
+    ]
+   },
+   "Export": {
+    "Name": "TravelAI-BookingConfirmationTopicName-dev"
+   }
+  },
+  "TravelUpdatesTopicArn": {
+   "Description": "SNS Topic ARN for Travel Updates",
+   "Value": {
+    "Ref": "TravelUpdatesTopic63AD124B"
+   },
+   "Export": {
+    "Name": "TravelAI-TravelUpdatesTopicArn-dev"
+   }
+  },
+  "TravelUpdatesTopicName": {
+   "Description": "SNS Topic Name for Travel Updates",
+   "Value": {
+    "Fn::GetAtt": [
+     "TravelUpdatesTopic63AD124B",
+     "TopicName"
+    ]
+   },
+   "Export": {
+    "Name": "TravelAI-TravelUpdatesTopicName-dev"
+   }
+  },
+  "GeneralNotificationsTopicArn": {
+   "Description": "SNS Topic ARN for General Notifications",
+   "Value": {
+    "Ref": "GeneralNotificationsTopic3F0C21AD"
+   },
+   "Export": {
+    "Name": "TravelAI-GeneralNotificationsTopicArn-dev"
+   }
+  },
+  "GeneralNotificationsTopicName": {
+   "Description": "SNS Topic Name for General Notifications",
+   "Value": {
+    "Fn::GetAtt": [
+     "GeneralNotificationsTopic3F0C21AD",
+     "TopicName"
+    ]
+   },
+   "Export": {
+    "Name": "TravelAI-GeneralNotificationsTopicName-dev"
+   }
+  },
+  "NotificationEncryptionKeyArn": {
+   "Description": "KMS Key ARN for Notification Encryption",
+   "Value": {
+    "Fn::GetAtt": [
+     "NotificationEncryptionKey02BEA426",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "TravelAI-NotificationEncryptionKeyArn-dev"
+   }
+  },
+  "NotificationEncryptionKeyId": {
+   "Description": "KMS Key ID for Notification Encryption",
+   "Value": {
+    "Ref": "NotificationEncryptionKey02BEA426"
+   },
+   "Export": {
+    "Name": "TravelAI-NotificationEncryptionKeyId-dev"
+   }
+  },
+  "BookingConfirmationDLQUrl": {
+   "Description": "SQS DLQ URL for Booking Confirmation failures",
+   "Value": {
+    "Ref": "BookingConfirmationDLQ7948A162"
+   },
+   "Export": {
+    "Name": "TravelAI-BookingConfirmationDLQUrl-dev"
+   }
+  },
+  "TravelUpdatesDLQUrl": {
+   "Description": "SQS DLQ URL for Travel Updates failures",
+   "Value": {
+    "Ref": "TravelUpdatesDLQ02699C24"
+   },
+   "Export": {
+    "Name": "TravelAI-TravelUpdatesDLQUrl-dev"
+   }
+  },
+  "GeneralNotificationsDLQUrl": {
+   "Description": "SQS DLQ URL for General Notifications failures",
+   "Value": {
+    "Ref": "GeneralNotificationsDLQC8D77D30"
+   },
+   "Export": {
+    "Name": "TravelAI-GeneralNotificationsDLQUrl-dev"
+   }
+  },
+  "SESBounceTopicArn": {
+   "Description": "SNS Topic ARN for SES Bounce Events",
+   "Value": {
+    "Ref": "SESBounceTopicD7910C38"
+   },
+   "Export": {
+    "Name": "TravelAI-SESBounceTopicArn-dev"
+   }
+  },
+  "SESComplaintTopicArn": {
+   "Description": "SNS Topic ARN for SES Complaint Events",
+   "Value": {
+    "Ref": "SESComplaintTopicA9D3F1CC"
+   },
+   "Export": {
+    "Name": "TravelAI-SESComplaintTopicArn-dev"
+   }
+  },
+  "SESDeliveryTopicArn": {
+   "Description": "SNS Topic ARN for SES Delivery Events",
+   "Value": {
+    "Ref": "SESDeliveryTopic5E2C58E3"
+   },
+   "Export": {
+    "Name": "TravelAI-SESDeliveryTopicArn-dev"
+   }
+  },
+  "PinpointAppId": {
+   "Description": "Pinpoint Application ID for Push Notifications",
+   "Value": {
+    "Ref": "PinpointApp"
+   },
+   "Export": {
+    "Name": "TravelAI-PinpointAppId-dev"
+   }
+  },
+  "PinpointAppArn": {
+   "Description": "Pinpoint Application ARN",
+   "Value": {
+    "Fn::GetAtt": [
+     "PinpointApp",
+     "Arn"
+    ]
+   },
+   "Export": {
+    "Name": "TravelAI-PinpointAppArn-dev"
+   }
+  }
+ },
+ "Parameters": {
+  "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackCriticalAlertTopic12E789B3Ref": {
+   "Type": "String"
+  }
+ }
+}

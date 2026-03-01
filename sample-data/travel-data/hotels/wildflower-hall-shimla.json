@@ -1,0 +1,21 @@
+{
+  "DocumentId": "hotel-wildflower-hall-shimla-001",
+  "Title": "Wildflower Hall Shimla - Luxury Mountain Resort in the Himalayas",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Wildflower Hall, an Oberoi property, is a luxury mountain resort located 8,250 feet above sea level in the Himalayas, 13 km from Shimla. Built on the site of Lord Kitchener's former residence, this elegant property offers 85 rooms and suites with breathtaking views of snow-capped Himalayan peaks and cedar forests. The resort features colonial-style architecture with modern luxury amenities. Rooms have fireplaces, heated floors, and large windows framing mountain vistas. The Oberoi Spa is one of India's highest altitude spas, offering treatments with Himalayan herbs. The heated indoor pool with mountain views is spectacular. Dining options include The Restaurant (international cuisine) and The Cavalry Bar. Activities include nature walks, mountain biking, horse riding, and visits to nearby Shimla attractions. In winter, the property transforms into a snow wonderland. The resort offers a peaceful retreat from city life with fresh mountain air and serene surroundings. The service maintains Oberoi's legendary standards. Perfect for couples seeking romantic mountain getaways, families, wellness seekers, and those wanting luxury in nature.",
+  "Attributes": {
+    "_category": "hotel",
+    "_source_uri": "https://www.oberoihotels.com",
+    "category": "hotel",
+    "location": "Shimla, Himachal Pradesh",
+    "state": "Himachal Pradesh",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "luxury",
+    "region": "North India",
+    "hotel_type": "luxury,resort,mountain,heritage",
+    "amenities": "spa,heated-pool,restaurants,activities,wifi,gym,fireplace",
+    "nearby_attractions": "Shimla,Mall Road,Jakhu Temple,Kufri"
+  }
+}

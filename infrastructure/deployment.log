@@ -1,0 +1,116 @@
+[0;34m[INFO][0m === Infrastructure Deployment Script ===
+[0;34m[INFO][0m Environment: dev
+[0;34m[INFO][0m Region: us-east-1
+
+[0;34m[INFO][0m Running environment validation...
+
+==========================================
+Environment Configuration Validation
+==========================================
+
+[0;34m[INFO][0m Environment: dev
+[0;34m[INFO][0m Project Root: /Users/nverma3/AwsAIHack
+[0;34m[INFO][0m Config Directory: /Users/nverma3/AwsAIHack/infrastructure/config
+
+
+==========================================
+Validating Environment Name
+==========================================
+
+[0;32m[SUCCESS][0m Environment name is valid: dev
+
+==========================================
+Validating Required Environment Variables
+==========================================
+
+[0;32m[SUCCESS][0m ✓ AWS_REGION is set
+[1;33m[WARNING][0m Optional environment variable not set: AWS_ACCOUNT_ID
+[1;33m[WARNING][0m Optional environment variable not set: AWS_ACCESS_KEY_ID
+[1;33m[WARNING][0m Optional environment variable not set: AWS_SECRET_ACCESS_KEY
+[0;32m[SUCCESS][0m All required environment variables are set
+
+==========================================
+Validating Configuration File
+==========================================
+
+[0;32m[SUCCESS][0m Configuration file exists: /Users/nverma3/AwsAIHack/infrastructure/config/dev.json
+[0;32m[SUCCESS][0m Configuration file has valid JSON syntax
+[0;32m[SUCCESS][0m All required configuration fields are present
+[0;32m[SUCCESS][0m Environment name matches configuration
+
+==========================================
+Validating AWS Credentials
+==========================================
+
+[0;32m[SUCCESS][0m AWS CLI is installed
+[0;32m[SUCCESS][0m AWS credentials are valid
+[0;34m[INFO][0m Account ID: 956414396615
+[0;34m[INFO][0m User/Role: arn:aws:iam::956414396615:user/adminai
+[0;32m[SUCCESS][0m AWS account ID matches configuration
+
+==========================================
+Validating AWS Region
+==========================================
+
+[0;34m[INFO][0m Expected region from config: us-east-1
+[0;32m[SUCCESS][0m AWS region is valid: us-east-1
+
+==========================================
+Validating Resource Naming Conventions
+==========================================
+
+[0;32m[SUCCESS][0m Resource prefix is valid: travelai-dev
+
+==========================================
+Validating Production-Specific Requirements
+==========================================
+
+[0;34m[INFO][0m Skipping production-specific checks (environment: dev)
+
+==========================================
+Validating CDK Bootstrap
+==========================================
+
+[0;32m[SUCCESS][0m CDK bootstrap stack exists in us-east-1
+[0;34m[INFO][0m Bootstrap version: 30
+
+==========================================
+Validation Summary
+==========================================
+
+[0;32m[SUCCESS][0m ✅ All validations passed!
+[0;32m[SUCCESS][0m Environment 'dev' is ready for deployment
+
+[0;34m[INFO][0m Checking environment configuration...
+[0;32m[SUCCESS][0m Environment configuration validated
+[0;34m[INFO][0m Verifying AWS credentials...
+[0;32m[SUCCESS][0m AWS credentials verified
+[0;34m[INFO][0m Account ID: 956414396615
+[0;34m[INFO][0m User/Role: arn:aws:iam::956414396615:user/adminai
+[0;34m[INFO][0m Checking CDK bootstrap status...
+[0;32m[SUCCESS][0m CDK bootstrap stack found
+[0;34m[INFO][0m Validating CloudFormation templates...
+[WARNING] aws-cdk-lib.aws_dynamodb.TableBase#metricSystemErrors is deprecated.
+  use `metricSystemErrorsForOperations`.
+  This API will be removed in the next major release.
+[WARNING] aws-cdk-lib.aws_dynamodb.TableBase#metricSystemErrors is deprecated.
+  use `metricSystemErrorsForOperations`.
+  This API will be removed in the next major release.
+[WARNING] aws-cdk-lib.aws_dynamodb.TableBase#metricSystemErrors is deprecated.
+  use `metricSystemErrorsForOperations`.
+  This API will be removed in the next major release.
+[WARNING] aws-cdk-lib.aws_dynamodb.TableBase#metricSystemErrors is deprecated.
+  use `metricSystemErrorsForOperations`.
+  This API will be removed in the next major release.
+[WARNING] aws-cdk-lib.aws_dynamodb.TableBase#metricSystemErrors is deprecated.
+  use `metricSystemErrorsForOperations`.
+  This API will be removed in the next major release.
+[WARNING] aws-cdk-lib.aws_dynamodb.TableBase#metricSystemErrors is deprecated.
+  use `metricSystemErrorsForOperations`.
+  This API will be removed in the next major release.
+[Warning at /TravelAIStack-dev/NotificationStack/PinpointPushDeliveryRateAlarm] Periods of metrics in 'usingMetrics' for Math expression '(delivered / (delivered + failed)) * 100' have been overridden to 300 seconds. [ack: CloudWatch:Math:MetricsPeriodsOverridden]
+30 feature flags are not configured. Run 'cdk flags --unstable=flags' to learn more.
+[0;34m[INFO][0m Validating TravelAIStackdevAmplifyStack85D837AC.nested.template.json...
+[0;32m[SUCCESS][0m TravelAIStackdevAmplifyStack85D837AC.nested.template.json is valid
+[0;34m[INFO][0m Validating TravelAIStackdevMonitoringStack1354CFEF.nested.template.json...
+[0;31m[ERROR][0m TravelAIStackdevMonitoringStack1354CFEF.nested.template.json validation failed

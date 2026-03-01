@@ -1,0 +1,132 @@
+{
+  "environment": "production",
+  "awsAccount": "auto",
+  "awsRegion": "us-east-1",
+  "resourcePrefix": "travelai-prod",
+  "resourceSuffix": "",
+  "domainName": "travelai.com",
+  "apiDomainName": "api.travelai.com",
+  
+  "lambda": {
+    "defaultMemory": 1024,
+    "defaultTimeout": 60,
+    "architecture": "arm64",
+    "runtime": "nodejs18.x",
+    "reservedConcurrency": 100,
+    "provisionedConcurrency": 5
+  },
+  
+  "dynamodb": {
+    "billingMode": "PAY_PER_REQUEST",
+    "pointInTimeRecovery": true,
+    "deletionProtection": true,
+    "streamEnabled": true
+  },
+  
+  "apiGateway": {
+    "throttling": {
+      "rateLimit": 1000,
+      "burstLimit": 2000
+    },
+    "caching": {
+      "enabled": true,
+      "ttl": 300,
+      "cacheSize": "1.6"
+    },
+    "logging": {
+      "level": "ERROR",
+      "dataTrace": false,
+      "metricsEnabled": true
+    }
+  },
+  
+  "monitoring": {
+    "enableDetailedMetrics": true,
+    "enableXRayTracing": true,
+    "logRetentionDays": 90,
+    "alarmActions": ["arn:aws:sns:us-east-1:ACCOUNT_ID:production-alerts"],
+    "dashboardEnabled": true
+  },
+  
+  "alertEmail": "ops-team@example.com",
+  
+  "security": {
+    "enableWAF": true,
+    "enableGuardDuty": true,
+    "enableCloudTrail": true,
+    "corsAllowedOrigins": ["https://travelai.com", "https://www.travelai.com", "https://main.d3a7dj9cijupcv.amplifyapp.com"],
+    "corsAllowedMethods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    "corsAllowedHeaders": [
+      "Content-Type",
+      "Authorization",
+      "X-Amz-Date",
+      "X-Api-Key",
+      "X-Amz-Security-Token",
+      "X-Request-Id",
+      "Cache-Control",
+      "Pragma",
+      "Expires",
+      "If-Modified-Since",
+      "If-None-Match",
+      "Accept",
+      "Accept-Language",
+      "Accept-Encoding",
+      "User-Agent",
+      "Referer",
+      "Origin"
+    ]
+  },
+  
+  "cognito": {
+    "passwordPolicy": {
+      "minLength": 12,
+      "requireLowercase": true,
+      "requireUppercase": true,
+      "requireNumbers": true,
+      "requireSymbols": true
+    },
+    "mfaConfiguration": "REQUIRED",
+    "emailVerificationRequired": true,
+    "selfSignUpEnabled": true
+  },
+  
+  "s3": {
+    "versioning": true,
+    "lifecycleRules": [
+      {
+        "id": "DeleteOldLogs",
+        "prefix": "logs/",
+        "expirationDays": 90
+      },
+      {
+        "id": "TransitionOldBackups",
+        "prefix": "backups/",
+        "transitionDays": 30,
+        "transitionStorageClass": "GLACIER",
+        "expirationDays": 365
+      }
+    ]
+  },
+  
+  "costOptimization": {
+    "enableAutoScaling": true,
+    "enableScheduledScaling": true,
+    "enableSpotInstances": false
+  },
+  
+  "backup": {
+    "enabled": true,
+    "retentionDays": 30,
+    "schedule": "cron(0 2 * * ? *)"
+  },
+  
+  "tags": {
+    "Environment": "production",
+    "Project": "TravelAI",
+    "ManagedBy": "CDK",
+    "CostCenter": "Production",
+    "Owner": "PlatformTeam",
+    "Compliance": "Required",
+    "DataClassification": "Confidential"
+  }
+}

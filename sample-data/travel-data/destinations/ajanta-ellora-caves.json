@@ -1,0 +1,24 @@
+{
+  "DocumentId": "dest-ajanta-ellora-caves-001",
+  "Title": "Ajanta and Ellora Caves - Ancient Rock-Cut Masterpieces",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "The Ajanta and Ellora Caves are two separate UNESCO World Heritage Sites near Aurangabad, Maharashtra, representing the pinnacle of ancient Indian rock-cut architecture and art. The Ajanta Caves, dating from 2nd century BCE to 6th century CE, comprise 30 Buddhist cave monuments carved into a horseshoe-shaped cliff. These caves feature exquisite murals and frescoes depicting the life of Buddha, Jataka tales, and celestial beings. The paintings, created with natural pigments, have survived for over 2,000 years and showcase advanced artistic techniques. Cave 1, 2, 16, and 17 contain the most impressive paintings. The caves were abandoned and rediscovered by British soldiers in 1819. The Ellora Caves, 100 km away, represent the epitome of religious harmony with 34 caves (12 Buddhist, 17 Hindu, 5 Jain) carved between 600-1000 CE. The magnificent Kailasa Temple (Cave 16) is the world's largest monolithic structure, carved top-down from a single rock, representing Mount Kailash. It took 100 years and removed 200,000 tons of rock. The intricate sculptures depict gods, goddesses, mythological scenes, and daily life. Visit both sites in 2-3 days. Best visited from October to March. Aurangabad serves as the base with good connectivity. Perfect for history enthusiasts, art lovers, archaeology buffs, and spiritual seekers.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://www.maharashtratourism.gov.in",
+    "category": "destination",
+    "location": "Aurangabad, Maharashtra",
+    "state": "Maharashtra",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "budget",
+    "region": "West India",
+    "best_season": "winter",
+    "activities": "sightseeing,photography,heritage,archaeology,art,cultural",
+    "travel_style": "heritage,cultural,art,history,spiritual",
+    "duration_days": "2-3",
+    "highlights": "Ajanta Paintings,Kailasa Temple,Buddhist Caves,Hindu Caves,Jain Caves,Ancient Frescoes",
+    "unesco_site": "yes"
+  }
+}

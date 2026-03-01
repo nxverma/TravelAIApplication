@@ -1,0 +1,21 @@
+{
+  "DocumentId": "cuisine-rishikesh-uttarakhand",
+  "Title": "Local Cuisine Guide - Rishikesh, Uttarakhand",
+  "ContentType": "text/plain",
+  "Content": "Enjoy the sattvic vegetarian cuisine of Rishikesh, the yoga capital of the world. Rishikesh is a strictly vegetarian and alcohol-free city, offering pure sattvic food that aligns with yogic principles. The cuisine includes Garhwali dishes like aloo ke gutke, kafuli, and jhangora kheer. The city has numerous cafes serving healthy, organic, and international vegetarian cuisine catering to yoga practitioners and travelers. Israeli, Italian, and continental food is widely available. The Ganges-side cafes offer peaceful dining with river views. Traditional Uttarakhandi thalis are available in local restaurants. The food is generally light, fresh, and made with minimal spices to support yoga and meditation practices.",
+  "Attributes": {
+    "_category": "cuisine",
+    "_source_uri": "https://travel-ai.com/cuisine/rishikesh",
+    "destination": "Rishikesh",
+    "state": "Uttarakhand",
+    "cuisine_type": "Sattvic Vegetarian, Garhwali, International Vegetarian",
+    "signature_dishes": "Aloo ke Gutke, Kafuli, Jhangora Kheer, Bal Mithai, Singal, Chainsoo",
+    "famous_restaurants": "Chotiwala, Little Buddha Cafe, Beatles Cafe, Bistro Nirvana, Ganga Beach Restaurant",
+    "street_food_areas": "Ram Jhula Market, Laxman Jhula Market, Triveni Ghat",
+    "dietary_options": "Vegetarian, Vegan, Organic, Gluten-free options",
+    "price_range": "₹100-1000 per person",
+    "best_time_to_visit": "September to November, February to May",
+    "food_tours_available": "Limited",
+    "popular_sweet_shops": "Chotiwala, Madras Cafe"
+  }
+}

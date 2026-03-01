@@ -1,0 +1,22 @@
+{
+  "DocumentId": "dest-paris-france-001",
+  "Title": "Paris, France - The City of Light",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Paris, the capital of France, is one of the world's most iconic and romantic destinations. Known as the City of Light, Paris offers an unparalleled blend of art, culture, history, and gastronomy. The city is home to world-famous landmarks including the Eiffel Tower, a 330-meter iron lattice tower that has become the symbol of France. The Louvre Museum houses over 35,000 works of art including the Mona Lisa and Venus de Milo. Notre-Dame Cathedral, despite recent restoration, remains a masterpiece of Gothic architecture. The Champs-Élysées, one of the world's most famous avenues, stretches from Place de la Concorde to the Arc de Triomphe. Montmartre, with its bohemian atmosphere and the stunning Sacré-Cœur Basilica, offers panoramic views of the city. The Latin Quarter is perfect for experiencing Parisian café culture and exploring historic bookshops. Paris is also a culinary paradise, offering everything from Michelin-starred restaurants to charming bistros and patisseries. The city's efficient Metro system makes it easy to explore different neighborhoods, each with its own unique character. Best time to visit is spring (April-June) or fall (September-November) when the weather is pleasant and crowds are smaller. Paris is perfect for romantic getaways, art lovers, history enthusiasts, and food connoisseurs.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://www.parisinfo.com",
+    "category": "destination",
+    "location": "Paris, France",
+    "country": "France",
+    "continent": "Europe",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "Western Europe",
+    "best_season": "spring,fall",
+    "activities": "sightseeing,museums,dining,shopping,photography",
+    "travel_style": "romantic,cultural,luxury,family",
+    "duration_days": "4-7",
+    "highlights": "Eiffel Tower,Louvre Museum,Notre-Dame,Champs-Élysées,Montmartre"
+  }
+}

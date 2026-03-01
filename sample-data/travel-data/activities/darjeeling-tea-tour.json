@@ -1,0 +1,25 @@
+{
+  "DocumentId": "activity-darjeeling-tea-tour-001",
+  "Title": "Darjeeling Tea Garden Tour and Tasting Experience",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Discover the world-famous Darjeeling tea on this immersive tour of a working tea estate. Visit Happy Valley Tea Estate or similar plantation set among misty hills with stunning Himalayan views. Learn about tea cultivation, plucking techniques (two leaves and a bud), and the difference between first flush, second flush, and autumn flush teas. Tour the factory to see the complete tea-making process from withering, rolling, oxidation, to drying and sorting. Watch skilled workers operate vintage machinery. Participate in a professional tea tasting session, learning to identify flavors, aromas, and quality grades. Sample multiple varieties including white, green, oolong, and black teas. Purchase premium teas directly from the estate. The tour includes walks through scenic tea gardens with photo opportunities. Duration: 2-3 hours. Includes estate entry, factory tour, tea tasting, and guide. Best from March to November. Perfect for tea enthusiasts, photographers, and nature lovers.",
+  "Attributes": {
+    "_category": "activity",
+    "_source_uri": "https://www.wbtourism.gov.in",
+    "category": "activity",
+    "location": "Darjeeling, West Bengal",
+    "state": "West Bengal",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "budget",
+    "region": "East India",
+    "activity_type": "tea-tasting,plantation-tour,cultural,educational,scenic",
+    "duration": "2-3 hours",
+    "best_time": "morning,afternoon",
+    "difficulty": "easy",
+    "group_size": "small-group",
+    "includes": "estate-entry,factory-tour,tea-tasting,guide",
+    "destination": "Darjeeling"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "DocumentId": "dest-kerala-backwaters-001",
+  "Title": "Kerala - God's Own Country",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Kerala, located in South India, is known as God's Own Country for its lush greenery, serene backwaters, pristine beaches, and rich cultural heritage. The Kerala backwaters, a network of interconnected canals, rivers, and lakes, offer a unique experience. Alleppey (Alappuzha) is the hub for houseboat cruises where you can stay overnight on traditional kettuvallams floating through palm-fringed waterways. Kumarakom on Vembanad Lake is another popular backwater destination with bird sanctuaries. Munnar, a hill station at 1,600 meters, is famous for tea plantations, misty mountains, and Eravikulam National Park home to the endangered Nilgiri Tahr. Thekkady offers wildlife experiences at Periyar National Park with elephant sightings and spice plantations. Kovalam and Varkala beaches provide beautiful coastal experiences with Ayurvedic spa treatments. Experience Kathakali dance performances, traditional martial art Kalaripayattu, and temple festivals. Kerala cuisine features coconut-based curries, appam with stew, puttu, fish moilee, and sadya (traditional feast on banana leaf). Ayurvedic treatments and wellness retreats are major attractions. The state has high literacy rates and excellent healthcare. September to March is the best time to visit. Kerala is perfect for nature lovers, wellness seekers, honeymooners, and cultural enthusiasts.",
+  "Attributes": {
+    "_category": "destination",
+    "_source_uri": "https://www.keralatourism.org",
+    "category": "destination",
+    "location": "Kerala",
+    "state": "Kerala",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "South India",
+    "best_season": "winter",
+    "activities": "backwaters,houseboat,ayurveda,wildlife,beach",
+    "travel_style": "nature,wellness,romantic,family,cultural",
+    "duration_days": "5-7",
+    "highlights": "Alleppey Backwaters,Munnar Tea Gardens,Periyar Wildlife,Kovalam Beach,Fort Kochi"
+  }
+}

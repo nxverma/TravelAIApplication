@@ -1,0 +1,25 @@
+{
+  "DocumentId": "activity-ranthambore-safari-001",
+  "Title": "Ranthambore Tiger Safari - Jeep Safari in National Park",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Experience the thrill of spotting Bengal tigers in their natural habitat on a jeep safari in Ranthambore National Park, one of India's premier tiger reserves. The park is home to over 70 tigers with high sighting success rates, especially in zones 1-5. Each safari lasts 3-3.5 hours with morning (6:30 AM) and afternoon (2:30 PM) options. Travel in a 6-seater open jeep with an expert naturalist guide who tracks tiger movements and explains wildlife behavior. Besides tigers, spot leopards, sloth bears, sambar deer, spotted deer, nilgai, wild boars, crocodiles, and over 300 bird species. The park's landscape includes ancient Ranthambore Fort, lakes (Padam Talao, Raj Bagh), and diverse terrain from dry deciduous forests to grasslands. The naturalist shares insights on conservation efforts and tiger ecology. Includes jeep safari, naturalist guide, park entry fees, and hotel pickup. Advance booking essential as permits are limited. Best season: October to April, with peak tiger sightings March-May. Bring binoculars, camera with telephoto lens, and wear neutral colors. Perfect for wildlife enthusiasts and photographers.",
+  "Attributes": {
+    "_category": "activity",
+    "_source_uri": "https://www.tourism.rajasthan.gov.in",
+    "category": "activity",
+    "location": "Ranthambore, Rajasthan",
+    "state": "Rajasthan",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "moderate",
+    "region": "North India",
+    "activity_type": "wildlife-safari,tiger-spotting,photography,nature",
+    "duration": "3-3.5 hours",
+    "best_time": "morning,afternoon",
+    "difficulty": "easy",
+    "group_size": "small-group",
+    "includes": "jeep,naturalist-guide,park-fees,hotel-pickup",
+    "destination": "Ranthambore"
+  }
+}

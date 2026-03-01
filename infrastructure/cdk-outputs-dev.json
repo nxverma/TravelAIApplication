@@ -1,0 +1,72 @@
+[
+    {
+        "OutputKey": "CommonUtilsLayerArn",
+        "OutputValue": "arn:aws:lambda:us-east-1:956414396615:layer:travel-ai-common-utils-dev:4",
+        "Description": "ARN of the Common Utils Lambda Layer",
+        "ExportName": "TravelAI-CommonUtilsLayerArn-dev"
+    },
+    {
+        "OutputKey": "ApiStackTravelAiApiEndpointC0296F00",
+        "OutputValue": "https://d2co9ulsol.execute-api.us-east-1.amazonaws.com/dev/"
+    },
+    {
+        "OutputKey": "ExternalApiClientsLayerArn",
+        "OutputValue": "arn:aws:lambda:us-east-1:956414396615:layer:travel-ai-external-api-clients-dev:4",
+        "Description": "ARN of the External API Clients Lambda Layer",
+        "ExportName": "TravelAI-ExternalApiClientsLayerArn-dev"
+    },
+    {
+        "OutputKey": "BedrockModels",
+        "OutputValue": "anthropic.claude-3-sonnet-20240229-v1:0,anthropic.claude-3-haiku-20240307-v1:0,amazon.titan-embed-text-v1,amazon.titan-text-express-v1",
+        "Description": "Comma-separated list of Bedrock model IDs",
+        "ExportName": "TravelAI-BedrockModels-dev"
+    },
+    {
+        "OutputKey": "ApiUrl",
+        "OutputValue": "https://d2co9ulsol.execute-api.us-east-1.amazonaws.com/dev/",
+        "Description": "API Gateway REST API URL",
+        "ExportName": "TravelAI-ApiUrl-dev"
+    },
+    {
+        "OutputKey": "ApiAuthorizerId",
+        "OutputValue": "pyrnfe",
+        "Description": "API Gateway Cognito Authorizer ID",
+        "ExportName": "TravelAI-ApiAuthorizerId-dev"
+    },
+    {
+        "OutputKey": "KendraIndexId",
+        "OutputValue": "98ee59c0-282e-4cd3-bd74-7f54c78979a6",
+        "Description": "Amazon Kendra Index ID",
+        "ExportName": "TravelAI-KendraIndexId-dev"
+    },
+    {
+        "OutputKey": "ApiRootResourceId",
+        "OutputValue": "zm1dm7pnih",
+        "Description": "API Gateway Root Resource ID",
+        "ExportName": "TravelAI-ApiRootResourceId-dev"
+    },
+    {
+        "OutputKey": "BedrockRegion",
+        "OutputValue": "us-east-1",
+        "Description": "AWS Region for Bedrock API calls",
+        "ExportName": "TravelAI-BedrockRegion-dev"
+    },
+    {
+        "OutputKey": "KendraDataSourceBucketName",
+        "OutputValue": "travel-ai-kendra-data-dev",
+        "Description": "S3 bucket for Kendra data source",
+        "ExportName": "TravelAI-KendraDataSourceBucket-dev"
+    },
+    {
+        "OutputKey": "ApiId",
+        "OutputValue": "d2co9ulsol",
+        "Description": "API Gateway REST API ID",
+        "ExportName": "TravelAI-ApiId-dev"
+    },
+    {
+        "OutputKey": "AwsSdkClientsLayerArn",
+        "OutputValue": "arn:aws:lambda:us-east-1:956414396615:layer:travel-ai-aws-sdk-clients-dev:4",
+        "Description": "ARN of the AWS SDK Clients Lambda Layer",
+        "ExportName": "TravelAI-AwsSdkClientsLayerArn-dev"
+    }
+]

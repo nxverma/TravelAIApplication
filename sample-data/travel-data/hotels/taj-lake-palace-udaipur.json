@@ -1,0 +1,21 @@
+{
+  "DocumentId": "hotel-taj-lake-palace-udaipur-001",
+  "Title": "Taj Lake Palace Udaipur - Floating Palace Hotel on Lake Pichola",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "The Taj Lake Palace is one of the world's most romantic hotels, appearing to float like a white marble dream on Lake Pichola. Built in 1746 as a royal summer palace, this 18th-century architectural marvel has been transformed into a luxury hotel with 66 rooms and 17 suites. The palace is accessible only by boat, adding to its exclusivity and charm. Every room offers stunning lake and city views with traditional Rajasthani décor, silk fabrics, and modern amenities. The hotel features multiple dining venues including Neel Kamal (Indian cuisine), Bhairo (rooftop restaurant), and romantic private dining on lily pond platforms or boats. The Jiva Spa offers rejuvenating treatments in a serene setting. The palace has been featured in James Bond's Octopussy and numerous travel shows. Guests can enjoy boat rides, cultural performances, and sunset cocktails. The courtyards feature fountains, gardens, and stunning architecture. The service is impeccable with butlers attending to every need. Perfect for honeymooners, couples celebrating special occasions, and luxury travelers seeking an unforgettable palace experience.",
+  "Attributes": {
+    "_category": "hotel",
+    "_source_uri": "https://www.tajhotels.com",
+    "category": "hotel",
+    "location": "Udaipur, Rajasthan",
+    "state": "Rajasthan",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "luxury",
+    "region": "North India",
+    "hotel_type": "heritage,luxury,romantic,palace",
+    "amenities": "spa,restaurants,boat-service,cultural-shows,wifi,butler-service",
+    "nearby_attractions": "Lake Pichola,City Palace,Jag Mandir"
+  }
+}

@@ -1,0 +1,2661 @@
+{
+ "Description": "Travel AI Application Infrastructure - dev environment",
+ "Resources": {
+  "NetworkStackNestedStackNetworkStackNestedStackResource551D4040": {
+   "Type": "AWS::CloudFormation::Stack",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Network"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "TemplateURL": {
+     "Fn::Join": [
+      "",
+      [
+       "https://s3.us-east-1.",
+       {
+        "Ref": "AWS::URLSuffix"
+       },
+       "/cdk-hnb659fds-assets-956414396615-us-east-1/28b3d786984df362d84874d65f85f6eed5eca0d626a5e661bde0dd2d8bbb9312.json"
+      ]
+     ]
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NetworkStack.NestedStack/NetworkStack.NestedStackResource",
+    "aws:asset:path": "TravelAIStackdevNetworkStack62F890C3.nested.template.json",
+    "aws:asset:property": "TemplateURL"
+   }
+  },
+  "AuthStackNestedStackAuthStackNestedStackResourceC3CF3BFE": {
+   "Type": "AWS::CloudFormation::Stack",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Auth"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "TemplateURL": {
+     "Fn::Join": [
+      "",
+      [
+       "https://s3.us-east-1.",
+       {
+        "Ref": "AWS::URLSuffix"
+       },
+       "/cdk-hnb659fds-assets-956414396615-us-east-1/4d42c7374d3b8efbafead369b049ede7867d35c00640cc6ae9b22ee2306c38c7.json"
+      ]
+     ]
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/AuthStack.NestedStack/AuthStack.NestedStackResource",
+    "aws:asset:path": "TravelAIStackdevAuthStack2854F660.nested.template.json",
+    "aws:asset:property": "TemplateURL"
+   }
+  },
+  "DataStackNestedStackDataStackNestedStackResource8D986F6F": {
+   "Type": "AWS::CloudFormation::Stack",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Data"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "TemplateURL": {
+     "Fn::Join": [
+      "",
+      [
+       "https://s3.us-east-1.",
+       {
+        "Ref": "AWS::URLSuffix"
+       },
+       "/cdk-hnb659fds-assets-956414396615-us-east-1/167cc6df548d0e59b6f241740e761875e8e21ff574a7e3be640068407a0c36f8.json"
+      ]
+     ]
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/DataStack.NestedStack/DataStack.NestedStackResource",
+    "aws:asset:path": "TravelAIStackdevDataStackDB9AFB5A.nested.template.json",
+    "aws:asset:property": "TemplateURL"
+   }
+  },
+  "SecretsStackNestedStackSecretsStackNestedStackResource815F4FC8": {
+   "Type": "AWS::CloudFormation::Stack",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Secrets"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "TemplateURL": {
+     "Fn::Join": [
+      "",
+      [
+       "https://s3.us-east-1.",
+       {
+        "Ref": "AWS::URLSuffix"
+       },
+       "/cdk-hnb659fds-assets-956414396615-us-east-1/4a2fee0f09b8a47c403f4a5afca1bbafec050deab2095a9b4bc99985a97645e8.json"
+      ]
+     ]
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/SecretsStack.NestedStack/SecretsStack.NestedStackResource",
+    "aws:asset:path": "TravelAIStackdevSecretsStack3E5DE74A.nested.template.json",
+    "aws:asset:property": "TemplateURL"
+   }
+  },
+  "MonitoringStackNestedStackMonitoringStackNestedStackResourceC34BBBCF": {
+   "Type": "AWS::CloudFormation::Stack",
+   "Properties": {
+    "Parameters": {
+     "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackUsersTable38E275A8Ref": {
+      "Fn::GetAtt": [
+       "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+       "Outputs.TravelAIStackdevDataStackUsersTable38E275A8Ref"
+      ]
+     },
+     "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackBookingsTable5CFBA1B3Ref": {
+      "Fn::GetAtt": [
+       "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+       "Outputs.TravelAIStackdevDataStackBookingsTable5CFBA1B3Ref"
+      ]
+     },
+     "referencetoTravelAIStackdevDataStackNestedStackDataStackNestedStackResource606F1774OutputsTravelAIStackdevDataStackTravelDataTable2366BB89Ref": {
+      "Fn::GetAtt": [
+       "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+       "Outputs.TravelAIStackdevDataStackTravelDataTable2366BB89Ref"
+      ]
+     }
+    },
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Monitoring"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "TemplateURL": {
+     "Fn::Join": [
+      "",
+      [
+       "https://s3.us-east-1.",
+       {
+        "Ref": "AWS::URLSuffix"
+       },
+       "/cdk-hnb659fds-assets-956414396615-us-east-1/1ecf74e194bd461953817ea9721894c7c1a8e3bebd66abb1c00f4c28dec3d72a.json"
+      ]
+     ]
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/MonitoringStack.NestedStack/MonitoringStack.NestedStackResource",
+    "aws:asset:path": "TravelAIStackdevMonitoringStack1354CFEF.nested.template.json",
+    "aws:asset:property": "TemplateURL"
+   }
+  },
+  "ApiStackApiLogGroupB552E102": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": "/aws/apigateway/travel-ai-dev",
+    "RetentionInDays": 7
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/ApiLogGroup/Resource"
+   }
+  },
+  "ApiStackTravelAiApi3A14713B": {
+   "Type": "AWS::ApiGateway::RestApi",
+   "Properties": {
+    "Description": "Travel AI Application REST API - dev",
+    "Name": "travel-ai-api-dev",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "CDK"
+     },
+     {
+      "Key": "Project",
+      "Value": "TravelAI"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/TravelAiApi/Resource"
+   }
+  },
+  "ApiStackTravelAiApiCloudWatchRoleDD07C6C4": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "apigateway.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AmazonAPIGatewayPushToCloudWatchLogs"
+       ]
+      ]
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "CDK"
+     },
+     {
+      "Key": "Project",
+      "Value": "TravelAI"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/TravelAiApi/CloudWatchRole/Resource"
+   }
+  },
+  "ApiStackTravelAiApiAccount0C398014": {
+   "Type": "AWS::ApiGateway::Account",
+   "Properties": {
+    "CloudWatchRoleArn": {
+     "Fn::GetAtt": [
+      "ApiStackTravelAiApiCloudWatchRoleDD07C6C4",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "ApiStackTravelAiApi3A14713B"
+   ],
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/TravelAiApi/Account"
+   }
+  },
+  "ApiStackTravelAiApiDeployment10839DD9aeb38b2ac20a8669b859565452efe005": {
+   "Type": "AWS::ApiGateway::Deployment",
+   "Properties": {
+    "Description": "Travel AI Application REST API - dev",
+    "RestApiId": {
+     "Ref": "ApiStackTravelAiApi3A14713B"
+    }
+   },
+   "DependsOn": [
+    "ApiStackAuthResponseModel7E2B730F",
+    "ApiStackBookingRequestModel9C8A5A82",
+    "ApiStackBookingResponseModelC2FA3815",
+    "ApiStackCognitoAuthorizer86C8FE05",
+    "ApiStackErrorResponseModel75E15DCF",
+    "ApiStackLoginRequestModel8D2E6589",
+    "ApiStackNotificationPreferencesResponseModel5E55D4DC",
+    "ApiStackNotificationRequestModelF0A0CC86",
+    "ApiStackRecommendationResponseModelF3B1BF83",
+    "ApiStackRefreshTokenRequestModelF940E6E5",
+    "ApiStackRegisterRequestModel4481C44C",
+    "ApiStackSearchResponseModel215954A8",
+    "ApiStackTravelAiApiOPTIONSB36F6313"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/TravelAiApi/Deployment/Resource",
+    "aws:cdk:do-not-refactor": true
+   }
+  },
+  "ApiStackTravelAiApiDeploymentStagedev798AB0B3": {
+   "Type": "AWS::ApiGateway::Stage",
+   "Properties": {
+    "AccessLogSetting": {
+     "DestinationArn": {
+      "Fn::GetAtt": [
+       "ApiStackApiLogGroupB552E102",
+       "Arn"
+      ]
+     },
+     "Format": "{\"requestId\":\"$context.requestId\",\"ip\":\"$context.identity.sourceIp\",\"caller\":\"$context.identity.caller\",\"user\":\"$context.identity.user\",\"requestTime\":\"$context.requestTime\",\"requestTimeEpoch\":\"$context.requestTimeEpoch\",\"httpMethod\":\"$context.httpMethod\",\"resourcePath\":\"$context.resourcePath\",\"path\":\"$context.path\",\"status\":\"$context.status\",\"protocol\":\"$context.protocol\",\"responseLength\":\"$context.responseLength\",\"responseLatency\":\"$context.responseLatency\",\"integrationLatency\":\"$context.integrationLatency\",\"integrationStatus\":\"$context.integrationStatus\",\"errorMessage\":\"$context.error.message\",\"errorMessageString\":\"$context.error.messageString\",\"authorizerError\":\"$context.authorizer.error\",\"userAgent\":\"$context.identity.userAgent\"}"
+    },
+    "DeploymentId": {
+     "Ref": "ApiStackTravelAiApiDeployment10839DD9aeb38b2ac20a8669b859565452efe005"
+    },
+    "MethodSettings": [
+     {
+      "DataTraceEnabled": true,
+      "HttpMethod": "*",
+      "LoggingLevel": "INFO",
+      "MetricsEnabled": true,
+      "ResourcePath": "/*",
+      "ThrottlingBurstLimit": 2000,
+      "ThrottlingRateLimit": 5000
+     }
+    ],
+    "RestApiId": {
+     "Ref": "ApiStackTravelAiApi3A14713B"
+    },
+    "StageName": "dev",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "CDK"
+     },
+     {
+      "Key": "Project",
+      "Value": "TravelAI"
+     }
+    ],
+    "TracingEnabled": true
+   },
+   "DependsOn": [
+    "ApiStackTravelAiApiAccount0C398014"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/TravelAiApi/DeploymentStage.dev/Resource"
+   }
+  },
+  "ApiStackTravelAiApiOPTIONSB36F6313": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Requested-With'",
+        "method.response.header.Access-Control-Allow-Origin": "'https://dev.travelai.com'",
+        "method.response.header.Vary": "'Origin'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE,OPTIONS,PATCH'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'",
+        "method.response.header.Access-Control-Max-Age": "'3600'"
+       },
+       "ResponseTemplates": {
+        "application/json": "#set($origin = $input.params().header.get(\"Origin\"))\n#if($origin == \"\")\n  #set($origin = $input.params().header.get(\"origin\"))\n#end\n#if($origin == \"https://www.dev.travelai.com\" || $origin == \"http://localhost:3000\" || $origin == \"http://localhost:5173\" || $origin == \"http://127.0.0.1:3000\" || $origin == \"http://127.0.0.1:5173\")\n  #set($context.responseOverride.header.Access-Control-Allow-Origin = $origin)\n#end"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Vary": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true,
+       "method.response.header.Access-Control-Max-Age": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Fn::GetAtt": [
+      "ApiStackTravelAiApi3A14713B",
+      "RootResourceId"
+     ]
+    },
+    "RestApiId": {
+     "Ref": "ApiStackTravelAiApi3A14713B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/TravelAiApi/Default/OPTIONS/Resource"
+   }
+  },
+  "ApiStackCognitoAuthorizer86C8FE05": {
+   "Type": "AWS::ApiGateway::Authorizer",
+   "Properties": {
+    "AuthorizerResultTtlInSeconds": 300,
+    "IdentitySource": "method.request.header.Authorization",
+    "Name": "travel-ai-authorizer-dev",
+    "ProviderARNs": [
+     {
+      "Fn::GetAtt": [
+       "AuthStackNestedStackAuthStackNestedStackResourceC3CF3BFE",
+       "Outputs.TravelAIStackdevAuthStackUserPool678633A0Arn"
+      ]
+     }
+    ],
+    "RestApiId": {
+     "Ref": "ApiStackTravelAiApi3A14713B"
+    },
+    "Type": "COGNITO_USER_POOLS"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/CognitoAuthorizer/Resource"
+   }
+  },
+  "ApiStackErrorResponseModel75E15DCF": {
+   "Type": "AWS::ApiGateway::Model",
+   "Properties": {
+    "ContentType": "application/json",
+    "Description": "Standard error response",
+    "Name": "ErrorResponse",
+    "RestApiId": {
+     "Ref": "ApiStackTravelAiApi3A14713B"
+    },
+    "Schema": {
+     "type": "object",
+     "properties": {
+      "error": {
+       "type": "string",
+       "description": "Error message"
+      },
+      "code": {
+       "type": "string",
+       "description": "Error code"
+      },
+      "details": {
+       "type": "object",
+       "description": "Additional error details"
+      }
+     },
+     "required": [
+      "error",
+      "code"
+     ],
+     "$schema": "http://json-schema.org/draft-04/schema#"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/ErrorResponseModel/Resource"
+   }
+  },
+  "ApiStackRegisterRequestModel4481C44C": {
+   "Type": "AWS::ApiGateway::Model",
+   "Properties": {
+    "ContentType": "application/json",
+    "Description": "User registration request",
+    "Name": "RegisterRequest",
+    "RestApiId": {
+     "Ref": "ApiStackTravelAiApi3A14713B"
+    },
+    "Schema": {
+     "type": "object",
+     "properties": {
+      "email": {
+       "type": "string",
+       "format": "email",
+       "description": "User email address"
+      },
+      "password": {
+       "type": "string",
+       "minLength": 8,
+       "description": "User password (min 8 characters)"
+      },
+      "name": {
+       "type": "string",
+       "description": "User full name"
+      }
+     },
+     "required": [
+      "email",
+      "password",
+      "name"
+     ],
+     "$schema": "http://json-schema.org/draft-04/schema#"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/RegisterRequestModel/Resource"
+   }
+  },
+  "ApiStackLoginRequestModel8D2E6589": {
+   "Type": "AWS::ApiGateway::Model",
+   "Properties": {
+    "ContentType": "application/json",
+    "Description": "User login request",
+    "Name": "LoginRequest",
+    "RestApiId": {
+     "Ref": "ApiStackTravelAiApi3A14713B"
+    },
+    "Schema": {
+     "type": "object",
+     "properties": {
+      "email": {
+       "type": "string",
+       "format": "email",
+       "description": "User email address"
+      },
+      "password": {
+       "type": "string",
+       "description": "User password"
+      }
+     },
+     "required": [
+      "email",
+      "password"
+     ],
+     "$schema": "http://json-schema.org/draft-04/schema#"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/LoginRequestModel/Resource"
+   }
+  },
+  "ApiStackAuthResponseModel7E2B730F": {
+   "Type": "AWS::ApiGateway::Model",
+   "Properties": {
+    "ContentType": "application/json",
+    "Description": "Authentication response with tokens",
+    "Name": "AuthResponse",
+    "RestApiId": {
+     "Ref": "ApiStackTravelAiApi3A14713B"
+    },
+    "Schema": {
+     "type": "object",
+     "properties": {
+      "accessToken": {
+       "type": "string",
+       "description": "JWT access token"
+      },
+      "refreshToken": {
+       "type": "string",
+       "description": "JWT refresh token"
+      },
+      "expiresIn": {
+       "type": "integer",
+       "description": "Token expiration time in seconds"
+      },
+      "user": {
+       "type": "object",
+       "properties": {
+        "userId": {
+         "type": "string"
+        },
+        "email": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": [
+      "accessToken",
+      "refreshToken",
+      "expiresIn",
+      "user"
+     ],
+     "$schema": "http://json-schema.org/draft-04/schema#"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/AuthResponseModel/Resource"
+   }
+  },
+  "ApiStackRefreshTokenRequestModelF940E6E5": {
+   "Type": "AWS::ApiGateway::Model",
+   "Properties": {
+    "ContentType": "application/json",
+    "Description": "Token refresh request",
+    "Name": "RefreshTokenRequest",
+    "RestApiId": {
+     "Ref": "ApiStackTravelAiApi3A14713B"
+    },
+    "Schema": {
+     "type": "object",
+     "properties": {
+      "refreshToken": {
+       "type": "string",
+       "description": "JWT refresh token"
+      }
+     },
+     "required": [
+      "refreshToken"
+     ],
+     "$schema": "http://json-schema.org/draft-04/schema#"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/RefreshTokenRequestModel/Resource"
+   }
+  },
+  "ApiStackSearchResponseModel215954A8": {
+   "Type": "AWS::ApiGateway::Model",
+   "Properties": {
+    "ContentType": "application/json",
+    "Description": "Search results response",
+    "Name": "SearchResponse",
+    "RestApiId": {
+     "Ref": "ApiStackTravelAiApi3A14713B"
+    },
+    "Schema": {
+     "type": "object",
+     "properties": {
+      "results": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "locationId": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "description": {
+          "type": "string"
+         },
+         "category": {
+          "type": "string"
+         },
+         "ratings": {
+          "type": "number"
+         },
+         "images": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "relevanceScore": {
+          "type": "number"
+         }
+        }
+       }
+      },
+      "total": {
+       "type": "integer",
+       "description": "Total number of results"
+      },
+      "page": {
+       "type": "integer",
+       "description": "Current page number"
+      }
+     },
+     "required": [
+      "results",
+      "total",
+      "page"
+     ],
+     "$schema": "http://json-schema.org/draft-04/schema#"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/SearchResponseModel/Resource"
+   }
+  },
+  "ApiStackRecommendationResponseModelF3B1BF83": {
+   "Type": "AWS::ApiGateway::Model",
+   "Properties": {
+    "ContentType": "application/json",
+    "Description": "AI-powered recommendations response",
+    "Name": "RecommendationResponse",
+    "RestApiId": {
+     "Ref": "ApiStackTravelAiApi3A14713B"
+    },
+    "Schema": {
+     "type": "object",
+     "properties": {
+      "recommendations": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "locationId": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "description": {
+          "type": "string"
+         },
+         "reason": {
+          "type": "string"
+         },
+         "confidence": {
+          "type": "number"
+         }
+        }
+       }
+      },
+      "generatedAt": {
+       "type": "string",
+       "format": "date-time",
+       "description": "Timestamp when recommendations were generated"
+      }
+     },
+     "required": [
+      "recommendations",
+      "generatedAt"
+     ],
+     "$schema": "http://json-schema.org/draft-04/schema#"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/RecommendationResponseModel/Resource"
+   }
+  },
+  "ApiStackBookingRequestModel9C8A5A82": {
+   "Type": "AWS::ApiGateway::Model",
+   "Properties": {
+    "ContentType": "application/json",
+    "Description": "Booking creation request",
+    "Name": "BookingRequest",
+    "RestApiId": {
+     "Ref": "ApiStackTravelAiApi3A14713B"
+    },
+    "Schema": {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "enum": [
+        "flight",
+        "hotel",
+        "package"
+       ],
+       "description": "Booking type"
+      },
+      "destination": {
+       "type": "string",
+       "description": "Destination location"
+      },
+      "startDate": {
+       "type": "string",
+       "format": "date",
+       "description": "Trip start date"
+      },
+      "endDate": {
+       "type": "string",
+       "format": "date",
+       "description": "Trip end date"
+      },
+      "travelers": {
+       "type": "integer",
+       "minimum": 1,
+       "description": "Number of travelers"
+      },
+      "details": {
+       "type": "object",
+       "description": "Additional booking details"
+      }
+     },
+     "required": [
+      "type",
+      "destination",
+      "startDate",
+      "endDate",
+      "travelers"
+     ],
+     "$schema": "http://json-schema.org/draft-04/schema#"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/BookingRequestModel/Resource"
+   }
+  },
+  "ApiStackBookingResponseModelC2FA3815": {
+   "Type": "AWS::ApiGateway::Model",
+   "Properties": {
+    "ContentType": "application/json",
+    "Description": "Booking response",
+    "Name": "BookingResponse",
+    "RestApiId": {
+     "Ref": "ApiStackTravelAiApi3A14713B"
+    },
+    "Schema": {
+     "type": "object",
+     "properties": {
+      "bookingId": {
+       "type": "string",
+       "description": "Unique booking identifier"
+      },
+      "userId": {
+       "type": "string",
+       "description": "User identifier"
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "flight",
+        "hotel",
+        "package"
+       ]
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "pending",
+        "confirmed",
+        "cancelled"
+       ]
+      },
+      "details": {
+       "type": "object",
+       "properties": {
+        "destination": {
+         "type": "string"
+        },
+        "startDate": {
+         "type": "string"
+        },
+        "endDate": {
+         "type": "string"
+        },
+        "travelers": {
+         "type": "integer"
+        },
+        "totalCost": {
+         "type": "number"
+        }
+       }
+      },
+      "providerInfo": {
+       "type": "object",
+       "properties": {
+        "provider": {
+         "type": "string"
+        },
+        "confirmationCode": {
+         "type": "string"
+        }
+       }
+      },
+      "createdAt": {
+       "type": "string",
+       "format": "date-time"
+      },
+      "updatedAt": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     "required": [
+      "bookingId",
+      "userId",
+      "type",
+      "status",
+      "details",
+      "createdAt"
+     ],
+     "$schema": "http://json-schema.org/draft-04/schema#"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/BookingResponseModel/Resource"
+   }
+  },
+  "ApiStackNotificationRequestModelF0A0CC86": {
+   "Type": "AWS::ApiGateway::Model",
+   "Properties": {
+    "ContentType": "application/json",
+    "Description": "Notification send request",
+    "Name": "NotificationRequest",
+    "RestApiId": {
+     "Ref": "ApiStackTravelAiApi3A14713B"
+    },
+    "Schema": {
+     "type": "object",
+     "properties": {
+      "userId": {
+       "type": "string",
+       "description": "Target user identifier"
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "email",
+        "sms",
+        "push"
+       ],
+       "description": "Notification type"
+      },
+      "subject": {
+       "type": "string",
+       "description": "Notification subject (for email)"
+      },
+      "message": {
+       "type": "string",
+       "description": "Notification message"
+      },
+      "metadata": {
+       "type": "object",
+       "description": "Additional notification metadata"
+      }
+     },
+     "required": [
+      "userId",
+      "type",
+      "message"
+     ],
+     "$schema": "http://json-schema.org/draft-04/schema#"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/NotificationRequestModel/Resource"
+   }
+  },
+  "ApiStackNotificationPreferencesResponseModel5E55D4DC": {
+   "Type": "AWS::ApiGateway::Model",
+   "Properties": {
+    "ContentType": "application/json",
+    "Description": "User notification preferences",
+    "Name": "NotificationPreferencesResponse",
+    "RestApiId": {
+     "Ref": "ApiStackTravelAiApi3A14713B"
+    },
+    "Schema": {
+     "type": "object",
+     "properties": {
+      "userId": {
+       "type": "string",
+       "description": "User identifier"
+      },
+      "preferences": {
+       "type": "object",
+       "properties": {
+        "email": {
+         "type": "boolean"
+        },
+        "sms": {
+         "type": "boolean"
+        },
+        "push": {
+         "type": "boolean"
+        }
+       }
+      },
+      "updatedAt": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     "required": [
+      "userId",
+      "preferences"
+     ],
+     "$schema": "http://json-schema.org/draft-04/schema#"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/ApiStack/NotificationPreferencesResponseModel/Resource"
+   }
+  },
+  "AIStackKendraDataSourceBucketFCD67065": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "BucketEncryption": {
+     "ServerSideEncryptionConfiguration": [
+      {
+       "ServerSideEncryptionByDefault": {
+        "SSEAlgorithm": "AES256"
+       }
+      }
+     ]
+    },
+    "BucketName": "travel-ai-kendra-data-dev",
+    "LifecycleConfiguration": {
+     "Rules": [
+      {
+       "Id": "DeleteOldVersions",
+       "NoncurrentVersionExpiration": {
+        "NoncurrentDays": 30
+       },
+       "Status": "Enabled"
+      }
+     ]
+    },
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "Tags": [
+     {
+      "Key": "aws-cdk:auto-delete-objects",
+      "Value": "true"
+     }
+    ],
+    "VersioningConfiguration": {
+     "Status": "Enabled"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/AIStack/KendraDataSourceBucket/Resource"
+   }
+  },
+  "AIStackKendraDataSourceBucketPolicy28B69197": {
+   "Type": "AWS::S3::BucketPolicy",
+   "Properties": {
+    "Bucket": {
+     "Ref": "AIStackKendraDataSourceBucketFCD67065"
+    },
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:List*",
+        "s3:PutBucketPolicy"
+       ],
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": {
+         "Fn::GetAtt": [
+          "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+          "Arn"
+         ]
+        }
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "AIStackKendraDataSourceBucketFCD67065",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "AIStackKendraDataSourceBucketFCD67065",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/AIStack/KendraDataSourceBucket/Policy/Resource"
+   }
+  },
+  "AIStackKendraDataSourceBucketAutoDeleteObjectsCustomResource2C32E1CE": {
+   "Type": "Custom::S3AutoDeleteObjects",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+      "Arn"
+     ]
+    },
+    "BucketName": {
+     "Ref": "AIStackKendraDataSourceBucketFCD67065"
+    }
+   },
+   "DependsOn": [
+    "AIStackKendraDataSourceBucketPolicy28B69197"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/AIStack/KendraDataSourceBucket/AutoDeleteObjectsCustomResource/Default"
+   }
+  },
+  "AIStackKendraRoleEB92FCA1": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "kendra.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Description": "IAM role for Amazon Kendra index",
+    "RoleName": "travel-ai-kendra-role-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/AIStack/KendraRole/Resource"
+   }
+  },
+  "AIStackKendraRoleDefaultPolicyB6E1A23C": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "cloudwatch:PutMetricData",
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      },
+      {
+       "Action": [
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "AIStackKendraDataSourceBucketFCD67065",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "AIStackKendraDataSourceBucketFCD67065",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "AIStackKendraRoleDefaultPolicyB6E1A23C",
+    "Roles": [
+     {
+      "Ref": "AIStackKendraRoleEB92FCA1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/AIStack/KendraRole/DefaultPolicy/Resource"
+   }
+  },
+  "AIStackTravelSearchIndexED0FBC28": {
+   "Type": "AWS::Kendra::Index",
+   "Properties": {
+    "Description": "Semantic search index for travel destinations, hotels, and activities",
+    "DocumentMetadataConfigurations": [
+     {
+      "Name": "category",
+      "Search": {
+       "Displayable": true,
+       "Facetable": true,
+       "Searchable": true
+      },
+      "Type": "STRING_VALUE"
+     },
+     {
+      "Name": "location",
+      "Search": {
+       "Displayable": true,
+       "Facetable": true,
+       "Searchable": true
+      },
+      "Type": "STRING_VALUE"
+     },
+     {
+      "Name": "rating",
+      "Search": {
+       "Displayable": true,
+       "Facetable": true,
+       "Searchable": false,
+       "Sortable": true
+      },
+      "Type": "LONG_VALUE"
+     },
+     {
+      "Name": "price_range",
+      "Search": {
+       "Displayable": true,
+       "Facetable": true,
+       "Searchable": false
+      },
+      "Type": "STRING_VALUE"
+     },
+     {
+      "Name": "region",
+      "Search": {
+       "Displayable": true,
+       "Facetable": true,
+       "Searchable": true
+      },
+      "Type": "STRING_VALUE"
+     }
+    ],
+    "Edition": "DEVELOPER_EDITION",
+    "Name": "travel-ai-search-dev",
+    "RoleArn": {
+     "Fn::GetAtt": [
+      "AIStackKendraRoleEB92FCA1",
+      "Arn"
+     ]
+    },
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "CDK"
+     },
+     {
+      "Key": "Project",
+      "Value": "TravelAI"
+     }
+    ],
+    "UserContextPolicy": "ATTRIBUTE_FILTER"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/AIStack/TravelSearchIndex"
+   }
+  },
+  "AIStackTravelDataSourceRole5C38B6D1": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "kendra.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Description": "IAM role for Kendra S3 data source",
+    "RoleName": "travel-ai-kendra-datasource-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/AIStack/TravelDataSourceRole/Resource"
+   }
+  },
+  "AIStackTravelDataSourceRoleDefaultPolicy5577EAAE": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "AIStackKendraDataSourceBucketFCD67065",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "AIStackKendraDataSourceBucketFCD67065",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "kendra:BatchDeleteDocument",
+        "kendra:BatchPutDocument"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "AIStackTravelSearchIndexED0FBC28",
+         "Arn"
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "AIStackTravelDataSourceRoleDefaultPolicy5577EAAE",
+    "Roles": [
+     {
+      "Ref": "AIStackTravelDataSourceRole5C38B6D1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/AIStack/TravelDataSourceRole/DefaultPolicy/Resource"
+   }
+  },
+  "AIStackTravelDataSourceA49B5D6F": {
+   "Type": "AWS::Kendra::DataSource",
+   "Properties": {
+    "DataSourceConfiguration": {
+     "S3Configuration": {
+      "BucketName": {
+       "Ref": "AIStackKendraDataSourceBucketFCD67065"
+      },
+      "InclusionPrefixes": [
+       "travel-data/"
+      ]
+     }
+    },
+    "Description": "S3 data source for travel destinations, hotels, and activities",
+    "IndexId": {
+     "Fn::GetAtt": [
+      "AIStackTravelSearchIndexED0FBC28",
+      "Id"
+     ]
+    },
+    "Name": "travel-data-s3-source-dev",
+    "RoleArn": {
+     "Fn::GetAtt": [
+      "AIStackTravelDataSourceRole5C38B6D1",
+      "Arn"
+     ]
+    },
+    "Type": "S3"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/AIStack/TravelDataSource"
+   }
+  },
+  "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role"
+   }
+  },
+  "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-956414396615-us-east-1",
+     "S3Key": "faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6.zip"
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x",
+    "Description": {
+     "Fn::Join": [
+      "",
+      [
+       "Lambda function for auto-deleting objects in ",
+       {
+        "Ref": "AIStackKendraDataSourceBucketFCD67065"
+       },
+       " S3 bucket."
+      ]
+     ]
+    }
+   },
+   "DependsOn": [
+    "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6",
+    "aws:asset:property": "Code"
+   }
+  },
+  "LambdaRolesAuthHandlerRole15973C04": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Description": "Execution role for Auth Handler Lambda function",
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ],
+    "RoleName": "travel-ai-auth-handler-dev",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "LambdaRoles"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/LambdaRoles/AuthHandlerRole/Resource"
+   }
+  },
+  "LambdaRolesAuthHandlerRoleDefaultPolicy03AF98FC": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+          "Outputs.TravelAIStackdevDataStackUsersTable38E275A8Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+             "Outputs.TravelAIStackdevDataStackUsersTable38E275A8Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "cognito-idp:AdminCreateUser",
+        "cognito-idp:AdminDeleteUser",
+        "cognito-idp:AdminGetUser",
+        "cognito-idp:AdminInitiateAuth",
+        "cognito-idp:AdminSetUserPassword",
+        "cognito-idp:AdminUpdateUserAttributes",
+        "xray:PutTelemetryRecords",
+        "xray:PutTraceSegments"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "LambdaRolesAuthHandlerRoleDefaultPolicy03AF98FC",
+    "Roles": [
+     {
+      "Ref": "LambdaRolesAuthHandlerRole15973C04"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/LambdaRoles/AuthHandlerRole/DefaultPolicy/Resource"
+   }
+  },
+  "LambdaRolesSearchOrchestratorRole2E8E18E9": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Description": "Execution role for Search Orchestrator Lambda function",
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ],
+    "RoleName": "travel-ai-search-orchestrator-dev",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "LambdaRoles"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/LambdaRoles/SearchOrchestratorRole/Resource"
+   }
+  },
+  "LambdaRolesSearchOrchestratorRoleDefaultPolicy4EDDED60": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+          "Outputs.TravelAIStackdevDataStackTravelDataTable2366BB89Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+          "Outputs.TravelAIStackdevDataStackUsersTable38E275A8Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+             "Outputs.TravelAIStackdevDataStackTravelDataTable2366BB89Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+             "Outputs.TravelAIStackdevDataStackUsersTable38E275A8Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "kendra:DescribeIndex",
+        "kendra:Query"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "AIStackTravelSearchIndexED0FBC28",
+         "Arn"
+        ]
+       }
+      },
+      {
+       "Action": "bedrock:InvokeModel",
+       "Effect": "Allow",
+       "Resource": [
+        "arn:aws:bedrock:us-east-1::foundation-model/amazon.titan-embed-text-v1",
+        "arn:aws:bedrock:us-east-1::foundation-model/amazon.titan-text-express-v1",
+        "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-3-haiku-20240307-v1:0",
+        "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-3-sonnet-20240229-v1:0"
+       ]
+      },
+      {
+       "Action": [
+        "xray:PutTelemetryRecords",
+        "xray:PutTraceSegments"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "LambdaRolesSearchOrchestratorRoleDefaultPolicy4EDDED60",
+    "Roles": [
+     {
+      "Ref": "LambdaRolesSearchOrchestratorRole2E8E18E9"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/LambdaRoles/SearchOrchestratorRole/DefaultPolicy/Resource"
+   }
+  },
+  "LambdaRolesRecommendationEngineRole138BC82B": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Description": "Execution role for Recommendation Engine Lambda function",
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ],
+    "RoleName": "travel-ai-recommendation-engine-dev",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "LambdaRoles"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/LambdaRoles/RecommendationEngineRole/Resource"
+   }
+  },
+  "LambdaRolesRecommendationEngineRoleDefaultPolicyD541F090": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+          "Outputs.TravelAIStackdevDataStackBookingsTable5CFBA1B3Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+          "Outputs.TravelAIStackdevDataStackTravelDataTable2366BB89Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+          "Outputs.TravelAIStackdevDataStackUsersTable38E275A8Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+             "Outputs.TravelAIStackdevDataStackBookingsTable5CFBA1B3Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+             "Outputs.TravelAIStackdevDataStackTravelDataTable2366BB89Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+             "Outputs.TravelAIStackdevDataStackUsersTable38E275A8Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        "arn:aws:bedrock:us-east-1::foundation-model/amazon.titan-embed-text-v1",
+        "arn:aws:bedrock:us-east-1::foundation-model/amazon.titan-text-express-v1",
+        "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-3-haiku-20240307-v1:0",
+        "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-3-sonnet-20240229-v1:0"
+       ]
+      },
+      {
+       "Action": [
+        "xray:PutTelemetryRecords",
+        "xray:PutTraceSegments"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "LambdaRolesRecommendationEngineRoleDefaultPolicyD541F090",
+    "Roles": [
+     {
+      "Ref": "LambdaRolesRecommendationEngineRole138BC82B"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/LambdaRoles/RecommendationEngineRole/DefaultPolicy/Resource"
+   }
+  },
+  "LambdaRolesBookingProcessorRoleEB46653F": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Description": "Execution role for Booking Processor Lambda function",
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ],
+    "RoleName": "travel-ai-booking-processor-dev",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "LambdaRoles"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/LambdaRoles/BookingProcessorRole/Resource"
+   }
+  },
+  "LambdaRolesBookingProcessorRoleDefaultPolicy7B08C5B1": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+          "Outputs.TravelAIStackdevDataStackBookingsTable5CFBA1B3Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+             "Outputs.TravelAIStackdevDataStackBookingsTable5CFBA1B3Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+          "Outputs.TravelAIStackdevDataStackUsersTable38E275A8Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+             "Outputs.TravelAIStackdevDataStackUsersTable38E275A8Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "SecretsStackNestedStackSecretsStackNestedStackResource815F4FC8",
+          "Outputs.TravelAIStackdevSecretsStackBusApiSecretA60B75C2Ref"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "SecretsStackNestedStackSecretsStackNestedStackResource815F4FC8",
+          "Outputs.TravelAIStackdevSecretsStackHotelApiSecretEA1524BCRef"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "SecretsStackNestedStackSecretsStackNestedStackResource815F4FC8",
+          "Outputs.TravelAIStackdevSecretsStackPayPalApiSecretE7BB6322Ref"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "SecretsStackNestedStackSecretsStackNestedStackResource815F4FC8",
+          "Outputs.TravelAIStackdevSecretsStackRailApiSecretAFF34863Ref"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
+          "SecretsStackNestedStackSecretsStackNestedStackResource815F4FC8",
+          "Outputs.TravelAIStackdevSecretsStackStripeApiSecretAAE95FF6Ref"
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "sns:Publish",
+        "xray:PutTelemetryRecords",
+        "xray:PutTraceSegments"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "LambdaRolesBookingProcessorRoleDefaultPolicy7B08C5B1",
+    "Roles": [
+     {
+      "Ref": "LambdaRolesBookingProcessorRoleEB46653F"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/LambdaRoles/BookingProcessorRole/DefaultPolicy/Resource"
+   }
+  },
+  "LambdaRolesNotificationManagerRoleD8296BE7": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Description": "Execution role for Notification Manager Lambda function",
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     },
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ],
+    "RoleName": "travel-ai-notification-manager-dev",
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "LambdaRoles"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/LambdaRoles/NotificationManagerRole/Resource"
+   }
+  },
+  "LambdaRolesNotificationManagerRoleDefaultPolicyB8756585": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+          "Outputs.TravelAIStackdevDataStackUsersTable38E275A8Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "DataStackNestedStackDataStackNestedStackResource8D986F6F",
+             "Outputs.TravelAIStackdevDataStackUsersTable38E275A8Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "mobiletargeting:SendMessages",
+        "mobiletargeting:SendUsersMessages",
+        "ses:SendEmail",
+        "ses:SendRawEmail",
+        "ses:SendTemplatedEmail",
+        "sns:Publish",
+        "sns:Subscribe",
+        "sns:Unsubscribe",
+        "xray:PutTelemetryRecords",
+        "xray:PutTraceSegments"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "LambdaRolesNotificationManagerRoleDefaultPolicyB8756585",
+    "Roles": [
+     {
+      "Ref": "LambdaRolesNotificationManagerRoleD8296BE7"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/LambdaRoles/NotificationManagerRole/DefaultPolicy/Resource"
+   }
+  },
+  "LambdaLayersCommonUtilsLayer2C014412": {
+   "Type": "AWS::Lambda::LayerVersion",
+   "Properties": {
+    "CompatibleArchitectures": [
+     "x86_64",
+     "arm64"
+    ],
+    "CompatibleRuntimes": [
+     "nodejs18.x",
+     "nodejs20.x"
+    ],
+    "Content": {
+     "S3Bucket": "cdk-hnb659fds-assets-956414396615-us-east-1",
+     "S3Key": "0bccc8f4e0961b71f9d72f147caa86c6878e983e80664213a5abadb96a15ddbe.zip"
+    },
+    "Description": "Common utilities for Travel AI Lambda functions (logging, response builders, validation)",
+    "LayerName": "travel-ai-common-utils-dev"
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/LambdaLayers/CommonUtilsLayer/Resource",
+    "aws:asset:path": "asset.0bccc8f4e0961b71f9d72f147caa86c6878e983e80664213a5abadb96a15ddbe",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Content"
+   }
+  },
+  "LambdaLayersAwsSdkClientsLayerA94564C7": {
+   "Type": "AWS::Lambda::LayerVersion",
+   "Properties": {
+    "CompatibleArchitectures": [
+     "x86_64",
+     "arm64"
+    ],
+    "CompatibleRuntimes": [
+     "nodejs18.x",
+     "nodejs20.x"
+    ],
+    "Content": {
+     "S3Bucket": "cdk-hnb659fds-assets-956414396615-us-east-1",
+     "S3Key": "478e96e73634225f96fca83ae2dbecc7e34f1a5d5069e3777f571c71bcfd6021.zip"
+    },
+    "Description": "AWS SDK v3 clients for Travel AI Lambda functions (DynamoDB, Secrets Manager, SNS, SES, Bedrock, Kendra)",
+    "LayerName": "travel-ai-aws-sdk-clients-dev"
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/LambdaLayers/AwsSdkClientsLayer/Resource",
+    "aws:asset:path": "asset.478e96e73634225f96fca83ae2dbecc7e34f1a5d5069e3777f571c71bcfd6021",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Content"
+   }
+  },
+  "LambdaLayersExternalApiClientsLayer85FFA202": {
+   "Type": "AWS::Lambda::LayerVersion",
+   "Properties": {
+    "CompatibleArchitectures": [
+     "x86_64",
+     "arm64"
+    ],
+    "CompatibleRuntimes": [
+     "nodejs18.x",
+     "nodejs20.x"
+    ],
+    "Content": {
+     "S3Bucket": "cdk-hnb659fds-assets-956414396615-us-east-1",
+     "S3Key": "1639e8f33c08f1603e1a2b29b0956c9ed4ae2ed6edd9de676e70e1d79e220674.zip"
+    },
+    "Description": "External API clients for Travel AI Lambda functions (rail, bus, hotel, payment APIs)",
+    "LayerName": "travel-ai-external-api-clients-dev"
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/LambdaLayers/ExternalApiClientsLayer/Resource",
+    "aws:asset:path": "asset.1639e8f33c08f1603e1a2b29b0956c9ed4ae2ed6edd9de676e70e1d79e220674",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Content"
+   }
+  },
+  "NotificationStackNestedStackNotificationStackNestedStackResource05570CE2": {
+   "Type": "AWS::CloudFormation::Stack",
+   "Properties": {
+    "Parameters": {
+     "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackCriticalAlertTopic12E789B3Ref": {
+      "Fn::GetAtt": [
+       "MonitoringStackNestedStackMonitoringStackNestedStackResourceC34BBBCF",
+       "Outputs.TravelAIStackdevMonitoringStackCriticalAlertTopic12E789B3Ref"
+      ]
+     }
+    },
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Notification"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "TemplateURL": {
+     "Fn::Join": [
+      "",
+      [
+       "https://s3.us-east-1.",
+       {
+        "Ref": "AWS::URLSuffix"
+       },
+       "/cdk-hnb659fds-assets-956414396615-us-east-1/9f450dea8418038ef7271e85b28da5e24cc5d91bce20b94d5512d2e5bad8293a.json"
+      ]
+     ]
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/NotificationStack.NestedStack/NotificationStack.NestedStackResource",
+    "aws:asset:path": "TravelAIStackdevNotificationStack594486B7.nested.template.json",
+    "aws:asset:property": "TemplateURL"
+   }
+  },
+  "BudgetStackNestedStackBudgetStackNestedStackResourceFB529851": {
+   "Type": "AWS::CloudFormation::Stack",
+   "Properties": {
+    "Parameters": {
+     "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackInfoAlertTopic8141A9BFRef": {
+      "Fn::GetAtt": [
+       "MonitoringStackNestedStackMonitoringStackNestedStackResourceC34BBBCF",
+       "Outputs.TravelAIStackdevMonitoringStackInfoAlertTopic8141A9BFRef"
+      ]
+     },
+     "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackWarningAlertTopic1BD8396DRef": {
+      "Fn::GetAtt": [
+       "MonitoringStackNestedStackMonitoringStackNestedStackResourceC34BBBCF",
+       "Outputs.TravelAIStackdevMonitoringStackWarningAlertTopic1BD8396DRef"
+      ]
+     },
+     "referencetoTravelAIStackdevMonitoringStackNestedStackMonitoringStackNestedStackResourceEC5D48A0OutputsTravelAIStackdevMonitoringStackCriticalAlertTopic12E789B3Ref": {
+      "Fn::GetAtt": [
+       "MonitoringStackNestedStackMonitoringStackNestedStackResourceC34BBBCF",
+       "Outputs.TravelAIStackdevMonitoringStackCriticalAlertTopic12E789B3Ref"
+      ]
+     }
+    },
+    "Tags": [
+     {
+      "Key": "Component",
+      "Value": "Budget"
+     },
+     {
+      "Key": "CostCenter",
+      "Value": "Development"
+     },
+     {
+      "Key": "Project",
+      "Value": "TravelAI"
+     },
+     {
+      "Key": "Stage",
+      "Value": "dev"
+     }
+    ],
+    "TemplateURL": {
+     "Fn::Join": [
+      "",
+      [
+       "https://s3.us-east-1.",
+       {
+        "Ref": "AWS::URLSuffix"
+       },
+       "/cdk-hnb659fds-assets-956414396615-us-east-1/626c47698f59194bbd24a60b6530de4c6908380426b841732dcd33b0ce0fbcbd.json"
+      ]
+     ]
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/BudgetStack.NestedStack/BudgetStack.NestedStackResource",
+    "aws:asset:path": "TravelAIStackdevBudgetStackC1E4B5DC.nested.template.json",
+    "aws:asset:property": "TemplateURL"
+   }
+  },
+  "AmplifyStackNestedStackAmplifyStackNestedStackResource7460781E": {
+   "Type": "AWS::CloudFormation::Stack",
+   "Properties": {
+    "TemplateURL": {
+     "Fn::Join": [
+      "",
+      [
+       "https://s3.us-east-1.",
+       {
+        "Ref": "AWS::URLSuffix"
+       },
+       "/cdk-hnb659fds-assets-956414396615-us-east-1/4ef8dfe2900ef5003934f7bf9b4486b9f1667f69223acb49e51301c5e693d461.json"
+      ]
+     ]
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/AmplifyStack.NestedStack/AmplifyStack.NestedStackResource",
+    "aws:asset:path": "TravelAIStackdevAmplifyStack85D837AC.nested.template.json",
+    "aws:asset:property": "TemplateURL"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/1VR0W7DIAz8lr1T1qX7gXSTpkmtVrXaXisKXkZDcIShXRbl3wckVdsn3/kMPo6CF89zPn8QZ5pJVc+MPvB+54Ws2cu3HUHU9r3Bini/wurNYWiTeMEDE62uhIez6Hi/BfJlq9PADSylxGA9e4XWYNdAhLF7w+KmCqaVEcSjGJyEpSBga/A/qJJ4QVhZ7fGTwG0QDZUhtp3+A5d3XdkaFZh8MIGBadFEh2jyplw3aLTsEh3RwGjB+2WQNWSLExrLdfiOjyRZHVgNVjnB+zjzbhX85mcKL3b5OQMzojmoqK9EB+4LHGm0OcwbnjzsBRF44mUqQ5r4CL4N0VMgj80lnynmCd9JG4cnrcDlCPM1KVptq4HZmAY/0uOpWPCn9PtH0nrm4gfpBvh2rP/nqsBjGgIAAA=="
+   },
+   "Metadata": {
+    "aws:cdk:path": "TravelAIStack-dev/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "ApiStackTravelAiApiEndpointC0296F00": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "ApiStackTravelAiApi3A14713B"
+      },
+      ".execute-api.us-east-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "ApiStackTravelAiApiDeploymentStagedev798AB0B3"
+      },
+      "/"
+     ]
+    ]
+   }
+  },
+  "ApiId": {
+   "Description": "API Gateway REST API ID",
+   "Value": {
+    "Ref": "ApiStackTravelAiApi3A14713B"
+   },
+   "Export": {
+    "Name": "TravelAI-ApiId-dev"
+   }
+  },
+  "ApiUrl": {
+   "Description": "API Gateway REST API URL",
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "ApiStackTravelAiApi3A14713B"
+      },
+      ".execute-api.us-east-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "ApiStackTravelAiApiDeploymentStagedev798AB0B3"
+      },
+      "/"
+     ]
+    ]
+   },
+   "Export": {
+    "Name": "TravelAI-ApiUrl-dev"
+   }
+  },
+  "ApiRootResourceId": {
+   "Description": "API Gateway Root Resource ID",
+   "Value": {
+    "Fn::GetAtt": [
+     "ApiStackTravelAiApi3A14713B",
+     "RootResourceId"
+    ]
+   },
+   "Export": {
+    "Name": "TravelAI-ApiRootResourceId-dev"
+   }
+  },
+  "ApiAuthorizerId": {
+   "Description": "API Gateway Cognito Authorizer ID",
+   "Value": {
+    "Ref": "ApiStackCognitoAuthorizer86C8FE05"
+   },
+   "Export": {
+    "Name": "TravelAI-ApiAuthorizerId-dev"
+   }
+  },
+  "CommonUtilsLayerArn": {
+   "Description": "ARN of the Common Utils Lambda Layer",
+   "Value": {
+    "Ref": "LambdaLayersCommonUtilsLayer2C014412"
+   },
+   "Export": {
+    "Name": "TravelAI-CommonUtilsLayerArn-dev"
+   }
+  },
+  "AwsSdkClientsLayerArn": {
+   "Description": "ARN of the AWS SDK Clients Lambda Layer",
+   "Value": {
+    "Ref": "LambdaLayersAwsSdkClientsLayerA94564C7"
+   },
+   "Export": {
+    "Name": "TravelAI-AwsSdkClientsLayerArn-dev"
+   }
+  },
+  "ExternalApiClientsLayerArn": {
+   "Description": "ARN of the External API Clients Lambda Layer",
+   "Value": {
+    "Ref": "LambdaLayersExternalApiClientsLayer85FFA202"
+   },
+   "Export": {
+    "Name": "TravelAI-ExternalApiClientsLayerArn-dev"
+   }
+  },
+  "KendraIndexId": {
+   "Description": "Amazon Kendra Index ID",
+   "Value": {
+    "Fn::GetAtt": [
+     "AIStackTravelSearchIndexED0FBC28",
+     "Id"
+    ]
+   },
+   "Export": {
+    "Name": "TravelAI-KendraIndexId-dev"
+   }
+  },
+  "KendraDataSourceBucketName": {
+   "Description": "S3 bucket for Kendra data source",
+   "Value": {
+    "Ref": "AIStackKendraDataSourceBucketFCD67065"
+   },
+   "Export": {
+    "Name": "TravelAI-KendraDataSourceBucket-dev"
+   }
+  },
+  "BedrockRegion": {
+   "Description": "AWS Region for Bedrock API calls",
+   "Value": "us-east-1",
+   "Export": {
+    "Name": "TravelAI-BedrockRegion-dev"
+   }
+  },
+  "BedrockModels": {
+   "Description": "Comma-separated list of Bedrock model IDs",
+   "Value": "anthropic.claude-3-sonnet-20240229-v1:0,anthropic.claude-3-haiku-20240307-v1:0,amazon.titan-embed-text-v1,amazon.titan-text-express-v1",
+   "Export": {
+    "Name": "TravelAI-BedrockModels-dev"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

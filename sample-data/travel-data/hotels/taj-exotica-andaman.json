@@ -1,0 +1,21 @@
+{
+  "DocumentId": "hotel-taj-exotica-andaman-001",
+  "Title": "Taj Exotica Resort & Spa Andamans - Beachfront Paradise on Havelock Island",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "Taj Exotica Resort & Spa is the Andaman Islands' premier luxury resort, located on the pristine Radhanagar Beach (rated among Asia's best beaches). The resort offers 75 villas and suites surrounded by tropical rainforest with direct beach access. Accommodations feature contemporary design with private sit-outs, outdoor showers, and modern amenities. The resort has multiple dining venues including Driftwood (all-day dining), Deep Six (seafood specialty), and beachfront dining under the stars. The Jiva Spa offers Ayurvedic and international treatments in garden pavilions. The resort arranges scuba diving, snorkeling, kayaking, island hopping, and sunset cruises. The infinity pool overlooks the turquoise waters. The resort focuses on sustainability and marine conservation. Activities include yoga sessions, cooking classes, and nature walks. The property provides a perfect blend of luxury and natural beauty. The service is warm and personalized. Perfect for honeymooners, beach lovers, scuba divers, and those seeking a tropical island escape with luxury amenities.",
+  "Attributes": {
+    "_category": "hotel",
+    "_source_uri": "https://www.tajhotels.com",
+    "category": "hotel",
+    "location": "Havelock Island, Andaman and Nicobar Islands",
+    "state": "Andaman and Nicobar Islands",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "luxury",
+    "region": "Islands",
+    "hotel_type": "luxury,resort,beach",
+    "amenities": "spa,pool,restaurants,scuba-diving,water-sports,wifi,yoga",
+    "nearby_attractions": "Radhanagar Beach,Elephant Beach,Coral Reefs,Neil Island"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "DocumentId": "guide-ladakh-kashmir",
+  "Title": "Local Guide Services - Ladakh",
+  "ContentType": "text/plain",
+  "Content": "Adventure and cultural guides for high-altitude exploration in Ladakh. Ladakh guides are essential for safe and enriching experiences in the challenging terrain. They specialize in trekking, motorbiking, monastery tours, and cultural immersion. Trekking guides lead expeditions to Markha Valley, Chadar Trek, and Stok Kangri. They are trained in high-altitude medicine and emergency response. Motorbiking guides navigate the challenging roads to Khardung La, Nubra Valley, and Pangong Lake. Cultural guides explain Buddhist philosophy, monastery rituals, and Ladakhi traditions. Wildlife guides lead snow leopard tracking expeditions. Many guides are local Ladakhis with deep knowledge of the region. They help with acclimatization, altitude sickness prevention, and cultural sensitivity.",
+  "Attributes": {
+    "_category": "local_guide",
+    "_source_uri": "https://travel-ai.com/guides/ladakh",
+    "destination": "Ladakh",
+    "state": "Ladakh",
+    "guide_types": "Trekking Guides, Motorbiking Guides, Cultural Guides, Wildlife Guides, Mountaineering Guides",
+    "languages_available": "English, Hindi, Ladakhi, Tibetan, German, French",
+    "specializations": "High-altitude Trekking, Buddhism, Monasteries, Wildlife, Photography, Motorbiking",
+    "tour_duration": "1 day to 15 days",
+    "price_range": "₹2000-10000 per day",
+    "booking_methods": "Tour operators in Leh, Online platforms, Hotel arrangements",
+    "group_size": "2-12 people",
+    "certification": "Mountaineering Institute Certified, First Aid Trained",
+    "additional_services": "Equipment rental, Permits arrangement, Acclimatization support, Emergency evacuation",
+    "best_time_for_tours": "May to September",
+    "popular_platforms": "Ladakh Tourism, Adventure tour operators, TripAdvisor"
+  }
+}

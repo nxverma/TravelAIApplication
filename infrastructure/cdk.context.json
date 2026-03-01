@@ -1,0 +1,93 @@
+{
+  "environments": {
+    "dev": {
+      "account": "auto",
+      "region": "us-east-1",
+      "tags": {
+        "Environment": "dev",
+        "Project": "TravelAI",
+        "ManagedBy": "CDK",
+        "CostCenter": "Development"
+      },
+      "config": {
+        "enableDetailedMonitoring": false,
+        "enableXRayTracing": true,
+        "logRetentionDays": 7,
+        "enableBackups": false,
+        "enableMultiAZ": false,
+        "lambdaMemorySize": 512,
+        "lambdaTimeout": 30,
+        "apiGatewayCachingEnabled": false,
+        "dynamoDBBillingMode": "PAY_PER_REQUEST"
+      }
+    },
+    "staging": {
+      "account": "auto",
+      "region": "us-east-1",
+      "tags": {
+        "Environment": "staging",
+        "Project": "TravelAI",
+        "ManagedBy": "CDK",
+        "CostCenter": "Staging"
+      },
+      "config": {
+        "enableDetailedMonitoring": true,
+        "enableXRayTracing": true,
+        "logRetentionDays": 14,
+        "enableBackups": true,
+        "enableMultiAZ": false,
+        "lambdaMemorySize": 1024,
+        "lambdaTimeout": 60,
+        "apiGatewayCachingEnabled": true,
+        "apiGatewayCacheTTL": 300,
+        "dynamoDBBillingMode": "PAY_PER_REQUEST"
+      }
+    },
+    "production": {
+      "account": "auto",
+      "region": "us-east-1",
+      "tags": {
+        "Environment": "production",
+        "Project": "TravelAI",
+        "ManagedBy": "CDK",
+        "CostCenter": "Production",
+        "Compliance": "Required"
+      },
+      "config": {
+        "enableDetailedMonitoring": true,
+        "enableXRayTracing": true,
+        "logRetentionDays": 30,
+        "enableBackups": true,
+        "enableMultiAZ": true,
+        "lambdaMemorySize": 1024,
+        "lambdaTimeout": 60,
+        "apiGatewayCachingEnabled": true,
+        "apiGatewayCacheTTL": 300,
+        "dynamoDBBillingMode": "PAY_PER_REQUEST",
+        "enableWAF": true,
+        "enableGuardDuty": true,
+        "enableCloudTrail": true
+      }
+    }
+  },
+  "deployment": {
+    "requireApproval": {
+      "dev": "never",
+      "staging": "broadening",
+      "production": "broadening"
+    },
+    "notificationTopics": {
+      "dev": "",
+      "staging": "",
+      "production": ""
+    }
+  },
+  "availability-zones:account=956414396615:region=us-east-1": [
+    "us-east-1a",
+    "us-east-1b",
+    "us-east-1c",
+    "us-east-1d",
+    "us-east-1e",
+    "us-east-1f"
+  ]
+}

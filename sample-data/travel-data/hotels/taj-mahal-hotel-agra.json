@@ -1,0 +1,22 @@
+{
+  "DocumentId": "hotel-taj-mahal-agra-001",
+  "Title": "The Oberoi Amarvilas, Agra - Luxury with Taj View",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "The Oberoi Amarvilas is Agra's most luxurious hotel, located just 600 meters from the Taj Mahal. Every room offers unobstructed views of the Taj Mahal, making it a truly unique experience. The hotel features Mughal-inspired architecture with terraced lawns, fountains, and reflection pools. Rooms are spacious with marble bathrooms, private balconies, and floor-to-ceiling windows facing the monument. The hotel offers 102 rooms and suites with 24-hour butler service. Amenities include a spa offering Ayurvedic treatments, outdoor swimming pool with Taj views, fitness center, and fine dining restaurants. Esphahan restaurant serves authentic Indian cuisine, while the bar offers premium spirits and cigars. The hotel arranges private sunrise and sunset viewings of the Taj Mahal, guided heritage walks, and cultural performances. Golf cart transfers within the property add to the luxury experience. The hotel is ideal for honeymooners, luxury travelers, and those seeking an unforgettable Taj Mahal experience. Rates start from INR 50,000 per night. Book well in advance, especially during peak season (October-March).",
+  "Attributes": {
+    "_category": "hotel",
+    "_source_uri": "https://www.oberoihotels.com",
+    "category": "hotel",
+    "location": "Agra, Uttar Pradesh",
+    "state": "Uttar Pradesh",
+    "country": "India",
+    "rating": 5,
+    "price_range": "luxury",
+    "region": "North India",
+    "hotel_type": "luxury,heritage",
+    "amenities": "spa,pool,restaurant,wifi,butler,taj_view",
+    "room_types": "deluxe,suite,premier",
+    "nearby_attractions": "Taj Mahal,Agra Fort,Mehtab Bagh",
+    "ideal_for": "honeymoon,luxury,romantic,photography"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "DocumentId": "hotel-leela-palace-bangalore-001",
+  "Title": "The Leela Palace Bangalore - Art Deco Luxury in Garden City",
+  "ContentType": "PLAIN_TEXT",
+  "Content": "The Leela Palace Bangalore is a stunning luxury hotel featuring Art Deco architecture inspired by the Mysore Palace and Vidhana Soudha. Located in the heart of Bangalore's business district, this property offers 357 rooms and suites with elegant décor and modern technology. The hotel showcases an impressive art collection with over 1,700 pieces including paintings, sculptures, and artifacts. Rooms feature Italian marble bathrooms, walk-in wardrobes, and city or pool views. Dining options include Jamavar (Indian fine dining), Le Cirque (French), Zen (Asian), and The Library Bar. The ESPA spa offers holistic wellness treatments in luxurious surroundings. The rooftop infinity pool provides stunning city views. Facilities include a state-of-the-art fitness center, business center, and luxury boutiques. The hotel is known for its impeccable service and attention to detail. Located near major business hubs, shopping districts, and cultural attractions. Perfect for business travelers, luxury seekers, art enthusiasts, and those wanting world-class hospitality in India's Silicon Valley.",
+  "Attributes": {
+    "_category": "hotel",
+    "_source_uri": "https://www.theleela.com",
+    "category": "hotel",
+    "location": "Bangalore, Karnataka",
+    "state": "Karnataka",
+    "country": "India",
+    "continent": "Asia",
+    "rating": 5,
+    "price_range": "luxury",
+    "region": "South India",
+    "hotel_type": "luxury,business,urban",
+    "amenities": "spa,pool,restaurants,business-center,wifi,gym,art-gallery",
+    "nearby_attractions": "UB City,Cubbon Park,Lalbagh Gardens,MG Road"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "DocumentId": "cuisine-varanasi-uttar-pradesh",
+  "Title": "Local Cuisine Guide - Varanasi, Uttar Pradesh",
+  "ContentType": "text/plain",
+  "Content": "Indulge in the ancient culinary traditions of Varanasi, where street food culture thrives along the ghats. Varanasi is a vegetarian food paradise, famous for its chaat, kachori sabzi, tamatar chaat, and malaiyo (a winter delicacy). The city's food scene is deeply connected to its spiritual heritage, with many pure vegetarian options. The narrow lanes of old Varanasi hide legendary eateries that have been serving for generations. Banarasi paan is an integral part of the food culture. The city is also famous for its lassi, thandai, and traditional sweets. Morning breakfast of kachori-jalebi is a local ritual. The ghats offer simple but delicious food with views of the Ganges.",
+  "Attributes": {
+    "_category": "cuisine",
+    "_source_uri": "https://travel-ai.com/cuisine/varanasi",
+    "destination": "Varanasi",
+    "state": "Uttar Pradesh",
+    "cuisine_type": "North Indian, Street Food, Pure Vegetarian",
+    "signature_dishes": "Kachori Sabzi, Tamatar Chaat, Malaiyo, Banarasi Paan, Chaat, Lassi",
+    "famous_restaurants": "Kashi Chat Bhandar, Deena Chaat Bhandar, Pizzeria Vaatika Cafe, Brown Bread Bakery",
+    "street_food_areas": "Kachori Gali, Vishwanath Gali, Dashashwamedh Ghat, Godowlia",
+    "dietary_options": "Vegetarian, Vegan options, Jain food available",
+    "price_range": "₹50-800 per person",
+    "best_time_to_visit": "October to March",
+    "food_tours_available": "Yes",
+    "popular_sweet_shops": "Ram Bhandar, Madhur Milan Cafe"
+  }
+}

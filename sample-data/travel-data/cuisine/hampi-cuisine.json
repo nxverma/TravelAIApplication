@@ -1,0 +1,21 @@
+{
+  "DocumentId": "cuisine-hampi-karnataka",
+  "Title": "Local Cuisine Guide - Hampi, Karnataka",
+  "ContentType": "text/plain",
+  "Content": "Experience the simple yet flavorful cuisine of Hampi, set among ancient ruins. Hampi offers traditional Karnataka cuisine with a focus on vegetarian dishes, as the area has religious significance. The local food includes jolada rotti (sorghum flatbread), bisi bele bath, and various rice-based dishes. The hippie island (Virupapur Gaddi) across the river has numerous cafes serving international cuisine, Israeli food, and healthy options catering to backpackers. Traditional meals are served on banana leaves. The local markets offer fresh fruits, especially bananas from the surrounding plantations. Coconut and jaggery are commonly used in both savory and sweet preparations. The food is generally simple, fresh, and affordable.",
+  "Attributes": {
+    "_category": "cuisine",
+    "_source_uri": "https://travel-ai.com/cuisine/hampi",
+    "destination": "Hampi",
+    "state": "Karnataka",
+    "cuisine_type": "Karnataka, South Indian, International Backpacker Cuisine",
+    "signature_dishes": "Jolada Rotti, Bisi Bele Bath, Ragi Mudde, Akki Rotti, Holige, Coconut Chutney",
+    "famous_restaurants": "Mango Tree, Laughing Buddha, Gopi Guest House Restaurant, Tamarind Tree",
+    "street_food_areas": "Hampi Bazaar, Virupapur Gaddi (Hippie Island)",
+    "dietary_options": "Vegetarian, Vegan, International options",
+    "price_range": "₹100-600 per person",
+    "best_time_to_visit": "October to February",
+    "food_tours_available": "No",
+    "popular_sweet_shops": "Local sweet stalls in Hampi Bazaar"
+  }
+}

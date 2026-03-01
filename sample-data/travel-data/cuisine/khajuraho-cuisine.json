@@ -1,0 +1,21 @@
+{
+  "DocumentId": "cuisine-khajuraho-madhya-pradesh",
+  "Title": "Local Cuisine Guide - Khajuraho, Madhya Pradesh",
+  "ContentType": "text/plain",
+  "Content": "Taste the traditional Bundelkhandi cuisine of Khajuraho, famous for its temple architecture. Khajuraho offers authentic Madhya Pradesh cuisine with Bundelkhandi specialties like bafla (similar to baati), dal bafla, poha, and jalebi. The local food is simple, rustic, and flavorful. Being a tourist destination, the town also has restaurants serving North Indian, South Indian, and continental cuisine. Traditional thalis offer a complete meal experience with multiple dishes. The local markets sell fresh produce and traditional snacks. Khajuraho's food scene is smaller compared to major cities but offers authentic local flavors. The nearby villages offer opportunities to experience traditional home-cooked meals.",
+  "Attributes": {
+    "_category": "cuisine",
+    "_source_uri": "https://travel-ai.com/cuisine/khajuraho",
+    "destination": "Khajuraho",
+    "state": "Madhya Pradesh",
+    "cuisine_type": "Bundelkhandi, North Indian, Multi-Cuisine",
+    "signature_dishes": "Dal Bafla, Poha-Jalebi, Bhutte ka Kees, Mawa-Bati, Kusli",
+    "famous_restaurants": "Raja Cafe, Mediterraneo, Blue Sky Restaurant, Safari Restaurant",
+    "street_food_areas": "Main Market, Temple Road",
+    "dietary_options": "Vegetarian, Non-Vegetarian, Limited Vegan",
+    "price_range": "₹150-1000 per person",
+    "best_time_to_visit": "October to March",
+    "food_tours_available": "No",
+    "popular_sweet_shops": "Local sweet shops in main market"
+  }
+}
